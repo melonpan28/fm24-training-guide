@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v4｜育成・週間練習</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v5｜Excel準拠・週間練習</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -40,6 +40,12 @@
 .sch-summary p{margin:6px 0}
 .sch-tip{font-size:12px;color:var(--muted);margin:15px 0}
 @media(max-width:350px){.mode{font-size:10px;padding:11px 1px}.checkdays{gap:3px}}
+
+.week-reference{margin-top:18px;background:#102238;border:1px solid var(--line);padding:13px;border-radius:12px}
+.week-reference summary{font-weight:750;color:#c1f9e8;cursor:pointer}
+.week-ref-group{margin-top:14px;border-top:1px solid var(--line);padding-top:9px}
+.week-ref-group strong{font-size:13px;color:#c5dff0}
+.week-ref-group p{font-size:13px;color:#abc0d4;margin:5px 0}
 </style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習を1つにまとめた監督用ツール。</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
@@ -49,7 +55,7 @@
 </div>
 <section id="week-panel" hidden>
 <h2 style="font-size:20px;margin:22px 0 5px">📅 週間トレーニング作成</h2>
-<p class="desc">シーズンの時期・試合日・チームの課題から、月〜日の練習案を自動作成。試合直前と直後は軽めに調整するよ。</p>
+<p class="desc">添付のトレーニングメニュー表に載っている正式名で、月〜日の練習案を自動作成するよ。試合日・時期・疲労を考慮して調整。</p>
 <div class="schedule-controls">
 <label class="sched-label" for="stage">シーズン段階</label>
 <select id="stage" class="wide-select"><option value="pre">プレシーズン</option><option value="early">シーズン序盤（戦術定着）</option><option value="mid" selected>シーズン中盤（維持・改善）</option><option value="late">シーズン終盤（疲労管理）</option></select>
@@ -62,8 +68,9 @@
 <button class="primary" type="button" onclick="buildWeek()">週間メニューを作成</button>
 <div class="warn" id="schedule-error" aria-live="polite" style="margin-top:8px"></div>
 </div>
-<div id="week-output" aria-live="polite"></div>
-<p class="footnote">※チーム全体の練習予定を組む参考ツール。提案は公式の最適解ではありません。実際の選手の健康状態、移動、試合の前後、ゲーム内の練習負荷を見て調整してね。日本語メニュー名はゲーム環境により表記差がある場合があります。</p>
+<div id="week-output" aria-live="polite"></div><details class="week-reference"><summary>📘 Excel収録メニューの一覧を見る</summary><div id="week-menu-reference"></div></details>
+
+<p class="footnote">※チーム全体の練習予定を組む参考ツール。提案は公式の最適解ではありません。実際の選手の健康状態、移動、試合の前後、ゲーム内の練習負荷を見て調整してね。週間練習で選ぶメニュー名は添付Excel「トレーニングメニュー表」に合わせています。ゲーム内表示と異なる場合はゲーム画面を優先してね。</p>
 </section>
 <section id="library-panel" hidden>
 <div class="libraryHead"><h2>📚 個別トレーニング図鑑</h2><p class="desc">追加フォーカス21項目とリハビリ5項目。名前や関連能力で検索して、タップすると説明を表示するよ。</p></div>
@@ -200,14 +207,23 @@ gamechecks.forEach(c=>c.addEventListener('change',()=>{
  if(selected.length>2){c.checked=false;document.getElementById('schedule-error').textContent='試合は最大2日まで選んでね。';}
  else document.getElementById('schedule-error').textContent='';
 }));
+const excelMenus={"全般": ["総合", "フィールドプレイヤー", "ゴール守備", "攻撃", "ボール支配", "守備", "戦術", "フィジカル"], "試合準備": ["試合戦術", "実戦形式", "試合レビュー"], "攻撃": ["サイド攻撃", "遅攻", "速攻", "攻撃を意識したオーバーラップ"], "守備": ["マンマークの守備", "スペースの守備", "サイドの守備", "低いボールの守備", "高いボールの守備", "前線からの守備"], "技術": ["決定力", "チャンス創出", "配球", "攻守の切り替え(プレス)", "攻守の切り替え(限定)", "ボールキープ", "後方からの組み立て"], "戦術": ["攻撃時のポジショニング", "守備時のポジショニング"], "ゴール守備": ["シュートストップ", "ハンドリング", "1対1", "配球"], "セットプレイ": ["PK", "セットプレイルーチン"], "フィジカル": ["持久力", "筋力", "速さ", "リカバリー", "休養"], "特別カリキュラム": ["地域支援活動", "チームの結束"]};
+const validSessions=new Set(Object.values(excelMenus).flat());
 const pool={
- balance:['全般','ボール保持','戦術','攻撃のムーブメント','守備のポジショニング','チームワーク'],
- attack:['攻撃','チャンス創出','攻撃のムーブメント','シュート','ボール保持','連携'],
- defense:['守備','守備のポジショニング','守備の連携','守備の形','チームワーク','セットプレイルーチン'],
- tactic:['戦術','チームワーク','試合戦術','ボール保持','攻撃のムーブメント','守備のポジショニング'],
- setpiece:['セットプレイルーチン','攻撃コーナー','守備コーナー','攻撃のムーブメント','守備のポジショニング','戦術'],
- fitness:['全般','戦術','チームワーク','守備のポジショニング','ボール保持','セットプレイルーチン']
+ balance:['総合','戦術','ボール支配','攻撃時のポジショニング','守備時のポジショニング','フィールドプレイヤー'],
+ attack:['攻撃','チャンス創出','決定力','速攻','サイド攻撃','攻撃を意識したオーバーラップ','遅攻'],
+ defense:['守備','スペースの守備','前線からの守備','マンマークの守備','守備時のポジショニング','高いボールの守備','低いボールの守備'],
+ tactic:['戦術','試合戦術','攻撃時のポジショニング','守備時のポジショニング','後方からの組み立て','ボール支配'],
+ setpiece:['セットプレイルーチン','PK','試合戦術','守備時のポジショニング','攻撃時のポジショニング'],
+ fitness:['総合','フィールドプレイヤー','戦術','ボールキープ','セットプレイルーチン']
 };
+const escapeWeek=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const weekReference=document.getElementById('week-menu-reference');
+Object.entries(excelMenus).forEach(([cat,items])=>{
+ const div=document.createElement('div');div.className='week-ref-group';
+ div.innerHTML='<strong>'+escapeWeek(cat)+'</strong><p>'+items.map(escapeWeek).join(' ／ ')+'</p>';
+ weekReference.appendChild(div);
+});
 function buildWeek(){
  const games=gamechecks.filter(c=>c.checked).map(c=>Number(c.dataset.day));
  const stage=document.getElementById('stage').value;
@@ -216,44 +232,52 @@ function buildWeek(){
  const dense=games.length===2;
  const stageLabels={pre:'プレシーズン',early:'序盤',mid:'中盤',late:'終盤'};
  const focusLabels={balance:'バランス',attack:'攻撃力',defense:'守備',tactic:'戦術理解',setpiece:'セットプレイ',fitness:'コンディション'};
- const base=pool[focus];
  const before=new Set(games.map(n=>(n+6)%7));
  const after=new Set(games.map(n=>(n+1)%7));
- const highLoad=stage==='pre'&&!dense&&!tired;
  const lowLoad=stage==='late'||dense||tired||focus==='fitness';
+ const base=pool[focus];
  const rows=[];
- let ordinary=0,briefings=0,recoveries=0;
+ let ordinary=0;
  for(let i=0;i<7;i++){
   const match=games.includes(i),prev=before.has(i),post=after.has(i);
   let slots=[],kind='通常練習';
   if(match){slots=['試合','休養','休養'];kind='試合日';}
-  else if(post&&prev){slots=['リカバリー','試合プレビュー','休養'];kind='連戦の合間';recoveries++;briefings++;}
-  else if(post){slots=['リカバリー',lowLoad?'休養':'試合レビュー','休養'];kind='試合翌日';recoveries++;}
-  else if(prev){slots=[lowLoad?'チームワーク':'試合戦術','試合プレビュー','休養'];kind='試合前日';briefings++;}
-  else{
-    const a=base[ordinary%base.length],b=base[(ordinary+2)%base.length];ordinary++;
-    if(stage==='pre'&&!lowLoad){
-      slots=[ordinary%2?'フィジカル':'持久力',ordinary%2?'チームワーク':a,'休養'];
-    }else if(stage==='early'&&!lowLoad){slots=[ordinary%2?'戦術':a,ordinary%2?b:'チームワーク','休養'];}
-    else if(lowLoad){slots=[a,'休養','休養'];}
-    else{slots=[a,b,'休養'];}
-    if(games.length===0&&stage==='pre'&&!tired&&ordinary%3===0){slots[2]='チームワーク';}
+  else if(post&&prev){slots=['リカバリー','試合戦術','休養'];kind='連戦の合間';}
+  else if(post){slots=['リカバリー',lowLoad?'休養':'試合レビュー','休養'];kind='試合翌日';}
+  else if(prev){slots=['試合戦術',lowLoad?'休養':'実戦形式','休養'];kind='試合前日';}
+  else {
+   const a=base[ordinary%base.length],b=base[(ordinary+2)%base.length];ordinary++;
+   if(lowLoad){slots=[a,'休養','休養'];}
+   else if(stage==='pre'){
+    const physical=ordinary%3===0?'速さ':ordinary%2===0?'筋力':'持久力';
+    slots=[physical,ordinary%2===0?'チームの結束':a,'休養'];
+    if(games.length===0&&ordinary%3===0)slots[2]=b;
+   }
+   else if(stage==='early')slots=[ordinary%2?'戦術':a,ordinary%2?b:'攻撃時のポジショニング','休養'];
+   else slots=[a,b,'休養'];
   }
-  if(!match&&!prev&&!post&&i===6&&games.length===0&&stage!=='pre'){slots=['休養','休養','休養'];kind='完全休養';}
+  if(games.length===0&&i===6&&stage!=='pre'){
+   slots=['休養','休養','休養'];kind='完全休養';
+  }
+  // '試合' is a calendar event; every other cell must be included in the uploaded Excel.
+  if(!slots.every(x=>x==='試合'||validSessions.has(x))){throw new Error('Excelにない練習メニューが含まれています');}
   rows.push({day:weekDays[i],slots,kind});
  }
- const reasons={pre:'序盤に向けたフィジカルと連携の土台づくり。疲労が高い場合は強度を落とす。',early:'新戦術・新加入選手の習熟を優先し、通常週は戦術系の練習を多めにする。',mid:'試合への準備と課題改善の両立。過密週は技術向上より回復を優先。',late:'シーズン終盤は蓄積疲労を警戒。新しい負荷を増やさず状態維持を優先。'};
+ const reasons={pre:'負荷に余裕がある週は「持久力・筋力・速さ」を取り入れ、戦術や結束も整える。',early:'「戦術」「攻撃時のポジショニング」などで新戦術を定着させる。',mid:'重点課題の改善と試合準備を両立。連戦時は回復優先。',late:'終盤は蓄積疲労に配慮し、練習量を抑えて試合準備・回復を重視。'};
  const notes=[];
- if(dense)notes.push('週2試合なので追加フィジカル練習を避け、試合前後の回復を優先。');
- if(tired)notes.push('疲労・負傷リスク高：強度の高い練習を減らしたよ。');
- if(games.length===0)notes.push('試合がない週なので、体調に余裕があれば通常練習を増やすこともできるよ。');
- if(games.includes(0))notes.push('月曜に試合があるため、前週日曜も試合前日の準備を忘れずに。');
- if(games.includes(6))notes.push('日曜の試合翌日は翌週月曜。次週のリカバリーを忘れずに。');
- if(games.includes(0)&&games.includes(6))notes.push('月曜・日曜の両方が試合日。週をまたぐ前後の回復を確認してね。');
- const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- let out='<div class="sch-summary"><strong>📌 '+stageLabels[stage]+'・'+games.length+'試合週のプラン</strong><p>重点：'+focusLabels[focus]+' ／ 負荷：'+(lowLoad?'軽め':'標準〜やや高め')+'</p><p>'+reasons[stage]+'</p>'+(notes.length?'<p>'+notes.join(' ')+'</p>':'')+'</div>';
- rows.forEach(x=>{out+='<div class="schedule-day"><h3><span>'+x.day+'曜日</span><span class="daytype">'+x.kind+'</span></h3><div class="sessiongrid">';x.slots.forEach((slot,k)=>{out+='<div class="sessionrow"><span class="sessionnum">'+(k===2?'追加':(k+1)+'枠目')+'</span><span class="sessiontext '+(slot==='休養'?'resttext':slot==='試合'?'matchtext':'')+'">'+esc(slot)+'</span></div>'});out+='</div></div>';});
- out+='<p class="sch-tip">ゲーム内では1日3枠（第1・第2・追加）を基準に入力してね。試合プレビューは試合前日、リカバリーは試合翌日の案。試合日は実際のゲーム日程で確認してね。</p>';
+ if(dense)notes.push('週2試合のため、追加フィジカル練習は控えめにしているよ。');
+ if(tired)notes.push('疲労・負傷リスクが高いため、休養枠を増やしているよ。');
+ if(games.includes(0))notes.push('月曜が試合日：前週日曜の「試合戦術」も検討してね。');
+ if(games.includes(6))notes.push('日曜が試合日：翌週月曜の「リカバリー」を忘れずに。');
+ let out='<div class="sch-summary"><strong>📌 '+stageLabels[stage]+'・'+games.length+'試合週のプラン</strong><p>重点：'+focusLabels[focus]+' ／ 負荷：'+(lowLoad?'軽め':'標準〜高め')+'</p><p>'+reasons[stage]+'</p>'+(notes.length?'<p>'+notes.join(' ')+'</p>':'')+'</div>';
+ rows.forEach(x=>{
+  out+='<div class="schedule-day"><h3><span>'+x.day+'曜日</span><span class="daytype">'+x.kind+'</span></h3><div class="sessiongrid">';
+  x.slots.forEach((slot,k)=>{
+   out+='<div class="sessionrow"><span class="sessionnum">'+(k===2?'追加':(k+1)+'枠目')+'</span><span class="sessiontext '+(slot==='休養'?'resttext':slot==='試合'?'matchtext':'')+'">'+escapeWeek(slot)+'</span></div>';
+  });out+='</div></div>';
+ });
+ out+='<p class="sch-tip">「試合」は練習名ではなく試合日の表示だよ。そのほかの練習名はExcelに載っているものだけを使っているよ。試合前後の内容は、当日の移動・回復状況に応じて調整してね。</p>';
  document.getElementById('week-output').innerHTML=out;
 }
+
 </script></body></html>
