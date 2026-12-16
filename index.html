@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v5.1｜週間練習の週1制限対応</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v5.3｜欧州シーズン3区分・試合翌日レビュー</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -49,7 +49,7 @@
 
 .preseason-options{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#0e2031}
 .preseason-options[hidden]{display:none!important}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習を1つにまとめた監督用ツール。</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">v5.3｜欧州シーズン3区分</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習を1つにまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">バージョン 5.2｜夏・冬プレシーズン＆第1〜4週に対応</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -58,10 +58,10 @@
 </div>
 <section id="week-panel" hidden>
 <h2 style="font-size:20px;margin:22px 0 5px">📅 週間トレーニング作成</h2>
-<p class="desc">添付のトレーニングメニュー表に載っている正式名で、月〜日の練習案を自動作成するよ。試合日・時期・疲労を考慮して調整。</p>
+<p class="desc">添付のトレーニングメニュー表に載っている正式名で、月〜日の練習案を自動作成するよ。試合日・時期・疲労を考慮して調整。後半戦も通常日の練習は原則2枠確保するよ。</p>
 <div class="schedule-controls">
-<label class="sched-label" for="stage">シーズン段階</label>
-<select id="stage" class="wide-select"><option value="pre">プレシーズン</option><option value="early">シーズン序盤（戦術定着）</option><option value="mid" selected>シーズン中盤（維持・改善）</option><option value="late">シーズン終盤（疲労管理）</option></select>
+<label class="sched-label" for="stage">シーズン段階（欧州リーグ目安）</label>
+<select id="stage" class="wide-select"><option value="pre">プレシーズン</option><option value="early">シーズン前半（8〜11月）</option><option value="mid" selected>シーズン中盤（12〜2月）</option><option value="late">シーズン後半（3〜5月）</option></select>
 <div id="preseason-options" class="preseason-options" hidden>
 <label class="sched-label" for="preseason-type">プレシーズンの種類</label>
 <select id="preseason-type" class="wide-select"><option value="summer">☀️ 夏のプレシーズン</option><option value="winter">❄️ 冬のプレシーズン</option></select>
@@ -69,6 +69,7 @@
 <select id="preseason-week" class="wide-select"><option value="1">第1週</option><option value="2">第2週</option><option value="3">第3週</option><option value="4">第4週</option></select>
 <p class="desc" style="margin:8px 0 16px">夏は4週で強化と調整。冬は短い再調整を想定した軽めの配分だよ。試合が多ければ負荷を自動で下げるよ。</p>
 </div>
+<p class="desc" style="margin:8px 0 16px">区分の目安：8〜11月＝前半、12〜2月＝中盤、3〜5月＝後半。6〜7月と冬の休暇明けはプレシーズンを選んでね。</p>
 <label class="sched-label" for="priority">今週の重点課題</label>
 <select id="priority" class="wide-select"><option value="balance">バランス</option><option value="attack">攻撃・得点力</option><option value="defense">守備・失点対策</option><option value="tactic">戦術の習熟・連携</option><option value="setpiece">セットプレイ</option><option value="fitness">コンディション管理</option></select>
 <label class="sched-label" for="fatigue">チームの疲労・負傷リスク</label>
@@ -80,7 +81,7 @@
 </div>
 <div id="week-output" aria-live="polite"></div><details class="week-reference"><summary>📘 Excel収録メニューの一覧を見る</summary><div id="week-menu-reference"></div></details>
 
-<p class="footnote">※チーム全体の練習予定を組む参考ツール。提案は公式の最適解ではありません。実際の選手の健康状態、移動、試合の前後、ゲーム内の練習負荷を見て調整してね。週間練習で選ぶメニュー名は添付Excel「トレーニングメニュー表」に合わせています。ゲーム内表示と異なる場合はゲーム画面を優先してね。</p>
+<p class="footnote">※8〜11月を前半、12〜2月を中盤、3〜5月を後半とした目安。夏冬の休暇・中断期間はプレシーズンを使ってね。チーム全体の練習予定を組む参考ツール。提案は公式の最適解ではありません。実際の選手の健康状態、移動、試合の前後、ゲーム内の練習負荷を見て調整してね。週間練習で選ぶメニュー名は添付Excel「トレーニングメニュー表」に合わせています。ゲーム内表示と異なる場合はゲーム画面を優先してね。</p>
 </section>
 <section id="library-panel" hidden>
 <div class="libraryHead"><h2>📚 個別トレーニング図鑑</h2><p class="desc">追加フォーカス21項目とリハビリ5項目。名前や関連能力で検索して、タップすると説明を表示するよ。</p></div>
@@ -267,16 +268,16 @@ function buildWeek(){
  const preseasonWeek=Number(document.getElementById('preseason-week').value);
  const isPre=stage==='pre';
  const profile=isPre?preProfiles[preseasonType][preseasonWeek-1]:null;
- const stageLabels={pre:'プレシーズン',early:'序盤',mid:'中盤',late:'終盤'};
+ const stageLabels={pre:'プレシーズン',early:'前半（8〜11月）',mid:'中盤（12〜2月）',late:'後半（3〜5月）'};
  const focusLabels={balance:'バランス',attack:'攻撃力',defense:'守備',tactic:'戦術理解',setpiece:'セットプレイ',fitness:'コンディション'};
  const before=new Set(games.map(n=>(n+6)%7));
  const after=new Set(games.map(n=>(n+1)%7));
- const lowLoad=stage==='late'||dense||tired||focus==='fitness';
+ const lowLoad=dense||tired; // Match congestion and actual fatigue, NOT the calendar phase alone.
  const base=pool[focus];
  const rows=[];
- const levelOriginal=isPre?profile.level:(stage==='early'?3:stage==='mid'?2:1);
+ const levelOriginal=isPre?profile.level:(stage==='early'?3:stage==='mid'?2:2);
  // Never schedule a high load when fixtures or injury concerns make that unreasonable.
- const loadLevel=dense||tired||focus==='fitness'?Math.min(1,levelOriginal):games.length===1?Math.min(3,levelOriginal):levelOriginal;
+ const loadLevel=dense||tired?Math.min(1,levelOriginal):games.length===1?Math.min(3,levelOriginal):levelOriginal;
  let ordinary=0,physicalCount=0;
  const physicalRotation=['持久力','筋力','速さ'];
  const selectPhysical=()=>physicalRotation[(physicalCount++)%physicalRotation.length];
@@ -284,9 +285,9 @@ function buildWeek(){
   const match=games.includes(i),prev=before.has(i),post=after.has(i);
   let slots=[],kind='通常練習';
   if(match){slots=['試合','休養','休養'];kind='試合日';}
-  else if(post&&prev){slots=['リカバリー','試合戦術','休養'];kind='連戦の合間';}
-  else if(post){slots=['リカバリー',loadLevel>=3?'試合レビュー':'休養','休養'];kind='試合翌日';}
-  else if(prev){slots=['試合戦術',loadLevel>=3?'実戦形式':'休養','休養'];kind='試合前日';}
+  else if(post&&prev){slots=['リカバリー','試合レビュー','休養'];kind='連戦の合間（回復優先）';}
+  else if(post){slots=['リカバリー','試合レビュー','休養'];kind='試合翌日';}
+  else if(prev){slots=['試合戦術',loadLevel>=2?'実戦形式':'休養','休養'];kind='試合前日';}
   else {
    const a=base[ordinary%base.length],b=base[(ordinary+2)%base.length];ordinary++;
    if(isPre){
@@ -333,12 +334,12 @@ function buildWeek(){
    return choices[(cappedCount+j-1)%choices.length];
   });
  });
- const reasons={early:'「戦術」「攻撃時のポジショニング」などで新戦術の定着を優先。',mid:'重点課題と試合準備を両立。連戦時は回復優先。',late:'蓄積疲労に配慮し、試合準備・回復を優先。'};
+ const reasons={early:'8〜11月は戦術定着と能力の底上げを重視。',mid:'12〜2月は重点課題と試合準備を両立。連戦週は回復を優先。',late:'3〜5月の後半戦も、通常週は課題改善と試合準備を継続。疲労・過密日程の週だけ負荷を減らす。'};
  const notes=[];
  notes.push('PK・セットプレイルーチン・地域支援活動・チームの結束は、それぞれ週1回まで（4項目は同じ週に共存可能）。');
  if(cappedCount)notes.push('同じメニューが2回目になった'+cappedCount+'枠を通常練習に置き換えたよ。');
- if(dense)notes.push('週2試合なので、通常週の負荷設定よりも回復を優先。');
- if(tired)notes.push('疲労・負傷リスクが高いため、練習負荷を下げたよ。');
+ if(dense)notes.push('週2試合なので、通常週の負荷設定よりも回復を優先。試合翌日はリカバリーと試合レビューを固定。');
+ if(tired)notes.push('疲労・負傷リスクが高いため、通常日の練習負荷を下げたよ。試合翌日のリカバリーとレビューは維持。');
  if(games.includes(0))notes.push('月曜に試合があるため、前週の日曜の準備も調整してね。');
  if(games.includes(6))notes.push('日曜の試合後は、翌週月曜のリカバリーを検討してね。');
  const loadLabels=['','軽め','中程度','やや高め','高め'];
