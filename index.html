@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.2｜6・8の判別改善</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.3｜背景色分離と候補修正</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -63,7 +63,7 @@
 .o-color-check{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e}.o-color-check label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;min-height:38px}.o-color-check input{accent-color:var(--accent);width:21px;height:21px;flex-shrink:0}.o-color-check p{font-size:12px;margin:5px 0 0}#o-review-filter[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}
 
 .o-label-cell{min-width:0}.o-quick68{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.o-quick-digit{background:#152f42;color:#fce19a;border:1px solid #bd9550;border-radius:8px;font-size:15px;font-weight:700;min-width:40px;min-height:36px;padding:4px 8px;cursor:pointer}.o-quick-digit:focus-visible{outline:2px solid var(--accent)}.o-quick-digit:disabled{opacity:.5;cursor:not-allowed}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.2｜6・8の判別改善</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.2 · 6・8の形状照合とワンタップ修正</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.3｜背景色分離と候補修正</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.3 · 背景差・数字の形状・ワンタップ候補</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -99,8 +99,8 @@
     </div>
     <button class="secondary" type="button" id="o-reset-box">初期位置に戻す</button>
    </details>
-   <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（4種類の画像処理で比較）</option></select></label>
-   <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。色だけで数値は推測せず、色と一致する候補がなければ空欄で保留するよ。黄色の6・8は形状も照合するよ（試験機能）。</p></div>
+   <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（4種類＋曖昧な数値は追加処理）</option></select></label>
+   <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。背景との差も照合し、色が不確実なら候補を残して要確認にするよ。黄色の6・8・9とCA・PAの8／9は形状も参考にするよ（試験機能）。</p></div>
    <button type="button" id="o-start" class="primary">数値を読み取る</button>
    <button type="button" id="o-stop" class="secondary" hidden>読み取りを中止</button>
    <progress id="o-progress" max="1" value="0" hidden></progress>
@@ -127,7 +127,7 @@
   <p class="desc" id="o-review-count"></p>
   <button id="o-review-filter" type="button" class="secondary" aria-pressed="false">要確認だけ表示</button>
   <p class="desc y-gap" id="o-filter-note" hidden>要確認の項目だけ表示中。全項目を確認するには「すべての項目を表示」を押してね。</p>
-  <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。6・8の判別に迷う項目は数字ボタンをタップして修正できるよ。緑でも正しいとは限らないよ。</p>
+  <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。判別に迷う項目は候補の数字ボタンをタップして修正できるよ。緑でも正しいとは限らないよ。</p>
   <div id="o-fields"></div>
   <div class="o-check"><label><input type="checkbox" id="o-confirm">表示された数値と撮影時期を確認した</label></div>
   <p class="warn" id="o-error" role="alert"></p>
@@ -1240,7 +1240,11 @@ function needsReview(f){const u=ui[f.id];return !!(u.scanned||u.input.value)&&u.
 function count(){const n=fields.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+fields.length+'件';$('review-count').textContent='要確認 '+fields.filter(needsReview).length+'件（未読・単独候補・不一致など）';groups.forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
 function applyReviewFilter(){for(const g of groups){for(const f of g.items)ui[f.id].row.hidden=reviewOnly&&!needsReview(f);const detail=ui[g.id+'-detail'];detail.hidden=reviewOnly&&!g.items.some(needsReview);if(reviewOnly&&!detail.hidden)detail.open=true;}$('review-filter').textContent=reviewOnly?'すべての項目を表示':'要確認だけ表示';$('review-filter').setAttribute('aria-pressed',String(reviewOnly));$('filter-note').hidden=!reviewOnly;}
 
-function setField(id,value,state,label,quick=false){const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;u.quick.hidden=!quick;}
+function setField(id,value,state,label,choices=[]){
+ const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;
+ const f=byId[id],list=[...new Set((choices===true?['6','8']:Array.isArray(choices)?choices:[]).map(v=>numberValue(v,f.max)).filter(Boolean))].slice(0,6);
+ u.quick.replaceChildren(...list.map(digit=>{const b=document.createElement('button');b.type='button';b.textContent=digit;b.className='o-quick-digit';b.disabled=running;b.setAttribute('aria-label',f.label+'を'+digit+'に修正');b.onclick=()=>{if(running)return;setField(id,digit,'ok','手動で確認・修正');unconfirm();count();};return b;}));u.quick.hidden=list.length===0;
+}
 function clearFields(){reviewOnly=false;for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].scanned=false;ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();applyReviewFilter();}
 function clearIdentity(){for(const k of ['name','age','pos','year','month','paste'])$(k).value='';}
 function hasData(){return ['name','age','year','month','pos'].some(k=>$(k).value)||fields.some(f=>ui[f.id].input.value);}
@@ -1259,7 +1263,7 @@ function buildUI(){
    const crop=document.createElement('img');crop.className='o-crop';crop.hidden=true;crop.alt=f.label+'の拡大';crop.tabIndex=0;crop.setAttribute('role','button');crop.onclick=()=>zoomCrop(f,crop.src);crop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crop.click();}};
    const empty=document.createElement('span');empty.className='o-crop-empty';empty.textContent='—';
    const inp=document.createElement('input');Object.assign(inp,{type:'number',inputMode:'numeric',id:'o-val-'+f.id,min:'1',max:String(f.max),step:'1',placeholder:'—'});inp.oninput=()=>{inp.dataset.state=numberValue(inp.value,f.max)?'ok':'blank';status.textContent=inp.value?'手入力・修正':'未入力';quick.hidden=true;unconfirm();count();};
-   for(const digit of ['6','8']){const b=document.createElement('button');b.type='button';b.textContent=digit;b.className='o-quick-digit';b.setAttribute('aria-label',f.label+'を'+digit+'に修正');b.onclick=()=>{if(running)return;setField(f.id,digit,'ok','手動で確認・修正');unconfirm();count();};quick.append(b);}
+
    cell.append(label,quick);const cropWrap=document.createElement('div');cropWrap.append(crop,empty);row.append(cell,cropWrap,inp);rows.append(row);ui[f.id]={input:inp,crop,empty,status,row,quick,scanned:false};
   }
   details.append(rows);$('fields').append(details);
@@ -1322,12 +1326,23 @@ function foregroundProfile(c){
  const direction=chosen.map(median),norm=Math.hypot(...direction);if(norm<15)return null;
  const unit=direction.map(x=>x/norm),base=Math.max(15,percentile(bright,.90)),values=new Uint8Array(w*h);
  for(let i=0;i<rank.length;i++)values[i]=Math.max(0,Math.min(255,Math.max(0,diff[i].reduce((a,v,k)=>a+v*unit[k],0))*Math.max(0,Math.min(1.5,bright[i]/base))));
- const [r,g,b]=direction.map((v,k)=>v+bg[k]);let band=null;
- // The skin's color bands are optional. Never infer a number from the hue alone.
- if(Math.min(r,g)-b>25&&Math.abs(r-g)<65)band={min:6,max:10,name:'黄'};
- else if(Math.min(g,b)-r>25&&Math.abs(g-b)<65)band={min:16,max:20,name:'水色'};
- else if(r-g>25&&r-b>25)band={min:1,max:5,name:'赤'};
- else if(g-r>25&&g-b>25)band={min:11,max:15,name:'緑'};
+ const [r,g,b]=direction.map((v,k)=>v+bg[k]);let absolute=null,relative=null;
+ const bands={R:{min:1,max:5,name:'赤'},Y:{min:6,max:10,name:'黄'},G:{min:11,max:15,name:'緑'},C:{min:16,max:20,name:'水色'}};
+ if(Math.min(r,g)-b>25&&Math.abs(r-g)<65)absolute='Y';
+ else if(Math.min(g,b)-r>25&&Math.abs(g-b)<65)absolute='C';
+ else if(r-g>25&&r-b>25)absolute='R';
+ else if(g-r>25&&g-b>25)absolute='G';
+ const maxDelta=Math.max(...direction);
+ if(maxDelta>=30){
+  const [dr,dg,db]=direction.map(v=>v/maxDelta);
+  if(dr>=.99&&Math.max(dg,db)<.65)relative='R';
+  else if(Math.min(dr,dg)>.70&&db<.60&&Math.min(dr,dg)-db>.15)relative='Y';
+  else if(Math.min(dg,db)>.73&&dr<.72&&Math.min(dg,db)-dr>.13)relative='C';
+  else if(dg>=.99&&dr<.70&&db<.65)relative='G';
+ }
+ // If the hue is unclear or absolute hue disagrees, use the background-relative
+ // evidence as a soft check. Do not discard a candidate on ambiguous color alone.
+ const band=relative?{...bands[relative],soft:absolute!==relative}:absolute?{...bands[absolute],soft:true}:null;
  return {values,band};
 }
 // Conservative single-digit 6/8 shape comparison: relative darkness of upper and lower
@@ -1345,39 +1360,71 @@ function shape68(profile,w,h){
    const i=Math.floor(x),j=Math.floor(y),u=x-i,t=y-j,at=(xx,yy)=>Math.min(1,v[yy*w+xx]/peak);
    return (1-t)*((1-u)*at(i,j)+u*at(Math.min(i+1,x1),j))+t*((1-u)*at(i,Math.min(j+1,y1))+u*at(Math.min(i+1,x1),Math.min(j+1,y1)));
   };
-  const up=[],lo=[];for(let y=13;y<27;y++)for(let x=14;x<28;x++)up.push(sample(x,y));for(let y=32;y<46;y++)for(let x=14;x<28;x++)lo.push(sample(x,y));
-  const upper=percentile(up,.15),lower=percentile(lo,.15),delta=upper-lower;
+  const up=[],lo=[],right=[];for(let y=13;y<27;y++)for(let x=14;x<28;x++)up.push(sample(x,y));for(let y=32;y<46;y++)for(let x=14;x<28;x++)lo.push(sample(x,y));for(let y=33;y<46;y++)for(let x=27;x<36;x++)right.push(sample(x,y));
+  const upper=percentile(up,.15),lower=percentile(lo,.15),delta=upper-lower,lowerRight=right.reduce((a,b)=>a+b,0)/right.length;
+  if(lowerRight<.65)continue;
   if(delta>=.25&&lower<=.50)votes.push('6');
   else if(delta>=-.12&&delta<=.17&&upper<=.67&&lower<=.58)votes.push('8');
+  else if(delta<=-.17&&upper<=.45&&lower>=.20)votes.push('9');
  }
  if(votes.length>=2&&votes.every(x=>x===votes[0]))return votes[0];return null;
 }
 function refine68(result,candidates,band,shape){
- if(!band||band.min!==6||band.max!==10||!['6','8'].includes(result.value))return result;
+ if(!band||band.min!==6||band.max!==10)return result;
+ const choices=[...new Set([...(result.choices||[]),...(shape?[shape]:[])])];
+ // For unrecognized or rejected evidence, suggest a shape only as a manual choice.
+ if(!result.value&&shape)return {...result,label:result.label+'・形状候補 '+shape,choices,quick:true};
+ if(!['6','8','9'].includes(result.value))return result;
  const valid=candidates.flatMap(r=>{const v=r&&numberValue(r.text,20);return v&&inBand(v,band)?[v]:[];});
- // Never use shape to override another plausible digit or to invent a value with no OCR evidence.
- if(valid.some(v=>v!=='6'&&v!=='8'))return result;
+ if(valid.some(v=>!['6','8','9'].includes(v)))return result;
+ const quickChoices=[...new Set([...(result.choices||[]),'6','8','9'])];
  if(shape&&shape!==result.value){
-  if(result.state==='ok')return {...result,state:'low',label:'OCRと形状が不一致：'+result.value+' / '+shape+'（要確認）',quick:true};
-  return {value:shape,state:'low',label:'形状から'+shape+'を候補に変更（OCR '+result.value+'・要確認）',quick:true};
+  if(result.state==='ok')return {...result,state:'low',label:'OCRと形状が不一致：'+result.value+' / '+shape+'（要確認）',choices:quickChoices,quick:true};
+  return {value:shape,state:'low',label:'形状から'+shape+'を候補に変更（OCR '+result.value+'・要確認）',choices:quickChoices,quick:true};
  }
- if(result.state==='low'||!shape)return {...result,state:'low',label:shape?result.label+'・形状一致':result.label+'・6/8要確認',quick:true};
+ if(result.state==='low'||!shape)return {...result,state:'low',label:shape?result.label+'・形状一致':result.label+'・6/8/9要確認',choices:quickChoices,quick:true};
  return result;
 }
+function splitGlyphs(profile,w,h,n){
+ if(!profile||n<2||n>3)return null;const v=profile.values,peak=percentile(Array.from(v).filter(x=>x>0),.98);if(peak<35)return null;
+ let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]>peak*.38){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+ const bw=x1-x0+1,bh=y1-y0+1;if(bh<8||bw/n/bh<.38||bw/n/bh>1)return null;
+ const col=Array.from({length:bw},(_,i)=>{let sum=0;for(let j=y0;j<=y1;j++)sum+=Math.min(1,v[j*w+x0+i]/peak);return sum;});
+ const splits=[0];
+ for(let i=1;i<n;i++){
+  const lo=Math.max(splits[splits.length-1]+3,Math.round((i-.26)*bw/n)),hi=Math.min(bw-3,Math.round((i+.26)*bw/n));let best=-1,score=Infinity;
+  for(let x=lo;x<=hi;x++){const z=col[x-1]+col[x];if(z<score){score=z;best=x;}}
+  if(best<0||score/(2*bh)>.35)return null;splits.push(best);
+ }
+ splits.push(bw);
+ return splits.slice(0,-1).map((l,i)=>{const rw=splits[i+1]-l,values=new Uint8Array(rw*bh);for(let y=0;y<bh;y++)for(let x=0;x<rw;x++)values[y*rw+x]=v[(y0+y)*w+x0+l+x];return {values,w:rw,h:bh};});
+}
+function refineCA(result,profile,w,h){
+ // CA/PA: check only a low-confidence OCR candidate containing 8. A clearly
+ // separated glyph resembling 9 is a candidate, never a confirmed value.
+ if(result.state!=='low'||!/^\d{2,3}$/.test(result.value)||!result.value.includes('8'))return result;
+ const parts=splitGlyphs(profile,w,h,result.value.length);if(!parts)return result;
+ let corrected='';for(let i=0;i<parts.length;i++){const p=parts[i],digit=result.value[i];corrected+=digit==='8'&&shape68(p,p.w,p.h)==='9'?'9':digit;}
+ if(corrected===result.value||!numberValue(corrected,200))return result;
+ return {value:corrected,state:'low',label:'9/8の形状から候補 '+corrected+'（OCR '+result.value+'・要確認）',choices:[...new Set([corrected,result.value,...(result.choices||[])])]};
+}
+
 function inBand(value,band){return !band||Number(value)>=band.min&&Number(value)<=band.max;}
 
 function cropCanvas(r){const c=document.createElement('canvas');c.width=Math.max(1,r.w);c.height=Math.max(1,r.h);c.getContext('2d').drawImage(src,r.x,r.y,r.w,r.h,0,0,c.width,c.height);return c;}
 function preproc(c,method,profile=null){
- const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,channels=[[],[],[]],values=method===3&&profile?profile.values:new Uint8Array(w*h);if(method===3&&!profile)return null;
+ const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,channels=[[],[],[]],values=method>=3&&profile?profile.values:new Uint8Array(w*h);if(method>=3&&!profile)return null;
  for(let i=0;i<w*h;i++)for(let k=0;k<3;k++)channels[k].push(p[i*4+k]);
  const bg=channels.map(median);
- if(method!==3)for(let i=0;i<w*h;i++){const a=[p[i*4],p[i*4+1],p[i*4+2]];values[i]=method===0?Math.max(...a):method===1?Math.max(0,...a.map((v,k)=>v-bg[k])):Math.max(0,a.reduce((sum,v,k)=>sum+v-bg[k],0)/3);}
+ if(method<3)for(let i=0;i<w*h;i++){const a=[p[i*4],p[i*4+1],p[i*4+2]];values[i]=method===0?Math.max(...a):method===1?Math.max(0,...a.map((v,k)=>v-bg[k])):Math.max(0,a.reduce((sum,v,k)=>sum+v-bg[k],0)/3);}
  const th=Math.max(otsu(values),method===0?85:method===1?12:10);
  let x0=w,y0=h,x1=-1,y1=-1;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(values[y*w+x]>th){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
  if(x1-x0<1||y1-y0<2)return null;
  const base=document.createElement('canvas');base.width=x1-x0+1;base.height=y1-y0+1;const b=base.getContext('2d'),im=b.createImageData(base.width,base.height);
- for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){const a=values[(y+y0)*w+x+x0]>th?0:255,i=(y*base.width+x)*4;im.data.set([a,a,a,255],i);}b.putImageData(im,0,0);
+ let greyMin=255,greyMax=0;if(method===4)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const v=values[y*w+x];greyMin=Math.min(greyMin,v);greyMax=Math.max(greyMax,v);}
+ for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){const v=values[(y+y0)*w+x+x0],a=method===4&&greyMax>greyMin?Math.round(255*(greyMax-v)/(greyMax-greyMin)):v>th?0:255,i=(y*base.width+x)*4;im.data.set([a,a,a,255],i);}b.putImageData(im,0,0);
  const out=document.createElement('canvas'),scale=method>=2?5:Math.max(2,Math.min(5,Math.ceil(50/base.height)));out.width=base.width*scale+40;out.height=base.height*scale+40;const o=out.getContext('2d');o.fillStyle='white';o.fillRect(0,0,out.width,out.height);o.imageSmoothingEnabled=true;o.drawImage(base,20,20,base.width*scale,base.height*scale);return out;
 }
 function timeout(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));}
@@ -1389,18 +1436,20 @@ function loadOCR(){
  return scriptPromise;
 }
 function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
-function pickCandidate(a,b,expectedMax,c=null,d=null,band=null){
- const candidates=[a,b,c,d].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
- if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':'')};
+function pickCandidate(a,b,expectedMax,c=null,d=null,band=null,e=null){
+ const candidates=[a,b,c,d,e].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
+ if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':''),choices:[]};
  const scores={};for(const r of candidates){if(!scores[r.value])scores[r.value]={n:0,max:0};scores[r.value].n++;scores[r.value].max=Math.max(scores[r.value].max,r.confidence);}
- const ordered=Object.entries(scores).sort((x,y)=>y[1].n-x[1].n||y[1].max-x[1].max);
- const matched=band?ordered.filter(x=>inBand(x[0],band)):ordered;
- const all=ordered.map(x=>x[0]).join(' / ');
- if(!matched.length)return {value:'',state:'blank',label:'文字色と不一致：候補 '+all+'（'+band.name+' '+band.min+'〜'+band.max+'）'};
+ const ordered=Object.entries(scores).sort((x,y)=>y[1].n-x[1].n||y[1].max-x[1].max),all=ordered.map(x=>x[0]),matched=band?ordered.filter(x=>inBand(x[0],band)):ordered;
+ if(!matched.length){
+  if(band?.soft)return {value:ordered[0][0],state:'low',label:'色に確信なし：候補 '+all.join(' / ')+'・要確認',choices:all};
+  return {value:'',state:'blank',label:'文字色と不一致：候補 '+all.join(' / ')+'（'+band.name+' '+band.min+'〜'+band.max+'）',choices:all};
+ }
  const [value,score]=matched[0],different=ordered.length>1,shifted=band&&value!==ordered[0][0];
- const low=different||score.max<80||score.n<2;
- return {value,state:low?'low':'ok',label:shifted?'文字色を参考に選択：候補 '+all:different?'候補 '+all:score.n>1?'複数処理一致・要確認':score.max<80?'低信頼・要確認':'単独候補・要確認'};
+ const low=different||score.max<80||score.n<2||!!band?.soft;
+ return {value,state:low?'low':'ok',label:shifted?'背景差で色を照合：候補 '+all.join(' / '):different?'候補 '+all.join(' / '):band?.soft?'色に確信なし・要確認':score.n>1?'複数処理一致・要確認':score.max<80?'低信頼・要確認':'単独候補・要確認',choices:low?all:[]};
 }
+
 $('start').onclick=async()=>{
  if(running||!imageReady)return;
  if(fields.some(f=>ui[f.id].input.value)&&!confirm('読み取り対象の入力済み数値も、新しい読み取り候補に置き換える？'))return;
@@ -1425,7 +1474,8 @@ $('start').onclick=async()=>{
    const third=!stop&&(quality==='careful'||unreliable(a)&&unreliable(b)||av&&bv&&av!==bv)?await recognize(2):null;
    const interim=pickCandidate(a,b,f.max,third,null,band);
    const fourth=!stop&&(quality==='careful'||interim.state!=='ok')?await recognize(3):null;
-   if(stop)break;const base=pickCandidate(a,b,f.max,third,fourth,band);const res=band?.min===6&&['6','8'].includes(base.value)?refine68(base,[a,b,third,fourth],band,shape68(profile,c.width,c.height)):base;setField(f.id,res.value,res.state,res.label,!!res.quick);$('progress').value=i+1;count();
+   if(stop)break;const before=pickCandidate(a,b,f.max,third,fourth,band),fifth=before.state!=='ok'&&!stop?await recognize(4):null;if(stop)break;
+   const base=pickCandidate(a,b,f.max,third,fourth,band,fifth);const res=f.max===200?refineCA(base,profile,c.width,c.height):band?.min===6?refine68(base,[a,b,third,fourth,fifth],band,shape68(profile,c.width,c.height)):base;setField(f.id,res.value,res.state,res.label,res.choices||[]);$('progress').value=i+1;count();
   }
   note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値が正しいか、元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
  }catch(e){note(stop?'中止したよ。':(e.message||'読み取りに失敗したよ。')+' 手入力や文字の貼り付けも使えるよ。');}
