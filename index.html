@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.0.1｜日本語能力名対応</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.1｜トップ・ユース別週間練習</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -54,7 +54,7 @@
 .prior-sunday-check{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:13px;min-height:44px;cursor:pointer}.prior-sunday-check input{appearance:auto;-webkit-appearance:auto;accent-color:#52e2b0;width:22px;height:22px;flex:0 0 22px;margin:0;cursor:pointer}.prior-sunday-check:has(input:checked){color:#b7ffdf}.prior-sunday-check input:focus-visible{outline:2px solid #52e2b0;outline-offset:3px}
 #mode-youth{grid-column:1/-1;font-size:13px} .modebar{grid-template-columns:repeat(4,minmax(0,1fr))}
 .y-heading{font-size:20px;margin:22px 0 5px}.y-card{padding:16px}.y-title{font-size:16px;font-weight:800;color:#d9fff0;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}.y-gap{margin-top:12px}.y-note{margin:8px 0 0;font-size:12px}.y-switch,.y-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.y-switch button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;color:#d4e2ed;font-size:13px;font-weight:700;cursor:pointer;padding:8px 4px}.y-switch button[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}.y-buttons button{font-size:13px;min-height:44px;padding:8px 4px;cursor:pointer}.y-link{border:0;background:none;color:#bce9dc;text-decoration:underline;padding:10px 0;font-size:12px;cursor:pointer}.y-danger{color:#ffb4ab}.y-history{font-size:12px;color:var(--muted);margin-bottom:8px}.y-history p{margin:5px 0}.y-result{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);overflow-wrap:anywhere}.y-result h3{font-size:15px;margin:0 0 8px;color:#b7fadd}.y-result p{font-size:13px;margin:6px 0}.y-result ul{font-size:13px;margin:6px 0 0;padding-left:20px}.y-result li{margin:5px 0}.y-route{background:#103b35;border-color:#3b9e80}.y-route h3{font-size:20px}.y-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.y-metric-grid .metric{padding:10px}.y-metric-grid .metric strong{font-size:22px}.y-bar{height:9px;background:#2b3c53;border-radius:9px;overflow:hidden;margin:7px 0}.y-bar i{height:100%;display:block;background:#52e2b0;border-radius:9px}.y-good{color:#96f6c9}.y-caution{color:#ffe0a3}.y-bad{color:#ffb4ab}.y-attr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}.y-attr span:last-child{text-align:right}.y-result .desc{font-size:12px}#y-error:empty,#y-storage-msg:empty{display:none}#y-form .field{min-width:0}#y-form .field input,#y-form .field select,#y-load,#y-history{min-width:0;max-width:100%}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.0.1｜日本語能力名対応</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.0.1 · 若手育成診断の日本語能力名を統一</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.1｜トップ・ユース別週間練習</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.1 · トップ／ユース・ES自動調整</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -153,9 +153,15 @@
 </section>
 
 <section id="week-panel" hidden>
-<h2 style="font-size:20px;margin:22px 0 5px">📅 週間トレーニング作成 <span style="font-size:12px;color:#52e2b0">V5.8.1</span></h2>
+<h2 style="font-size:20px;margin:22px 0 5px">📅 週間トレーニング作成 <span style="font-size:12px;color:#52e2b0">V6.1</span></h2>
 <p class="desc">Excelの正式名で月〜日の練習案を作成。試合前日は負荷を抑え、試合翌日はリカバリーと試合レビューを配置。試合がない週の休養日も選べるよ。海外FM24実践例をもとに運用方針を切り替えられるよ。</p>
 <div class="schedule-controls">
+<label class="sched-label" for="week-team" style="margin-top:0">対象チーム</label>
+<select id="week-team" class="wide-select"><option value="top" selected>⚽ トップチーム</option><option value="youth">🌱 ユースチーム</option></select>
+<p id="week-team-info" class="desc" style="margin:8px 0 12px">トップ：試合パフォーマンスと回復を重視。</p>
+<label class="sched-label" for="es-mode">ES枠（追加練習）の活用方針</label>
+<select id="es-mode" class="wide-select"><option value="auto" selected>自動調整（おすすめ）</option><option value="none">使用しない（休養）</option><option value="active">積極的に活用（余裕のある日だけ）</option></select>
+<p id="es-info" class="desc" style="margin:8px 0 12px">試合数・シーズン段階・疲労・対象チームで自動調整。試合の前後や高疲労・連戦の週は休養を優先。</p>
 <label class="sched-label" for="stage">シーズン段階（欧州リーグ目安）</label>
 <select id="stage" class="wide-select"><option value="pre">プレシーズン</option><option value="early">シーズン前半（8〜11月）</option><option value="mid" selected>シーズン中盤（12〜2月）</option><option value="late">シーズン後半（3〜5月）</option></select>
 <div id="preseason-options" class="preseason-options" hidden>
@@ -163,7 +169,7 @@
 <select id="preseason-type" class="wide-select"><option value="summer">☀️ 夏のプレシーズン</option><option value="winter">❄️ 冬のプレシーズン</option></select>
 <label class="sched-label" for="preseason-week">プレシーズン第何週？</label>
 <select id="preseason-week" class="wide-select"><option value="1">第1週</option><option value="2">第2週</option><option value="3">第3週</option><option value="4">第4週</option></select>
-<p class="desc" style="margin:8px 0 16px">夏は4週で強化と調整。冬は短い再調整を想定した軽めの配分だよ。試合が多ければ負荷を自動で下げるよ。</p>
+<p class="desc" style="margin:8px 0 16px">夏：第1週は再始動、第2週は強化ピーク、第3週は実戦移行、第4週は開幕調整。冬は短期調整。親善試合が多い週や高疲労の週は負荷を自動で下げるよ。</p>
 </div>
 <p class="desc" style="margin:8px 0 16px">区分の目安：8〜11月＝前半、12〜2月＝中盤、3〜5月＝後半。6〜7月と冬の休暇明けはプレシーズンを選んでね。</p>
 <label class="sched-label" for="training-model">海外FM24実践例を参考にした運用方針</label>
@@ -194,6 +200,7 @@
 </div>
 <div id="week-output" aria-live="polite"></div>
 <details class="week-reference"><summary>🌍 参考にした海外FM24の考え方</summary>
+<p class="sch-tip"><a href="https://community.sports-interactive.com/sigames-manual/football-manager-2024/training-r4961/" target="_blank" rel="noopener" style="color:#90e9d0">FM24公式トレーニングマニュアル</a>：休暇明けに適切な身体的負荷をかけることは長期的なフィットネスに役立つ一方、疲労がある状態では負荷を下げる必要がある。追加枠は試合のない期間に優先し、ユースでも過負荷に注意。以下の回数は独自の計画目安。</p>
 <p class="sch-tip">Passion4FM：強弱を交互にし、試合前は準備を増やす。JonasMorais：プレシーズンの基礎づくり、週1・週2試合の区別。Mike1987：週2試合向けスケジュールと回復重視。いずれも作成者の提案で、ゲーム内部の最適解を証明したものではありません。</p>
 <p class="sch-tip"><a href="https://www.passion4fm.com/football-manager-training-schedules-megapack/" target="_blank" rel="noopener" style="color:#90e9d0">Passion4FM</a> ／ <a href="https://www.fmscout.com/a-fm24-training-guide-and-schedules-by-jonasmorais.html" target="_blank" rel="noopener" style="color:#90e9d0">JonasMorais</a> ／ <a href="https://www.fmscout.com/a-mike-best-ever-fm24-training-schedules.html" target="_blank" rel="noopener" style="color:#90e9d0">Mike1987</a></p></details><details class="week-reference"><summary>📘 Excel収録メニューの一覧を見る</summary><div id="week-menu-reference"></div></details>
 
@@ -362,7 +369,7 @@ togglePreseasonControls();
 // A two-match week or high fatigue always overrides the planned load downwards.
 const preProfiles={
  summer:[
-  {label:'第1週・再始動',level:2,reason:'休暇明けの再始動。いきなり最大負荷にせず、持久力と基礎的な戦術から。'},
+  {label:'第1週・再始動',level:3,reason:'休暇明けは段階的に負荷を上げる。持久力と基礎技術を中心に、フィジカルを分散。'},
   {label:'第2週・強化ピーク',level:4,reason:'夏の強化期。試合数と疲労に余裕があればフィジカル練習を厚めに配置。'},
   {label:'第3週・実戦への移行',level:3,reason:'フィジカル維持に加えて戦術・攻守の連携、実戦準備を増やす。'},
   {label:'第4週・開幕調整',level:1,reason:'開幕に向け練習量を落とし、コンディションと試合準備を優先。'}
@@ -385,8 +392,19 @@ function updateModelInfo(){
  document.getElementById('training-model-info').innerHTML=modelNotes[model];
 }
 updateModelInfo();
+function updateTeamInfo(){
+ const youth=document.getElementById('week-team').value==='youth';
+ document.getElementById('week-team-info').textContent=youth?'ユース：技術・能力育成を優先。トップ練習とユース試合を兼ねる選手の総負荷は個別に確認。':'トップ：試合パフォーマンスと回復を重視。';
+}
+document.getElementById('week-team').addEventListener('change',()=>{
+ document.getElementById('training-model').value=document.getElementById('week-team').value==='youth'?'growth':'match';
+ updateTeamInfo();updateModelInfo();
+});
+updateTeamInfo();
 function buildWeek(){
  const games=gamechecks.filter(c=>c.checked).map(c=>Number(c.dataset.day)).sort((a,b)=>a-b);
+ const youth=document.getElementById('week-team').value==='youth';
+ const esMode=document.getElementById('es-mode').value;
  const stage=document.getElementById('stage').value;
  const focus=document.getElementById('priority').value;
  const requestedModel=document.getElementById('training-model').value;
@@ -406,24 +424,43 @@ function buildWeek(){
  const before=new Set(games.filter(n=>n>0).map(n=>n-1));
  const after=new Set(games.filter(n=>n<6).map(n=>n+1));
  if(priorSunday)after.add(0);
+ const fixtureDays=priorSunday?[-1,...games]:games;
+ const distanceAt=i=>fixtureDays.length?Math.min(...fixtureDays.map(g=>Math.abs(g-i))):7;
+ const matchContext=games.length+(priorSunday?1:0);
  const base=pool[focus];
  const levelOriginal=isPre?profile.level:(stage==='early'?3:2);
- const loadLevel=dense||tired||requestedModel==='busy'?1:games.length===1?Math.min(3,levelOriginal):levelOriginal;
+ const loadLevel=dense||tired||requestedModel==='busy'?1:matchContext>=1?Math.min(3,levelOriginal):levelOriginal;
  const notes=[];
  if(model!==requestedModel)notes.push('試合が2回あるか疲労が高いため、「過密日程・回復重視」を自動で適用したよ。');
  const availableRest=[0,1,2,3,4,5,6].filter(i=>!games.includes(i)&&!after.has(i)&&!before.has(i));
  let fullRest=-1;
  if(restChoice==='auto'){
-  if(games.length===0&&!priorSunday)fullRest=availableRest.includes(2)?2:(availableRest[0]??-1);
+  if(games.length===0)fullRest=availableRest.includes(2)?2:(availableRest[0]??-1);
  }else if(restChoice!=='none'){
   const requested=Number(restChoice);
   if(availableRest.includes(requested))fullRest=requested;
   else if(availableRest.length){fullRest=availableRest.reduce((a,b)=>Math.abs(b-requested)<Math.abs(a-requested)?b:a);notes.push('指定休養日が試合・前後日に重なるため、'+weekDays[fullRest]+'曜に移動。');}
   else notes.push('休養日に指定できる通常日がなかったため、試合後の回復を優先。');
  }
- let ordinary=0,physicalCount=0,usedPractice=false,cappedCount=0;
+ let ordinary=0,usedPractice=false,cappedCount=0;
  const physicalRotation=['持久力','筋力','速さ'];
- const selectPhysical=()=>physicalRotation[(physicalCount++)%physicalRotation.length];
+ // Pick at most one dedicated physical session on spaced ordinary days, away from known fixtures.
+ let physicalTarget=0;
+ if(model!=='busy'){
+  if(isPre){
+   physicalTarget=preseasonType==='summer'?[2,3,1,0][preseasonWeek-1]:[1,1,0,0][preseasonWeek-1];
+   if(matchContext>=2)physicalTarget=0;
+   else if(matchContext===1)physicalTarget=preseasonType==='summer'?[1,2,1,0][preseasonWeek-1]:0;
+  }else if(youth&&model==='growth'&&matchContext===0&&focus==='fitness')physicalTarget=1;
+ }
+ const physicalDays=new Map();
+ const physCandidates=availableRest.filter(i=>i!==fullRest&&distanceAt(i)>=3);
+ for(const i of physCandidates){
+  if(physicalDays.size>=physicalTarget)break;
+  if([...physicalDays.keys()].some(j=>Math.abs(i-j)<2))continue;
+  const rotateBy=isPre&&preseasonType==='summer'&&preseasonWeek===3?2:0;
+  physicalDays.set(i,physicalRotation[(physicalDays.size+rotateBy)%physicalRotation.length]);
+ }
  const perMenuLimits=new Set(['PK','セットプレイルーチン','地域支援活動','チームの結束']);
  const count=Object.fromEntries([...perMenuLimits].map(n=>[n,0]));
  const canUse=n=>!perMenuLimits.has(n)||count[n]<1;
@@ -450,26 +487,42 @@ function buildWeek(){
   eligible.sort((a,b)=>(preUsed[a]||0)-(preUsed[b]||0));
   return eligible[0]||'休養';
  };
- const prePlan=(distance,ordinary)=>{
+ const prePlan=(distance,ordinary,day)=>{
   const slots=[];
   const add=choices=>{const n=prePick(choices,slots);slots.push(n);preUsed[n]=(preUsed[n]||0)+1;};
   const preferred=base.filter(n=>!['総合','戦術','試合戦術','PK','セットプレイルーチン'].includes(n));
   const rotated=preTechnical.slice((preseasonWeek-1)*2).concat(preTechnical.slice(0,(preseasonWeek-1)*2));
   if(model==='busy'){add(preLight);return [slots[0],'休養','休養'];}
-  const physicalDay=distance>=3&&((preseasonType==='summer'&&preseasonWeek<=2)||(loadLevel>=2&&ordinary%2===1));
-  if(physicalDay&&ordinary%2===1){add(['持久力','筋力','速さ']);}
+  if(physicalDays.has(day)){add([physicalDays.get(day)]);}
   else if(loadLevel===1||distance===2){add(preLight);}
   else {add([...preferred,...rotated]);}
   if(loadLevel===1){if(distance>=3&&ordinary%2===1)add([...preferred,...rotated]);}
   else {add([...preferred,...rotated,...preLight]);}
-  if(loadLevel>=4&&model==='growth'&&games.length===0&&ordinary%2===1)add(preLight);
+  // The ES slot is filled centrally after base sessions are chosen.
   while(slots.length<3)slots.push('休養');
   return slots;
+ };
+ const youthUsed={};
+ const youthPlan=(distance,day)=>{
+  const slots=[];
+  const general=['フィールドプレイヤー','配球','ボールキープ','チャンス創出','決定力','後方からの組み立て','スペースの守備','攻撃時のポジショニング','守備時のポジショニング','サイド攻撃','ゴール守備','ボール支配'];
+  const preferred=base.filter(n=>n!=='試合戦術'&&n!=='戦術'&&n!=='総合');
+  const choices=[...new Set([...preferred,...general])];
+  const add=pool=>{
+   const available=pool.filter(n=>!slots.includes(n)&&canUse(n));
+   available.sort((a,b)=>(youthUsed[a]||0)-(youthUsed[b]||0));
+   const chosen=available[0]||'休養';slots.push(chosen);youthUsed[chosen]=(youthUsed[chosen]||0)+1;
+  };
+  if(physicalDays.has(day))add([physicalDays.get(day)]);
+  else if(distance===2)add(preLight);
+  else add(general);
+  add(choices);
+  return [...slots,'休養'];
  };
  const rows=[];
  for(let i=0;i<7;i++){
   const match=games.includes(i),prev=before.has(i),post=after.has(i);
-  const distance=games.length?Math.min(...games.map(g=>Math.abs(g-i))):7;
+  const distance=distanceAt(i);
   let slots=[],kind='通常練習';
   if(match){slots=['試合','休養','休養'];kind='試合日';}
   else if(post){slots=['リカバリー','試合レビュー','休養'];kind=prev?'連戦の合間（回復優先）':'試合翌日';}
@@ -478,7 +531,7 @@ function buildWeek(){
    const setpiece=focus==='setpiece'&&canUse('セットプレイルーチン');
    slots=['試合戦術',setpiece?'セットプレイルーチン':'休養','休養'];kind='試合前日（軽め）';
   }else if(i===fullRest){slots=['休養','休養','休養'];kind='指定休養日';}
-  else if(recoveryMode==='flex'&&(dense||tired)&&i>=2&&games.includes(i-2)&&!prev&&!match){
+  else if(recoveryMode==='flex'&&(dense||tired)&&fixtureDays.includes(i-2)&&!prev&&!match){
    // Optional recovery on MD+2 only when it doesn't displace match-eve preparation.
    slots=['リカバリー',isPre?prePick(preLight,[]):'戦術','休養'];kind='追加回復日（試合2日後）';
   }
@@ -488,7 +541,7 @@ function buildWeek(){
    const hard=(ordinary%2===0);
    ordinary++;
    if(isPre){
-    slots=prePlan(distance,ordinary);kind=model==='busy'?'過密日程：負荷抑制':'プレシーズン練習';
+    slots=prePlan(distance,ordinary,i);kind=model==='busy'?'過密日程：負荷抑制':'プレシーズン練習';
    }else if(model==='busy'){
     // In two-match weeks, do not place Match Tactics on an ordinary day:
     // it can create back-to-back Match Tactics on match day -2 and -1.
@@ -497,11 +550,12 @@ function buildWeek(){
     const lightSession=lightSessions[ordinary%lightSessions.length];
     slots=[distance<=2?lightSession:(a==='試合戦術'?lightSession:a),'休養','休養'];
     kind='過密日程：負荷抑制';
+   }else if(youth&&model==='growth'){
+    slots=youthPlan(distance,i);kind='ユース育成練習';
    }else if(model==='growth'){
     // Training development is for available days, never at the expense of pre-/post-match safety.
     const develop=['フィールドプレイヤー','総合','ボール支配','後方からの組み立て'];
-    slots=[hard?develop[(ordinary-1)%develop.length]:a,b,
-      games.length===0&&hard&&!tired?'チームの結束':'休養'];
+    slots=[hard?develop[(ordinary-1)%develop.length]:a,b,'休養'];
    }else {
     // Match-performance profile: tactical & technical content, tapered close to fixtures.
     if(distance===2)slots=['戦術',a,'休養'];
@@ -512,8 +566,10 @@ function buildWeek(){
     slots[1]='実戦形式';usedPractice=true;
    }
   }
+  // Keep ES empty until the policy pass, including model-specific schedules.
+  slots[2]='休養';
   slots=sanitize(slots);
-  if(isPre){
+  if(isPre||youth){
    const seen=new Set();
    slots=slots.map(n=>{
     if(n==='休養')return n;
@@ -533,9 +589,43 @@ function buildWeek(){
   const currentMatchEve=rows[i].kind.startsWith('試合前日');
   const idx=prevMatchEve&&!currentMatchEve?i:i-1;
   if(rows[idx].kind.startsWith('試合前日'))continue;
-  rows[idx].slots=rows[idx].slots.map(x=>x==='試合戦術'?'守備時のポジショニング':x);
+  rows[idx].slots=rows[idx].slots.map(x=>x==='試合戦術'?(rows[idx].slots.includes('守備時のポジショニング')?'攻撃時のポジショニング':'守備時のポジショニング'):x);
   adjustedTactics++;
  }
+ // ES allocation: default is conservative, particularly during fixtures. No ES in high fatigue, two-match contexts, or recovery model.
+ const esLabels={auto:'自動調整',none:'使用しない',active:'積極活用'};
+ let esTarget=0;
+ if(esMode!=='none'&&model!=='busy'&&matchContext<=1){
+  if(isPre){
+   if(preseasonType==='summer')esTarget=(youth?[2,3,2,0]:[1,2,1,0])[preseasonWeek-1];
+   else esTarget=(youth?[1,1,0,0]:[0,0,0,0])[preseasonWeek-1];
+   if(esMode==='active'&&((preseasonType==='summer'&&preseasonWeek<=3)||(preseasonType==='winter'&&preseasonWeek<=2)))esTarget=Math.min(3,esTarget+1);
+  }else esTarget=esMode==='active'?(youth?3:2):(youth?2:1);
+  if(matchContext===1){
+   if(!youth&&esMode==='auto')esTarget=0;
+   else esTarget=Math.min(esTarget,youth&&esMode==='active'?2:1);
+  }
+ }
+ let esCount=0;
+ const actualCounts={};
+ for(const r of rows)for(const name of r.slots)actualCounts[name]=(actualCounts[name]||0)+1;
+ const esBase=['チームの結束','配球','ボールキープ','攻撃時のポジショニング','守備時のポジショニング','セットプレイルーチン'];
+ const esFocus={balance:[],attack:['チャンス創出','決定力'],defense:['守備時のポジショニング','スペースの守備'],tactic:['攻撃時のポジショニング','守備時のポジショニング'],setpiece:['セットプレイルーチン','PK'],fitness:['チームの結束','ボールキープ']};
+ const esMenus=[...new Set([...(esFocus[focus]||[]),...esBase])];
+ const eligibleES=rows.map((r,i)=>({r,i})).filter(({r,i})=>
+  (r.kind==='通常練習'||r.kind==='ユース育成練習'||r.kind==='プレシーズン練習')&&distanceAt(i)>=3&&!physicalDays.has(i)&&!r.slots.includes('実戦形式')&&r.slots[2]==='休養');
+ const esDays=[];
+ for(const {r,i} of eligibleES){
+  if(esCount>=esTarget)break;
+  if(esDays.some(j=>Math.abs(j-i)<2))continue;
+  const candidates=esMenus.filter(n=>!r.slots.includes(n)&&(actualCounts[n]||0)<(perMenuLimits.has(n)?1:2));
+  candidates.sort((a,b)=>(actualCounts[a]||0)-(actualCounts[b]||0));
+  if(!candidates.length)continue;
+  const n=candidates[0];r.slots[2]=n;actualCounts[n]=(actualCounts[n]||0)+1;esDays.push(i);esCount++;
+ }
+ if(esCount<esTarget)notes.push('試合との間隔・フィジカル日・連日回避を優先し、ESは上限'+esTarget+'枠のうち'+esCount+'枠に抑えたよ。');
+ if(esMode!=='none'&&esTarget===0)notes.push('試合日程・疲労・調整週を考慮し、ESは休養を優先。');
+ if(youth)notes.push('ユースの育成を優先。トップ練習に参加する若手は二重負荷にならないよう確認してね。');
  if(adjustedTactics)notes.push('連日の「試合戦術」を'+adjustedTactics+'か所、軽めの戦術練習に置き換えたよ。');
  const reasons={early:'前半：戦術の定着と育成を両立。',mid:'中盤：チーム課題と試合準備を両立。',late:'後半：通常週は2枠の練習を維持し、疲労のある週だけ軽く調整。'};
  notes.unshift('PK・セットプレイルーチン・地域支援活動・チームの結束は、それぞれ週1回まで。');
@@ -546,15 +636,15 @@ function buildWeek(){
  if(tired)notes.push('疲労リスクが高いので練習枠を減らしたよ。');
  if(fullRest>=0)notes.push('指定休養日：'+weekDays[fullRest]+'曜日。');
  if(games.includes(6))notes.push('日曜に試合があるため、翌週月曜のリカバリー・試合レビューを忘れずに。');
- if(priorSunday)notes.push('前週日曜の試合後として、月曜にリカバリー・試合レビューを設定。');
+ if(priorSunday)notes.push(games.includes(0)?'前週日曜に続き月曜も試合の指定。月曜は試合を優先し、回復は翌日に設定。':'前週日曜の試合後として、月曜にリカバリー・試合レビューを設定。');
  if(restChoice==='none')notes.push('全休なしの指定。ただし回復状況に応じて休養を確保してね。');
  const loadLabels=['','軽め','中程度','やや高め','高め'];
- const heading=isPre?((preseasonType==='summer'?'☀️ 夏':'❄️ 冬')+'・'+profile.label):('シーズン'+stageLabels[stage]);
+ const heading=(youth?'🌱 ユース':'⚽ トップ')+'｜'+(isPre?((preseasonType==='summer'?'夏':'冬')+'・'+profile.label):('シーズン'+stageLabels[stage]));
  const why=isPre?profile.reason:reasons[stage];
- let out='<div class="sch-summary"><strong>📌 '+heading+'・'+games.length+'試合週</strong><p>運用方針：'+modelLabels[model]+' ／ 重点：'+focusLabels[focus]+' ／ 提案負荷：'+loadLabels[loadLevel]+'</p><p>'+why+'</p>'+(notes.length?'<p>'+notes.join(' ')+'</p>':'')+'</div>';
+ let out='<div class="sch-summary"><strong>📌 '+heading+'・'+games.length+'試合週</strong><p>運用方針：'+modelLabels[model]+' ／ 重点：'+focusLabels[focus]+' ／ 提案負荷：'+loadLabels[loadLevel]+'</p><p>ES：'+esLabels[esMode]+'・'+esCount+'枠 ／ 専用フィジカル：'+rows.flatMap(r=>r.slots).filter(n=>physicalRotation.includes(n)).length+'枠</p><p>'+why+'</p>'+(notes.length?'<p>'+notes.join(' ')+'</p>':'')+'</div>';
  rows.forEach(x=>{
   out+='<div class="schedule-day"><h3><span>'+x.day+'曜日</span><span class="daytype">'+x.kind+'</span></h3><div class="sessiongrid">';
-  x.slots.forEach((slot,k)=>{out+='<div class="sessionrow"><span class="sessionnum">'+(k===2?'追加':(k+1)+'枠目')+'</span><span class="sessiontext '+(slot==='休養'?'resttext':slot==='試合'?'matchtext':'')+'">'+escapeWeek(slot)+'</span></div>';});
+  x.slots.forEach((slot,k)=>{out+='<div class="sessionrow"><span class="sessionnum">'+(k===2?'ES':(k+1)+'枠目')+'</span><span class="sessiontext '+(slot==='休養'?'resttext':slot==='試合'?'matchtext':'')+'">'+escapeWeek(slot)+'</span></div>';});
   out+='</div></div>';
  });
  out+='<p class="sch-tip">運用方針は海外FM24ユーザーの練習設計を参考にした独自の組み合わせ。元のスケジュールを完全に再現したものでも、ゲーム内部の最適解でもないよ。練習名は提供されたExcelに合わせているよ。</p>';
