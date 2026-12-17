@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.1｜写真読み取り精度改善</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.2｜6・8の判別改善</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -61,7 +61,9 @@
 .o-card{padding:15px}.o-card .field{min-width:0}.o-card input,.o-card select{min-width:0;max-width:100%}.o-picture{margin-top:10px;background:#0b1422;border:1px solid var(--line);border-radius:10px;overflow:hidden}.o-picture canvas{width:100%;height:auto;display:block}.o-adjust{margin:12px 0;border:1px solid var(--line);background:#0e1b2e;border-radius:12px;padding:10px}.o-adjust summary{font-size:13px;color:#b7fadd;font-weight:700;cursor:pointer}.o-zoom{max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px;overscroll-behavior:contain}.o-zoom canvas{display:block;max-width:none;cursor:crosshair;height:auto}.o-adjust textarea{width:100%;background:#101f32;border:1px solid #45627d;color:white;font:16px inherit;font-size:16px;padding:10px;border-radius:8px;resize:vertical;margin-top:10px}.o-card progress{width:100%;height:13px;accent-color:var(--accent);margin-top:12px}.o-review-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px;font-size:14px}.o-mini{border:1px solid var(--line);background:#20374c;color:#d4e6f4;border-radius:8px;padding:8px;font-size:12px;min-height:38px}.o-rows{margin-top:8px}.o-row{display:grid;grid-template-columns:minmax(0,1fr) 60px 62px;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.o-row label{font-size:13px;overflow-wrap:anywhere}.o-row small{display:block;font-size:10px;color:var(--muted)}.o-row input{width:100%;min-width:0;background:#0c1a2a;border:1px solid #4c667e;color:#fff;border-radius:8px;padding:7px 3px;min-height:40px;text-align:center;font-size:16px;appearance:textfield}.o-row input::-webkit-outer-spin-button,.o-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.o-row input[data-state="low"]{border-color:#e6bb68}.o-row input[data-state="blank"]{border-color:#c6796b}.o-row input[data-state="ok"]{border-color:#51b798}.o-crop{width:60px;height:36px;object-fit:contain;background:#152135;border:1px solid var(--line);border-radius:5px;cursor:zoom-in}.o-crop-empty{font-size:11px;color:var(--muted);text-align:center}.o-check{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.o-check label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer}.o-check input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}.o-card button:disabled,.o-card input:disabled,.o-card select:disabled{opacity:.5;cursor:default}.o-detail{margin-top:9px;border:1px solid var(--line);background:#0e1b2e;border-radius:10px;padding:10px}.o-detail summary{cursor:pointer;font-size:13px;font-weight:700;color:#cce5f3}.o-modal{position:fixed;inset:0;background:#08111deb;display:flex;align-items:center;justify-content:center;padding:25px;z-index:100}.o-modal-inner{max-width:460px;width:100%;background:#142238;border:1px solid var(--line);padding:15px;border-radius:14px}.o-modal-inner img{width:100%;height:180px;object-fit:contain}.o-modal-inner p{font-size:14px;color:#d9fff0}
 
 .o-color-check{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e}.o-color-check label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;min-height:38px}.o-color-check input{accent-color:var(--accent);width:21px;height:21px;flex-shrink:0}.o-color-check p{font-size:12px;margin:5px 0 0}#o-review-filter[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.1｜写真読み取り精度改善</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.1 · 色分離と要確認リスト</p></header>
+
+.o-label-cell{min-width:0}.o-quick68{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.o-quick-digit{background:#152f42;color:#fce19a;border:1px solid #bd9550;border-radius:8px;font-size:15px;font-weight:700;min-width:40px;min-height:36px;padding:4px 8px;cursor:pointer}.o-quick-digit:focus-visible{outline:2px solid var(--accent)}.o-quick-digit:disabled{opacity:.5;cursor:not-allowed}
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.2｜6・8の判別改善</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.2 · 6・8の形状照合とワンタップ修正</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -98,7 +100,7 @@
     <button class="secondary" type="button" id="o-reset-box">初期位置に戻す</button>
    </details>
    <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（4種類の画像処理で比較）</option></select></label>
-   <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。色だけで数値は推測せず、色と一致する候補がなければ空欄で保留するよ。</p></div>
+   <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。色だけで数値は推測せず、色と一致する候補がなければ空欄で保留するよ。黄色の6・8は形状も照合するよ（試験機能）。</p></div>
    <button type="button" id="o-start" class="primary">数値を読み取る</button>
    <button type="button" id="o-stop" class="secondary" hidden>読み取りを中止</button>
    <progress id="o-progress" max="1" value="0" hidden></progress>
@@ -125,7 +127,7 @@
   <p class="desc" id="o-review-count"></p>
   <button id="o-review-filter" type="button" class="secondary" aria-pressed="false">要確認だけ表示</button>
   <p class="desc y-gap" id="o-filter-note" hidden>要確認の項目だけ表示中。全項目を確認するには「すべての項目を表示」を押してね。</p>
-  <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。緑でも正しいとは限らないよ。</p>
+  <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。6・8の判別に迷う項目は数字ボタンをタップして修正できるよ。緑でも正しいとは限らないよ。</p>
   <div id="o-fields"></div>
   <div class="o-check"><label><input type="checkbox" id="o-confirm">表示された数値と撮影時期を確認した</label></div>
   <p class="warn" id="o-error" role="alert"></p>
@@ -1238,7 +1240,7 @@ function needsReview(f){const u=ui[f.id];return !!(u.scanned||u.input.value)&&u.
 function count(){const n=fields.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+fields.length+'件';$('review-count').textContent='要確認 '+fields.filter(needsReview).length+'件（未読・単独候補・不一致など）';groups.forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
 function applyReviewFilter(){for(const g of groups){for(const f of g.items)ui[f.id].row.hidden=reviewOnly&&!needsReview(f);const detail=ui[g.id+'-detail'];detail.hidden=reviewOnly&&!g.items.some(needsReview);if(reviewOnly&&!detail.hidden)detail.open=true;}$('review-filter').textContent=reviewOnly?'すべての項目を表示':'要確認だけ表示';$('review-filter').setAttribute('aria-pressed',String(reviewOnly));$('filter-note').hidden=!reviewOnly;}
 
-function setField(id,value,state,label){const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;}
+function setField(id,value,state,label,quick=false){const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;u.quick.hidden=!quick;}
 function clearFields(){reviewOnly=false;for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].scanned=false;ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();applyReviewFilter();}
 function clearIdentity(){for(const k of ['name','age','pos','year','month','paste'])$(k).value='';}
 function hasData(){return ['name','age','year','month','pos'].some(k=>$(k).value)||fields.some(f=>ui[f.id].input.value);}
@@ -1253,10 +1255,12 @@ function buildUI(){
    const row=document.createElement('div');row.className='o-row';
    const label=document.createElement('label');label.htmlFor='o-val-'+f.id;label.textContent=f.label;
    const status=document.createElement('small');label.append(status);
+   const cell=document.createElement('div');cell.className='o-label-cell';const quick=document.createElement('div');quick.className='o-quick68';quick.hidden=true;
    const crop=document.createElement('img');crop.className='o-crop';crop.hidden=true;crop.alt=f.label+'の拡大';crop.tabIndex=0;crop.setAttribute('role','button');crop.onclick=()=>zoomCrop(f,crop.src);crop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crop.click();}};
    const empty=document.createElement('span');empty.className='o-crop-empty';empty.textContent='—';
-   const inp=document.createElement('input');Object.assign(inp,{type:'number',inputMode:'numeric',id:'o-val-'+f.id,min:'1',max:String(f.max),step:'1',placeholder:'—'});inp.oninput=()=>{inp.dataset.state=numberValue(inp.value,f.max)?'ok':'blank';status.textContent=inp.value?'手入力・修正':'未入力';unconfirm();count();};
-   const cropWrap=document.createElement('div');cropWrap.append(crop,empty);row.append(label,cropWrap,inp);rows.append(row);ui[f.id]={input:inp,crop,empty,status,row,scanned:false};
+   const inp=document.createElement('input');Object.assign(inp,{type:'number',inputMode:'numeric',id:'o-val-'+f.id,min:'1',max:String(f.max),step:'1',placeholder:'—'});inp.oninput=()=>{inp.dataset.state=numberValue(inp.value,f.max)?'ok':'blank';status.textContent=inp.value?'手入力・修正':'未入力';quick.hidden=true;unconfirm();count();};
+   for(const digit of ['6','8']){const b=document.createElement('button');b.type='button';b.textContent=digit;b.className='o-quick-digit';b.setAttribute('aria-label',f.label+'を'+digit+'に修正');b.onclick=()=>{if(running)return;setField(f.id,digit,'ok','手動で確認・修正');unconfirm();count();};quick.append(b);}
+   cell.append(label,quick);const cropWrap=document.createElement('div');cropWrap.append(crop,empty);row.append(cell,cropWrap,inp);rows.append(row);ui[f.id]={input:inp,crop,empty,status,row,quick,scanned:false};
   }
   details.append(rows);$('fields').append(details);
  }
@@ -1326,6 +1330,40 @@ function foregroundProfile(c){
  else if(g-r>25&&g-b>25)band={min:11,max:15,name:'緑'};
  return {values,band};
 }
+// Conservative single-digit 6/8 shape comparison: relative darkness of upper and lower
+// interior regions after local foreground extraction, evaluated with three crop thresholds.
+function shape68(profile,w,h){
+ if(!profile||!profile.values||w<5||h<8||profile.values.length!==w*h)return null;
+ const v=profile.values,peak=percentile(Array.from(v).filter(x=>x>0),.98);if(peak<35)return null;
+ const votes=[];
+ for(const threshold of [.32,.38,.44]){
+  let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(v[y*w+x]>peak*threshold){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  const bw=x1-x0+1,bh=y1-y0+1;if(bw<5||bh<8||bw/bh<.4||bw/bh>1)continue;
+  const sample=(col,row)=>{
+   const x=Math.max(x0,Math.min(x1,x0+(col+.5)*bw/40-.5)),y=Math.max(y0,Math.min(y1,y0+(row+.5)*bh/60-.5));
+   const i=Math.floor(x),j=Math.floor(y),u=x-i,t=y-j,at=(xx,yy)=>Math.min(1,v[yy*w+xx]/peak);
+   return (1-t)*((1-u)*at(i,j)+u*at(Math.min(i+1,x1),j))+t*((1-u)*at(i,Math.min(j+1,y1))+u*at(Math.min(i+1,x1),Math.min(j+1,y1)));
+  };
+  const up=[],lo=[];for(let y=13;y<27;y++)for(let x=14;x<28;x++)up.push(sample(x,y));for(let y=32;y<46;y++)for(let x=14;x<28;x++)lo.push(sample(x,y));
+  const upper=percentile(up,.15),lower=percentile(lo,.15),delta=upper-lower;
+  if(delta>=.25&&lower<=.50)votes.push('6');
+  else if(delta>=-.12&&delta<=.17&&upper<=.67&&lower<=.58)votes.push('8');
+ }
+ if(votes.length>=2&&votes.every(x=>x===votes[0]))return votes[0];return null;
+}
+function refine68(result,candidates,band,shape){
+ if(!band||band.min!==6||band.max!==10||!['6','8'].includes(result.value))return result;
+ const valid=candidates.flatMap(r=>{const v=r&&numberValue(r.text,20);return v&&inBand(v,band)?[v]:[];});
+ // Never use shape to override another plausible digit or to invent a value with no OCR evidence.
+ if(valid.some(v=>v!=='6'&&v!=='8'))return result;
+ if(shape&&shape!==result.value){
+  if(result.state==='ok')return {...result,state:'low',label:'OCRと形状が不一致：'+result.value+' / '+shape+'（要確認）',quick:true};
+  return {value:shape,state:'low',label:'形状から'+shape+'を候補に変更（OCR '+result.value+'・要確認）',quick:true};
+ }
+ if(result.state==='low'||!shape)return {...result,state:'low',label:shape?result.label+'・形状一致':result.label+'・6/8要確認',quick:true};
+ return result;
+}
 function inBand(value,band){return !band||Number(value)>=band.min&&Number(value)<=band.max;}
 
 function cropCanvas(r){const c=document.createElement('canvas');c.width=Math.max(1,r.w);c.height=Math.max(1,r.h);c.getContext('2d').drawImage(src,r.x,r.y,r.w,r.h,0,0,c.width,c.height);return c;}
@@ -1350,7 +1388,7 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','save','confirm'])$(k).disabled=on;for(const f of fields)ui[f.id].input.disabled=on;}
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
 function pickCandidate(a,b,expectedMax,c=null,d=null,band=null){
  const candidates=[a,b,c,d].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
  if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':'')};
@@ -1387,7 +1425,7 @@ $('start').onclick=async()=>{
    const third=!stop&&(quality==='careful'||unreliable(a)&&unreliable(b)||av&&bv&&av!==bv)?await recognize(2):null;
    const interim=pickCandidate(a,b,f.max,third,null,band);
    const fourth=!stop&&(quality==='careful'||interim.state!=='ok')?await recognize(3):null;
-   if(stop)break;const res=pickCandidate(a,b,f.max,third,fourth,band);setField(f.id,res.value,res.state,res.label);$('progress').value=i+1;count();
+   if(stop)break;const base=pickCandidate(a,b,f.max,third,fourth,band);const res=band?.min===6&&['6','8'].includes(base.value)?refine68(base,[a,b,third,fourth],band,shape68(profile,c.width,c.height)):base;setField(f.id,res.value,res.state,res.label,!!res.quick);$('progress').value=i+1;count();
   }
   note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値が正しいか、元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
  }catch(e){note(stop?'中止したよ。':(e.message||'読み取りに失敗したよ。')+' 手入力や文字の貼り付けも使えるよ。');}
