@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.0｜若手育成診断</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.0.1｜日本語能力名対応</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -54,7 +54,7 @@
 .prior-sunday-check{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:13px;min-height:44px;cursor:pointer}.prior-sunday-check input{appearance:auto;-webkit-appearance:auto;accent-color:#52e2b0;width:22px;height:22px;flex:0 0 22px;margin:0;cursor:pointer}.prior-sunday-check:has(input:checked){color:#b7ffdf}.prior-sunday-check input:focus-visible{outline:2px solid #52e2b0;outline-offset:3px}
 #mode-youth{grid-column:1/-1;font-size:13px} .modebar{grid-template-columns:repeat(4,minmax(0,1fr))}
 .y-heading{font-size:20px;margin:22px 0 5px}.y-card{padding:16px}.y-title{font-size:16px;font-weight:800;color:#d9fff0;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}.y-gap{margin-top:12px}.y-note{margin:8px 0 0;font-size:12px}.y-switch,.y-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.y-switch button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;color:#d4e2ed;font-size:13px;font-weight:700;cursor:pointer;padding:8px 4px}.y-switch button[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}.y-buttons button{font-size:13px;min-height:44px;padding:8px 4px;cursor:pointer}.y-link{border:0;background:none;color:#bce9dc;text-decoration:underline;padding:10px 0;font-size:12px;cursor:pointer}.y-danger{color:#ffb4ab}.y-history{font-size:12px;color:var(--muted);margin-bottom:8px}.y-history p{margin:5px 0}.y-result{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);overflow-wrap:anywhere}.y-result h3{font-size:15px;margin:0 0 8px;color:#b7fadd}.y-result p{font-size:13px;margin:6px 0}.y-result ul{font-size:13px;margin:6px 0 0;padding-left:20px}.y-result li{margin:5px 0}.y-route{background:#103b35;border-color:#3b9e80}.y-route h3{font-size:20px}.y-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.y-metric-grid .metric{padding:10px}.y-metric-grid .metric strong{font-size:22px}.y-bar{height:9px;background:#2b3c53;border-radius:9px;overflow:hidden;margin:7px 0}.y-bar i{height:100%;display:block;background:#52e2b0;border-radius:9px}.y-good{color:#96f6c9}.y-caution{color:#ffe0a3}.y-bad{color:#ffb4ab}.y-attr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}.y-attr span:last-child{text-align:right}.y-result .desc{font-size:12px}#y-error:empty,#y-storage-msg:empty{display:none}#y-form .field{min-width:0}#y-form .field input,#y-form .field select,#y-load,#y-history{min-width:0;max-width:100%}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.0｜若手育成診断</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.0 · 若手育成ルート診断／成長記録</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.0.1｜日本語能力名対応</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.0.1 · 若手育成診断の日本語能力名を統一</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -130,12 +130,14 @@
    <label class="field y-gap">現在の試合レベル（本人との相性）<select id="y-level"><option value="">不明</option><option value="fit">適切・競争できる</option><option value="easy">低すぎる</option><option value="hard">高すぎる</option></select></label>
    <div class="sectiontitle">育成面の性格（1〜20）</div>
    <div id="y-personality" class="formgrid"></div>
+   <p class="desc y-note">「意志の強さ」は通常のメンタル能力値。プロらしさ・野心は隠し能力値だよ。</p>
    <div class="sectiontitle">育成リスク（1〜20）</div>
    <div id="y-risk" class="formgrid"></div>
+   <p class="desc y-note">故障頻発性は高いほど負傷リスクが高い。順応性は高いほど環境に適応しやすい目安。</p>
    <label class="field y-gap">レンタル先などの環境<select id="y-country"><option value="">未定／不明</option><option value="home">国内・慣れた環境</option><option value="abroad">海外・新しい環境</option></select></label>
    <div class="sectiontitle">試合起用・選手管理（1〜20）</div>
    <div id="y-matchattrs" class="formgrid"></div>
-   <p class="desc y-note">継続性などは試合起用の補助材料。成長点には加算しないよ。</p>
+   <p class="desc y-note">継続性などは試合起用の補助材料。成長点には加算しないよ。「気まぐれ」（Temperament）は高いほど感情をコントロールしやすい目安。</p>
   </div>
   <label class="field y-gap">負傷状況<select id="y-injury"><option value="">不明</option><option value="ok">問題なし</option><option value="often">負傷が多い</option><option value="rehab">長期離脱中・復帰過程</option></select></label>
   <button class="primary" type="submit">育成方針を診断する</button>
@@ -145,7 +147,7 @@
  <div id="y-results" aria-live="polite"></div>
  <details class="week-reference"><summary>判定基準・注意点</summary>
   <p class="sch-tip">半年換算のCA増加量（非常に順調／順調）：14〜17歳 +8／+4、18〜20歳 +6／+3、21〜23歳 +4／+2、24〜26歳 +3／+2。正の増加で基準未満なら緩やか、0なら横ばい、負なら低下。上限まで5以内や負傷・短期測定の影響を別途考慮する。これは暫定的な独自基準であり、成長速度の保証ではない。</p>
-  <p class="sch-tip">性格指標は全3項目がある場合のみ（プロ意識50%・野心30%・勝利意欲20%）×5。試合起用・負傷・適応力・PAと混ぜず評価。実数値の差や星数のみで放出を判断しない。</p>
+  <p class="sch-tip">性格指標は全3項目がある場合のみ（プロらしさ50%・野心30%・意志の強さ20%）×5。試合起用・負傷・順応性・PAと混ぜず評価。実数値の差や星数のみで放出を判断しない。</p>
   <p class="sch-tip">17歳以下は練習環境とユース出場、18歳以上は実戦を重視。レンタルは先発レギュラー以上を原則とするようすけの方針。施設・リーグの相性・本人の状況も確認。すべて独自の判断支援であり、FM24の内部計算式ではない。</p>
  </details>
 </section>
@@ -562,7 +564,7 @@ function buildWeek(){
 (()=>{
 'use strict';
 const $=id=>document.getElementById('y-'+id);
-const attrGroups={personality:[['pro','プロ意識'],['amb','野心'],['det','勝利意欲']],risk:[['prone','負傷しやすさ'],['adapt','適応力']],matchattrs:[['cons','継続性'],['big','重要な試合'],['pressure','プレッシャー'],['temper','気性']]};
+const attrGroups={personality:[['pro','プロらしさ'],['amb','野心'],['det','意志の強さ']],risk:[['prone','故障頻発性'],['adapt','順応性']],matchattrs:[['cons','継続性'],['big','重要な試合'],['pressure','プレッシャー'],['temper','気まぐれ']]};
 const attrDefs=Object.values(attrGroups).flat();
 const detailed=['minutes','available','facility','level','country',...attrDefs.map(x=>x[0])];
 const fieldIds=['name','age','pos','year','month','ca','pa','old','period','benchmark','cs','ps','team','chance','actual','injury',...detailed];
@@ -663,15 +665,15 @@ function assess(v){
  }).join('');
  let personality=null;
  if(full&&['pro','amb','det'].every(id=>vals[id]!==null))personality=Math.round((vals.pro*.5+vals.amb*.3+vals.det*.2)*5);
- if(full&&vals.pro!==null){if(vals.pro<=9){warnings.push('プロ意識が低め。');actions.push('プロ意識の高い選手とのメンタリングを検討し、練習評価を観察する。');}else if(vals.pro>=15)strengths.push('プロ意識が高い。');}
+ if(full&&vals.pro!==null){if(vals.pro<=9){warnings.push('プロらしさが低め。');actions.push('プロらしさの高い選手とのメンタリングを検討し、練習評価を観察する。');}else if(vals.pro>=15)strengths.push('プロらしさが高い。');}
  if(full&&vals.amb!==null&&vals.amb<=9)warnings.push('野心が低め。本人の成長推移と起用環境を確認。');
- if(full&&vals.det!==null&&vals.det<=9)warnings.push('勝利意欲が低め。性格面と実際の取り組みを確認。');
+ if(full&&vals.det!==null&&vals.det<=9)warnings.push('意志の強さが低め。性格面と実際の取り組みを確認。');
  if(v.injury==='often'||(full&&vals.prone!==null&&vals.prone>=15)){warnings.push('負傷による練習・試合機会の減少に注意。');actions.push('負傷リスク表示、疲労、試合間隔を見て負荷を調整。');}
  if(full&&vals.adapt!==null&&vals.adapt<=9&&v.country==='abroad'){warnings.push('新しい海外環境への適応に注意。');actions.push('国内・慣れた環境のレンタル候補や言語・サポート体制も比較。');}
  if(full&&vals.cons!==null&&vals.cons<=9)warnings.push('継続性が低め。試合での出来の波を考慮（成長評価には反映しない）。');
  if(full&&vals.big!==null&&vals.big<=9)warnings.push('重要な試合での起用はパフォーマンスを確認しながら。');
  if(full&&vals.pressure!==null&&vals.pressure<=9)warnings.push('プレッシャーへの対応を観察しながら段階的に起用。');
- if(full&&vals.temper!==null&&vals.temper<=9)warnings.push('気性は選手管理・メンタル面の補助材料として確認。');
+ if(full&&vals.temper!==null&&vals.temper<=9)warnings.push('気まぐれが低め（Temperament）。感情面・選手管理に注意。');
  if(actualLow)actions.push('現在の所属で起用が少ない理由を確認し、実戦機会を確保する。');
  if(full&&v.facility==='low')actions.push('練習施設の良い環境と比較する。');
  if(full&&v.level==='easy')actions.push('試合レベルが低すぎないか、次の段階のカテゴリーを検討。');
@@ -685,9 +687,9 @@ function render(v){
  let out=card(a.route,para((v.name.trim()?v.name+' ／ ':'')+v.age+'歳'+(v.pos?'・'+v.pos:'')+'・'+(v.mode==='full'?'詳細診断':'簡易診断'),'desc')+para(a.explain),'y-route');
  let metrics=v.ability==='ca'?metric('現在CA',fmt(a.ca))+metric('PA',fmt(a.pa))+metric('実測CA変化',a.diff===null?'—':sign(a.diff))+metric('残りの伸びしろ',fmt(a.gap)):metric('現在の星',v.cs)+metric('潜在の星',v.ps||'—');
  out+=card('① 成長実績：'+a.growth,'<div class="y-metric-grid">'+metrics+'</div>'+(a.gap!==null?para('PAへの到達割合 '+(a.ca/a.pa*100).toFixed(1)+'%','desc')+bar(a.ca/a.pa*100):'')+(a.rate!==null?para('半年換算：'+sign(a.rate)):'')+list(a.growthNotes));
- out+=card('② 育成面の性格',full?(a.personality===null?para('3項目がそろうと性格指標を表示。未入力は評価しない。','desc'):para('性格指標 '+a.personality+' / 100点（独自配点）','y-good')+bar(a.personality))+a.stats('personality'):para('詳細診断でプロ意識・野心・勝利意欲を評価できるよ。','desc'));
- out+=card('③ 育成リスク',para('負傷状況：'+({'':'不明',ok:'問題なし',often:'負傷が多い',rehab:'離脱・復帰中'}[v.injury]||'不明'))+(full?a.stats('risk')+para('適応力は海外などの環境変化を考える材料。','desc'):para('詳細診断で負傷しやすさ・適応力を確認。','desc')));
- out+=card('④ 試合起用・選手管理',full?a.stats('matchattrs')+para('成長指標とは独立した参考評価。','desc'):para('詳細診断で継続性・重要な試合・プレッシャー・気性を確認。','desc'));
+ out+=card('② 育成面の性格',full?(a.personality===null?para('3項目がそろうと性格指標を表示。未入力は評価しない。','desc'):para('性格指標 '+a.personality+' / 100点（独自配点）','y-good')+bar(a.personality))+a.stats('personality'):para('詳細診断でプロらしさ・野心・意志の強さを評価できるよ。','desc'));
+ out+=card('③ 育成リスク',para('負傷状況：'+({'':'不明',ok:'問題なし',often:'負傷が多い',rehab:'離脱・復帰中'}[v.injury]||'不明'))+(full?a.stats('risk')+para('故障頻発性は高いほど負傷リスクが高い。順応性は海外などの環境変化を考える材料。','desc'):para('詳細診断で故障頻発性・順応性を確認。','desc')));
+ out+=card('④ 試合起用・選手管理',full?a.stats('matchattrs')+para('成長指標とは独立した参考評価。気まぐれ（Temperament）は高いほど感情をコントロールしやすい。','desc'):para('詳細診断で継続性・重要な試合・プレッシャー・気まぐれを確認。','desc'));
  out+=card('⑤ 育成環境',para('現在の所属：'+teamText[v.team])+para('トップ起用見込み：'+roleText[v.chance])+para('実際の起用：'+roleText[v.actual])+(full?(num(v.minutes)!==null?para('出場分数：'+v.minutes+'分'+(a.share!==null?' ／ '+v.available+'分':'')):'')+(a.share!==null?para('出場可能時間に対する割合 '+Math.round(a.share*100)+'%')+bar(a.share*100):'')+para('施設：'+({'':'不明',high:'良好以上',middle:'標準的',low:'低い'}[v.facility]))+para('試合レベル：'+({'':'不明',fit:'適切',easy:'低すぎる',hard:'高すぎる'}[v.level])):''));
  out+=card('長所・懸念点',para('長所','y-good')+(a.strengths.length?list(a.strengths):para('入力内容から特記できる強みは未判定。','desc'))+para('懸念点','y-caution')+(a.warnings.length?list(a.warnings):para('入力済み項目に大きな懸念は見当たらない。未入力項目は除く。','desc')));
  out+=card('今後半年の育成プラン',list([...new Set(a.actions)])+para('この診断は独自の目安。実際の役割・試合内容・スタッフ評価を優先してね。','desc'));
