@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.1｜トップ・ユース別週間練習</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.2｜レンタル先評価・比較</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -54,14 +54,85 @@
 .prior-sunday-check{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:13px;min-height:44px;cursor:pointer}.prior-sunday-check input{appearance:auto;-webkit-appearance:auto;accent-color:#52e2b0;width:22px;height:22px;flex:0 0 22px;margin:0;cursor:pointer}.prior-sunday-check:has(input:checked){color:#b7ffdf}.prior-sunday-check input:focus-visible{outline:2px solid #52e2b0;outline-offset:3px}
 #mode-youth{grid-column:1/-1;font-size:13px} .modebar{grid-template-columns:repeat(4,minmax(0,1fr))}
 .y-heading{font-size:20px;margin:22px 0 5px}.y-card{padding:16px}.y-title{font-size:16px;font-weight:800;color:#d9fff0;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}.y-gap{margin-top:12px}.y-note{margin:8px 0 0;font-size:12px}.y-switch,.y-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.y-switch button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;color:#d4e2ed;font-size:13px;font-weight:700;cursor:pointer;padding:8px 4px}.y-switch button[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}.y-buttons button{font-size:13px;min-height:44px;padding:8px 4px;cursor:pointer}.y-link{border:0;background:none;color:#bce9dc;text-decoration:underline;padding:10px 0;font-size:12px;cursor:pointer}.y-danger{color:#ffb4ab}.y-history{font-size:12px;color:var(--muted);margin-bottom:8px}.y-history p{margin:5px 0}.y-result{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);overflow-wrap:anywhere}.y-result h3{font-size:15px;margin:0 0 8px;color:#b7fadd}.y-result p{font-size:13px;margin:6px 0}.y-result ul{font-size:13px;margin:6px 0 0;padding-left:20px}.y-result li{margin:5px 0}.y-route{background:#103b35;border-color:#3b9e80}.y-route h3{font-size:20px}.y-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}.y-metric-grid .metric{padding:10px}.y-metric-grid .metric strong{font-size:22px}.y-bar{height:9px;background:#2b3c53;border-radius:9px;overflow:hidden;margin:7px 0}.y-bar i{height:100%;display:block;background:#52e2b0;border-radius:9px}.y-good{color:#96f6c9}.y-caution{color:#ffe0a3}.y-bad{color:#ffb4ab}.y-attr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}.y-attr span:last-child{text-align:right}.y-result .desc{font-size:12px}#y-error:empty,#y-storage-msg:empty{display:none}#y-form .field{min-width:0}#y-form .field input,#y-form .field select,#y-load,#y-history{min-width:0;max-width:100%}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.1｜トップ・ユース別週間練習</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.1 · トップ／ユース・ES自動調整</p></header>
+#mode-youth,#mode-loan{grid-column:span 2;font-size:13px}
+.loan-card{padding:16px}.loan-note{margin:8px 0 0;font-size:12px}.loan-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px}.loan-section-head h3{font-size:16px;margin:0;color:#d9fff0}.loan-offer .loan-section-head{margin-top:0}.loan-offer-title{font-weight:800;color:#b7fadd}.loan-remove{color:#ffb4ab;background:#253041;border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;cursor:pointer}.loan-remove:disabled{opacity:.35;cursor:default}.loan-card .field{min-width:0}.loan-card input,.loan-card select{min-width:0;max-width:100%}.loan-result{padding:14px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow-wrap:anywhere}.loan-result h3{font-size:16px;margin:0;line-height:1.4}.loan-result p{font-size:13px;margin:6px 0}.loan-result .desc{font-size:12px}.loan-result ul{padding-left:20px;margin:8px 0;font-size:13px}.loan-result li{margin:5px 0}.loan-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.loan-score{flex-shrink:0;white-space:nowrap;font-weight:800;font-size:22px;color:#b7fadd}.loan-tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;border:1px solid var(--line);border-radius:10px;margin:8px 0 3px}.loan-tag.ok{background:#145244;color:#d6fff1}.loan-tag.caution{color:#ffe0a3;background:#42372b}.loan-tag.bad{color:#ffb4ab;background:#442f34}.loan-scoreline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.loan-scoreline span:last-child{white-space:nowrap}.loan-progress{display:flex;height:7px;background:#293b50;border-radius:7px;overflow:hidden;margin:4px 0 8px}.loan-progress .known{background:#52e2b0}.loan-progress .unknown{background:#c3a471}.loan-detail{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.loan-detail summary{cursor:pointer;font-size:13px;color:#b6edda;font-weight:700}.loan-summary{background:#103b35;border-color:#3b9e80}.loan-label-muted{color:var(--muted)}#loan-error:empty{display:none}
+
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.2｜レンタル先評価・比較</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.2 · レンタル先比較／若手の保存データ連携</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
 <button class="mode" id="mode-library" type="button" aria-selected="false" onclick="setMode('library')">📚 全練習</button>
 <button class="mode" id="mode-week" type="button" aria-selected="false" onclick="setMode('week')">📅 週間練習</button>
 <button class="mode" id="mode-youth" type="button" aria-selected="false" onclick="setMode('youth')">🌱 若手育成診断</button>
+<button class="mode" id="mode-loan" type="button" aria-selected="false" onclick="setMode('loan')">🔄 レンタル先評価</button>
 </div>
+<section id="loan-panel" hidden>
+ <h2 class="y-heading">🔄 レンタル先評価・比較</h2>
+ <p class="desc">出場機会を最優先に、現在のセーブデータのリーグ・クラブ環境で候補を比較するよ。</p>
+ <form id="loan-form" novalidate>
+  <div class="card loan-card">
+   <div class="y-title">選手情報</div>
+   <label class="field">若手育成診断の保存済み選手<select id="loan-player"><option value="">手動入力</option></select></label>
+   <button type="button" class="secondary" id="loan-reload" hidden>選択選手の最新記録を反映</button>
+   <p id="loan-player-msg" class="desc loan-note" aria-live="polite"></p>
+   <label class="field y-gap">選手名（任意）<input id="loan-name" maxlength="100" placeholder="例：Marques"></label>
+   <div class="formgrid y-gap">
+    <label class="field">年齢<input id="loan-age" type="number" min="14" max="45" step="1" inputmode="numeric" placeholder="19"></label>
+    <label class="field">ポジション<select id="loan-pos"><option value="">任意</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option>AM</option><option>WG／IF</option><option>ST</option><option>複数・その他</option></select></label>
+    <label class="field">現在の能力 CA（任意）<input id="loan-ca" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="115"></label>
+    <label class="field">潜在的能力 PA（任意）<input id="loan-pa" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="170"></label>
+    <label class="field">順応性（任意）<input id="loan-adapt" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="15"></label>
+    <label class="field">所属するクラブの国<select id="loan-home"><option value="DE" selected>🇩🇪 ドイツ</option><option value="AT">🇦🇹 オーストリア</option><option value="BE">🇧🇪 ベルギー</option><option value="NL">🇳🇱 オランダ</option><option value="IT">🇮🇹 イタリア</option><option value="other">その他／不明</option></select></label>
+   </div>
+   <p class="desc loan-note">CAが分からなくても手動のリーグ適合評価で比較可能。保存済み選手の記録は読み取り専用で、ここから変更しないよ。</p>
+  </div>
+  <div class="loan-section-head"><h3>レンタルオファー</h3><span id="loan-count" class="hint"></span></div>
+  <div id="loan-offers"></div>
+  <button class="secondary" id="loan-add" type="button">＋ 候補クラブを追加</button>
+  <button class="primary" type="submit">レンタル先を評価・比較</button>
+  <p id="loan-error" role="alert" class="warn"></p>
+ </form>
+ <div id="loan-results" aria-live="polite"></div>
+ <details class="week-reference">
+  <summary>評価基準・入力のヒント</summary>
+  <p class="sch-tip">育成環境の独自スコア：出場予定40点、試合レベルの相性25点、施設12点・コーチ8点、起用ポジション10点、新環境への順応性5点。先発レギュラー未満・買取義務付きは、スコアが高くても見送り候補。買取オプション付きは交渉候補、条件未確認は順位付け保留。実際の出場時間を保証するものではないよ。</p>
+  <p class="sch-tip">試合レベルはセーブ内のリーグ評判、同ポジションの選手能力、スカウト評価などで判断。CA比較モードでは本人CA－候補クラブの同ポジション先発目安CAを用いる。−5〜＋8：適切、−15〜−6：やや高い、＋9〜＋18：やや低い、それより外：高すぎる／低すぎる。CAは役割・プレー内容を完全には表さないので参考値として使用。リーグランキング欄は比較時の記録であり、単独では点数化しないよ。</p>
+  <p class="sch-tip">未入力は0点扱いせず、確定点＋未評価の最大点の範囲で表示。全項目が確定し、出場条件と買取条項を満たした候補だけ順位付けする。入力中のオファーはページを閉じると消えるよ。若手診断に保存した選手データには影響しない。</p>
+  <p class="sch-tip">点数やCA差はFM24の公式計算式ではなく、ようすけの育成方針に合わせた暫定基準だよ。</p>
+ </details>
+</section>
+<template id="loan-offer-template">
+ <div class="card loan-card loan-offer">
+  <div class="loan-section-head"><div class="loan-offer-title">候補</div><button type="button" class="loan-remove">削除</button></div>
+  <label class="field y-gap">クラブ名<input data-f="club" maxlength="100" placeholder="クラブ名"></label>
+  <div class="formgrid y-gap">
+   <label class="field">国<select data-f="country"><option value="">不明</option><option value="DE">🇩🇪 ドイツ</option><option value="AT">🇦🇹 オーストリア</option><option value="BE">🇧🇪 ベルギー</option><option value="NL">🇳🇱 オランダ</option><option value="IT">🇮🇹 イタリア</option><option value="other">その他</option></select></label>
+   <label class="field">リーグ名・部<input data-f="league" maxlength="100" placeholder="例：1部"></label>
+  </div>
+  <label class="field y-gap">出場時間の提示<select data-f="playing"><option value="">未確認</option><option value="star">スター選手</option><option value="important">重要な選手</option><option value="regular">先発レギュラー</option><option value="rotation">ローテーション／チームの選手</option><option value="sub">途中出場中心</option><option value="none">出場機会がほぼない</option></select></label>
+  <div class="sectiontitle">試合レベルの相性</div>
+  <label class="field">評価方法<select data-f="fitmode"><option value="manual">ゲーム内の情報から手動判定</option><option value="ca">同ポジション先発の目安CAで判定</option></select></label>
+  <div data-part="manual">
+   <label class="field y-gap">本人の実力に対する試合レベル<select data-f="level"><option value="">未確認</option><option value="fit">適切・競争できる</option><option value="challenge">やや高い・挑戦できる</option><option value="easy">やや低い・十分に活躍できる</option><option value="tooHigh">高すぎる・苦戦が予想される</option><option value="tooLow">低すぎる・刺激が少ない</option></select></label>
+  </div>
+  <div data-part="ca" hidden>
+   <label class="field y-gap">候補クラブの同ポジション先発目安CA<input data-f="benchmark" type="number" min="1" max="200" inputmode="numeric" step="1" placeholder="例：120"></label>
+   <p class="desc loan-note">本人CAとの差から試合レベルの相性を推定するよ。</p>
+  </div>
+  <label class="field y-gap">ゲーム内のリーグ評判・順位（任意メモ）<input data-f="reputation" maxlength="100" placeholder="例：リーグ評判ランキング 12位"></label>
+  <div class="sectiontitle">育成環境</div>
+  <div class="formgrid">
+   <label class="field">トレーニング施設<select data-f="facility"><option value="">未確認</option><option value="elite">最高水準</option><option value="good">良好</option><option value="normal">標準</option><option value="low">低い</option></select></label>
+   <label class="field">コーチの質<select data-f="coach"><option value="">未確認</option><option value="elite">最高水準</option><option value="good">良好</option><option value="normal">標準</option><option value="low">低い</option></select></label>
+  </div>
+  <label class="field y-gap">起用ポジション・役割<select data-f="position"><option value="">未確認</option><option value="exact">希望ポジション・役割</option><option value="same">ポジションは同じ・役割は異なる</option><option value="secondary">副ポジションで起用</option><option value="wrong">不慣れなポジション</option></select></label>
+  <label class="field y-gap">環境への慣れ<select data-f="environment"><option value="auto">国をもとに自動判定</option><option value="familiar">慣れた環境・言語</option><option value="new">海外など新しい環境</option></select></label>
+  <div class="sectiontitle">契約条件</div>
+  <label class="field">完全移籍につながる条項<select data-f="buy"><option value="">未確認</option><option value="none">なし</option><option value="option">買取オプション</option><option value="obligation">買取義務（条件付きも含む）</option></select></label>
+  <label class="field y-gap">備考（任意）<input data-f="note" maxlength="160" placeholder="期間・給与負担・ポジション指定等"></label>
+ </div>
+</template>
+
 <section id="youth-panel" hidden>
  <h2 class="y-heading">🌱 若手選手の育成方針診断</h2>
  <p class="desc">14〜26歳の選手向け。成長・出場機会・育成環境から、次の半年の方針を考えよう。</p>
@@ -262,11 +333,12 @@ const weights={
  'ST（DLF）':[.85,1.3,1.15,.7]
 };
 function setMode(mode){
- const ids=['guide','diagnose','library','week','youth'];
+ const ids=['guide','diagnose','library','week','youth','loan'];
  ids.forEach(id=>{
   document.getElementById(id+'-panel').hidden=id!==mode;
   document.getElementById('mode-'+id).setAttribute('aria-selected',String(id===mode));
  });
+ if(mode==='loan'&&window.refreshLoanPlayers)window.refreshLoanPlayers();
  if(mode==='library')renderLibrary();
  if(mode==='week'&&!document.getElementById('week-output').innerHTML)buildWeek();
 }
@@ -874,6 +946,184 @@ $('export').onclick=()=>{if(!players.length){notify('保存済み選手がまだ
 $('import-btn').onclick=()=>$('import').click();
 $('import').onchange=async()=>{const f=$('import').files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('ファイルが大きすぎます。');const data=JSON.parse(await f.text());if(data.format!=='fm24-youth-v1')throw Error('対応するバックアップではありません。');const next=validateBackup(data.players);if(!confirm('現在の記録 '+players.length+'人分を、バックアップ '+next.length+'人分に置き換える？ 復元前に必要なバックアップを保存してね。'))return;if(writeStore(next)){reset();notify('バックアップから '+next.length+'人分を復元したよ。');}}catch(e){notify('復元できなかったよ：'+e.message);}finally{$('import').value='';}};
 updatePicker();
+})();
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById('loan-'+id);
+const container=$('offers'), tpl=document.getElementById('loan-offer-template');
+const menuNames={DE:'🇩🇪 ドイツ',AT:'🇦🇹 オーストリア',BE:'🇧🇪 ベルギー',NL:'🇳🇱 オランダ',IT:'🇮🇹 イタリア',other:'その他'};
+const playingLabels={star:'スター選手',important:'重要な選手',regular:'先発レギュラー',rotation:'ローテーション',sub:'途中出場中心',none:'出場機会がほぼない'};
+const levelLabels={fit:'適切',challenge:'やや高い',easy:'やや低い',tooHigh:'高すぎる',tooLow:'低すぎる'};
+const qualityLabels={elite:'最高水準',good:'良好',normal:'標準',low:'低い'};
+const positionLabels={exact:'希望に合う',same:'同じポジション・異なる役割',secondary:'副ポジション',wrong:'不慣れなポジション'};
+const buyLabels={none:'なし',option:'買取オプション',obligation:'買取義務'};
+const points={
+ playing:{star:40,important:39,regular:37,rotation:20,sub:10,none:0},
+ league:{fit:25,challenge:22,easy:19,tooHigh:7,tooLow:8},
+ facility:{elite:12,good:10,normal:7,low:3},coach:{elite:8,good:7,normal:5,low:2},
+ position:{exact:10,same:7,secondary:4,wrong:1}
+};
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const number=v=>v===null||v===undefined||String(v).trim()===''?null:Number(v);
+const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+const val=(map,k)=>Object.prototype.hasOwnProperty.call(map,k)?map[k]:null;
+const cap=8;
+let savedPlayers=[];
+function clearResult(){ $('results').innerHTML='';$('error').textContent=''; }
+function getPlayer(){
+ return {name:$('name').value.trim(),age:number($('age').value),position:$('pos').value,ca:number($('ca').value),pa:number($('pa').value),adapt:number($('adapt').value),home:$('home').value};
+}
+function validatePlayer(p){
+ if(!integer(p.age,14,45))throw Error('選手の年齢を14〜45歳で入力してね。');
+ for(const k of ['ca','pa']){if(p[k]!==null&&!integer(p[k],1,200))throw Error('CA・PAは1〜200の整数で入力してね。');}
+ if(p.ca!==null&&p.pa!==null&&p.ca>p.pa)throw Error('現在CAがPAを超えているよ。数値を確認してね。');
+ if(p.adapt!==null&&!integer(p.adapt,1,20))throw Error('順応性は1〜20の整数で入力してね。');
+ return p;
+}
+function readOffer(el,i){
+ const o={index:i};el.querySelectorAll('[data-f]').forEach(x=>o[x.dataset.f]=x.value.trim());
+ if(!o.club)throw Error('候補'+(i+1)+'のクラブ名を入力してね。');
+ o.benchmark=number(o.benchmark);
+ if(o.fitmode==='ca'&&o.benchmark!==null&&!integer(o.benchmark,1,200))throw Error(o.club+'：先発目安CAを1〜200で入力してね。');
+ return o;
+}
+function fitFromCA(ca,benchmark){
+ if(!integer(ca,1,200)||!integer(benchmark,1,200))return null;
+ const d=ca-benchmark;
+ return d<-15?'tooHigh':d<-5?'challenge':d<=8?'fit':d<=18?'easy':'tooLow';
+}
+function assessOffer(p,o){
+ const fit=o.fitmode==='ca'?fitFromCA(p.ca,o.benchmark):o.level||null;
+ let env=o.environment;
+ if(env==='auto'){
+  if(!o.country||o.country==='other'||!p.home||p.home==='other')env='';
+  else env=o.country===p.home?'familiar':'new';
+ }
+ let adaptPts=env==='familiar'?5:env==='new'&&integer(p.adapt,1,20)?(p.adapt>=15?5:p.adapt>=10?3:1):null;
+ const items=[
+ {label:'出場機会',max:40,score:val(points.playing,o.playing),detail:playingLabels[o.playing]||'未確認'},
+ {label:'試合レベルの相性',max:25,score:val(points.league,fit),detail:(levelLabels[fit]||'未確認')+(o.fitmode==='ca'&&fit!==null?'（本人−先発目安CA：'+(p.ca-o.benchmark>=0?'+':'')+(p.ca-o.benchmark)+'）':'')},
+ {label:'トレーニング施設',max:12,score:val(points.facility,o.facility),detail:qualityLabels[o.facility]||'未確認'},
+ {label:'コーチの質',max:8,score:val(points.coach,o.coach),detail:qualityLabels[o.coach]||'未確認'},
+ {label:'起用ポジション・役割',max:10,score:val(points.position,o.position),detail:positionLabels[o.position]||'未確認'},
+ {label:'環境への順応性',max:5,score:adaptPts,detail:env==='familiar'?'慣れた環境':env==='new'?'新しい環境・順応性 '+(p.adapt===null?'不明':p.adapt+'/20'):'未確認'}
+ ];
+ const min=items.reduce((s,x)=>s+(x.score??0),0),missing=items.filter(x=>x.score===null),max=min+missing.reduce((s,x)=>s+x.max,0);
+ const regular=['star','important','regular'].includes(o.playing);
+ const below=['rotation','sub','none'].includes(o.playing);
+ const warnings=[],good=[];
+ let tier,status,style;
+ if(below||o.buy==='obligation'){tier=3;status='見送り候補';style='bad';}
+ else if(o.buy==='option'){tier=2;status='条件交渉';style='caution';}
+ else if(!regular||o.buy!=='none'){tier=2;status='条件未確認';style='caution';}
+ else if(missing.length){tier=1;status='評価保留（情報不足）';style='caution';}
+ else {tier=0;status=min>=85?'優先候補':min>=70?'比較候補':'育成環境を再確認';style=min>=70?'ok':'caution';}
+ if(below)warnings.push('先発レギュラー未満の提示。ようすけの出場条件を満たさない。');
+ else if(!regular)warnings.push('出場時間の提示を確認しよう。');
+ else good.push('先発レギュラー以上の出場予定（実際の出場は保証されない）。');
+ if(o.buy==='obligation')warnings.push('買取義務あり。育成目的のレンタルでは見送り候補。');
+ else if(o.buy==='option')warnings.push('買取オプションあり。将来も自クラブに残したいなら削除交渉を。');
+ else if(o.buy!=='none')warnings.push('買取条項の有無が未確認。オファー詳細を見よう。');
+ if(fit==='tooHigh')warnings.push('試合レベルが高すぎる可能性。実際に先発を確保できるか確認。');
+ if(fit==='tooLow')warnings.push('試合レベルが低すぎる可能性。次のステップに合うか確認。');
+ if(fit==='fit')good.push('現在の能力と試合レベルの相性が良い目安。');
+ if(o.fitmode==='ca'&&fit===null)warnings.push('本人CAと候補クラブの先発目安CAがそろえば推定できるよ。');
+ if(o.facility==='low'||o.coach==='low')warnings.push('練習環境を自クラブや他候補と比較してね。');
+ if(o.position==='wrong'||o.position==='secondary')warnings.push('希望ポジションの出場時間やコンバート方針を確認。');
+ if(env==='new'&&p.adapt!==null&&p.adapt<=9)warnings.push('順応性が低め。新しい環境・言語への適応をサポートできるか確認。');
+ if(p.age<=17)warnings.push('17歳以下は練習環境優先。自クラブの練習＋ユース出場も比較しよう。');
+ if(missing.length)warnings.push('未評価：'+missing.map(x=>x.label).join('・')+'。');
+ return {o,items,min,max,missing,tier,status,style,warnings,good,fit};
+}
+function sortOffers(offers){return offers.slice().sort((a,b)=>a.tier-b.tier||(a.tier===0?b.min-a.min:0)||a.o.index-b.o.index);}
+function htmlList(items){return items.length?'<ul>'+items.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul>':'';}
+function renderComparison(p,offers){
+ const scored=sortOffers(offers.map(o=>assessOffer(p,o)));
+ const eligible=scored.filter(a=>a.tier===0);
+ const name=p.name||'選手';
+ const info=name+'・'+p.age+'歳'+(p.position?'・'+p.position:'')+(p.ca!==null?' ／ CA '+p.ca:'')+(p.pa!==null?' ／ PA '+p.pa:'');
+ let out='<section class="loan-result loan-summary"><h3>比較結果｜'+escape(info)+'</h3>';
+ if(eligible.length){
+  const leaders=eligible.filter(a=>a.min===eligible[0].min);
+  out+='<p><strong>評価・条件が確定した候補の最高点：'+escape(leaders.map(a=>a.o.club).join('、'))+'（'+eligible[0].min+'点）</strong></p>';
+ }else out+='<p><strong>現時点では順位付けできる候補なし</strong></p>';
+ out+='<p>先発レギュラー以上・買取条項なしを優先。未評価の項目や契約条件が残る候補は順位付け保留だよ。</p></section>';
+ for(const a of scored){
+  const o=a.o,rank=a.tier===0?1+eligible.filter(b=>b.min>a.min).length:null;
+  const score=a.missing.length?a.min+'〜'+a.max:a.min;
+  const place=[menuNames[o.country],o.league].filter(Boolean).join(' ');
+  out+='<section class="loan-result"><div class="loan-result-head"><div><h3>'+(rank!==null?rank+'位｜':'')+escape(o.club)+'</h3><p class="desc">'+escape(place||'リーグ未記入')+'</p></div><span class="loan-score">'+score+'<small style="font-size:12px">点</small></span></div>';
+  out+='<div class="loan-progress"><i class="known" style="width:'+a.min+'%"></i><i class="unknown" style="width:'+(a.max-a.min)+'%"></i></div>';
+  out+='<span class="loan-tag '+a.style+'">'+escape(a.status)+'</span><p>出場予定：'+escape(playingLabels[o.playing]||'未確認')+' ／ 買取条項：'+escape(buyLabels[o.buy]||'未確認')+'</p>';
+  out+=(a.missing.length?'<p class="desc">確定 '+a.min+'点、残り '+(a.max-a.min)+'点分は情報不足。黄色部分は未評価の最大点。</p>':'');
+  if(o.reputation)out+='<p class="desc">リーグ評判・順位：'+escape(o.reputation)+'</p>';
+  if(a.good.length)out+='<p class="y-good">良い点</p>'+htmlList(a.good);
+  if(a.warnings.length)out+='<p class="y-caution">確認したい点</p>'+htmlList(a.warnings);
+  out+='<details class="loan-detail"><summary>配点の内訳を見る</summary>';
+  for(const x of a.items){out+='<div class="loan-scoreline"><span>'+escape(x.label)+'</span><span>'+(x.score===null?'未評価':x.score+' / '+x.max+'点')+'</span></div><p class="desc">'+escape(x.detail)+'</p><div class="loan-progress"><i class="known" style="width:'+(x.score===null?0:x.score/x.max*100)+'%"></i>'+(x.score===null?'<i class="unknown" style="width:100%"></i>':'')+'</div>';}
+  out+='</details>';
+  if(o.note)out+='<p class="desc">備考：'+escape(o.note)+'</p>';
+  out+='</section>';
+ }
+ out+='<p class="footnote">暫定の育成評価モデル。契約の出場時間・実際の競争相手・移籍期間・設備をゲーム内で確認し、選手の希望も考えて判断してね。</p>';
+ $('results').innerHTML=out;
+ return scored;
+}
+function updateCount(){
+ const cards=[...container.querySelectorAll('.loan-offer')];
+ cards.forEach((el,i)=>{el.querySelector('.loan-offer-title').textContent='候補 '+(i+1);el.querySelector('.loan-remove').disabled=cards.length===1;});
+ $('count').textContent=cards.length+' / '+cap+'件';
+ $('add').disabled=cards.length>=cap;
+}
+function addOffer(){
+ if(container.children.length>=cap)return;
+ const el=tpl.content.firstElementChild.cloneNode(true);
+ el.querySelector('.loan-remove').onclick=()=>{if(container.children.length>1){el.remove();updateCount();clearResult();}};
+ el.querySelector('[data-f="fitmode"]').onchange=()=>{
+  const caMode=el.querySelector('[data-f="fitmode"]').value==='ca';
+  el.querySelector('[data-part="manual"]').hidden=caMode;el.querySelector('[data-part="ca"]').hidden=!caMode;
+ };
+ container.append(el);updateCount();clearResult();
+}
+function refreshPlayers(){
+ const sel=$('player'),selected=sel.value;
+ sel.replaceChildren(new Option('手動入力',''));
+ try{
+  const data=JSON.parse(localStorage.getItem('fm24-youth-records-v1')||'[]');
+  if(!Array.isArray(data))throw Error();
+  savedPlayers=data.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.records)&&p.records.length);
+  savedPlayers.slice().sort((a,b)=>a.name.localeCompare(b.name,'ja')).forEach(p=>sel.add(new Option(p.name,p.id)));
+  sel.value=savedPlayers.some(p=>p.id===selected)?selected:'';
+  $('player-msg').textContent=savedPlayers.length?savedPlayers.length+'人の保存済み選手から選択できるよ。':'保存済み選手はまだいないよ。手動入力も可能。';
+ }catch(e){savedPlayers=[];$('player-msg').textContent='保存データを読み込めなかったよ。手動入力で比較できるよ。';}
+ $('reload').hidden=!sel.value;
+}
+function loadSelected(){
+ const id=$('player').value,p=savedPlayers.find(p=>p.id===id);
+ $('reload').hidden=!p;
+ if(!p){$('player-msg').textContent='手動入力モード。';return;}
+ const records=p.records.filter(r=>r&&integer(number(r.year),2023,9999)&&integer(number(r.month),1,12)).slice().sort((a,b)=>(Number(b.year)*12+Number(b.month))-(Number(a.year)*12+Number(a.month)));
+ if(!records.length){$('player-msg').textContent='最新の記録を読み込めなかったよ。';return;}
+ const r=records[0];
+ $('name').value=p.name;$('age').value=integer(number(r.age),14,45)?r.age:'';$('pos').value=r.pos||'';
+ $('ca').value=r.ability==='ca'&&integer(number(r.ca),1,200)?r.ca:'';
+ $('pa').value=r.ability==='ca'&&integer(number(r.pa),1,200)?r.pa:'';
+ $('adapt').value=integer(number(r.adapt),1,20)?r.adapt:'';
+ $('player-msg').textContent=r.year+'年'+r.month+'月の最新記録を反映したよ。現在の能力や年齢が違う場合は修正してね。';
+ clearResult();
+}
+$('player').onchange=loadSelected;
+$('reload').onclick=()=>{refreshPlayers();loadSelected();};
+$('add').onclick=addOffer;
+$('form').addEventListener('input',clearResult);$('form').addEventListener('change',clearResult);
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();clearResult();
+ try{const p=validatePlayer(getPlayer());const offers=[...container.querySelectorAll('.loan-offer')].map(readOffer);if(!offers.length)throw Error('候補クラブを追加してね。');renderComparison(p,offers);$('results').scrollIntoView({behavior:'smooth',block:'start'});}
+ catch(e){$('error').textContent=e.message;}
+});
+window.refreshLoanPlayers=refreshPlayers;
+refreshPlayers();addOffer();
 })();
 
 </script></body></html>
