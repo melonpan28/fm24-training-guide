@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.3｜背景色分離と候補修正</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.4｜ポジション・役割適性診断</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -63,7 +63,10 @@
 .o-color-check{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e}.o-color-check label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;min-height:38px}.o-color-check input{accent-color:var(--accent);width:21px;height:21px;flex-shrink:0}.o-color-check p{font-size:12px;margin:5px 0 0}#o-review-filter[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}
 
 .o-label-cell{min-width:0}.o-quick68{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.o-quick-digit{background:#152f42;color:#fce19a;border:1px solid #bd9550;border-radius:8px;font-size:15px;font-weight:700;min-width:40px;min-height:36px;padding:4px 8px;cursor:pointer}.o-quick-digit:focus-visible{outline:2px solid var(--accent)}.o-quick-digit:disabled{opacity:.5;cursor:not-allowed}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.3｜背景色分離と候補修正</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.3 · 背景差・数字の形状・ワンタップ候補</p></header>
+#mode-role{grid-column:1/-1;font-size:13px}
+.role-card{padding:15px}.role-card .field{min-width:0}.role-card input,.role-card select{min-width:0;max-width:100%}.role-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.role-actions button{font-size:13px;min-height:44px;padding:8px 5px;cursor:pointer}.role-detail{background:#0e1b2e;border:1px solid var(--line);padding:11px;border-radius:12px;margin-top:12px}.role-detail summary{cursor:pointer;font-weight:750;font-size:13px;color:#cae7f3}.role-attributes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.role-field label{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:5px;font-size:12px;min-height:42px}.role-field input{width:100%;min-width:0;border:1px solid #45627d;color:white;border-radius:8px;background:#102036;padding:8px 4px;text-align:center;font-size:16px;min-height:40px;appearance:textfield}.role-field input::-webkit-inner-spin-button,.role-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.role-field input:focus-visible{outline:2px solid var(--accent)}.role-result-line{margin-top:11px;border-top:1px solid var(--line);padding-top:11px}.role-score-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}.role-score-head strong{font-size:14px;overflow-wrap:anywhere}.role-score{font-size:23px;font-weight:850;color:#a3f5d5;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}.role-rank{font-size:12px;color:#9eb6ca;margin-right:6px}.role-bar{height:7px;background:#293e54;border-radius:20px;margin:8px 0;overflow:hidden}.role-bar i{display:block;height:100%;background:#52e2b0;border-radius:20px}.role-tag{font-size:11px;font-weight:800;background:#20374e;color:#d3e5f0;display:inline-block;padding:3px 7px;border-radius:5px;margin:4px 5px 0 0}.role-tag.good{background:#145244;color:#d6fff1}.role-tag.warn{background:#40372b;color:#ffe0a3}.role-small{font-size:12px;color:var(--muted);margin:6px 0}.role-copy{font-size:13px;margin:7px 0}.role-list{font-size:13px;margin:7px 0;padding-left:20px}.role-list li{margin:5px 0}.role-choose{font-size:12px;padding:8px;border:1px solid #476580;border-radius:8px;background:#17344a;color:#cce9f3;margin:7px 0 0;cursor:pointer;min-height:40px}.role-chip{display:inline-flex;gap:5px;background:#10263a;border:1px solid var(--line);padding:5px 7px;font-size:12px;border-radius:7px;margin:3px 3px 0 0}.role-chip em{color:#93efd0;font-style:normal;font-weight:800}.role-headline{font-size:20px;line-height:1.3;margin:6px 0;color:#c3ffe8;overflow-wrap:anywhere}.role-highlight{background:#10372f;border-color:#398774}.role-info{font-size:12px;border-left:3px solid #58cba7;padding:7px 10px;background:#102c30;border-radius:4px;margin:10px 0}.role-training-item{border-top:1px solid var(--line);padding-top:9px;margin-top:12px}.role-training-item strong{color:#b8fce4}.role-attr-note{font-size:11px;color:var(--muted)}@media(max-width:380px){.role-attributes{grid-template-columns:1fr}.role-field label{grid-template-columns:minmax(0,1fr) 62px;font-size:13px}}
+
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.4｜ポジション・役割適性診断</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.4 · 能力値から役割適性・育成候補を比較</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -71,8 +74,77 @@
 <button class="mode" id="mode-week" type="button" aria-selected="false" onclick="setMode('week')">📅 週間練習</button>
 <button class="mode" id="mode-youth" type="button" aria-selected="false" onclick="setMode('youth')">🌱 若手育成診断</button>
 <button class="mode" id="mode-loan" type="button" aria-selected="false" onclick="setMode('loan')">🔄 レンタル先評価</button>
+<button class="mode" id="mode-role" type="button" aria-selected="false" onclick="setMode('role')">⚽ 役割適性診断</button>
 <button class="mode" id="mode-ocr" type="button" aria-selected="false" onclick="setMode('ocr')">📷 写真読み取り（試験版）</button>
 </div>
+<section id="role-panel" hidden>
+ <h2 class="y-heading">⚽ ポジション・役割適性診断</h2>
+ <p class="desc">能力値から向いていそうな役割を比較。ゲーム内の適性・星評価とは別の、育成と起用のための独自指標だよ。</p>
+ <div class="card role-card" id="r-input-card">
+  <div class="y-title">1. 選手情報</div>
+  <div class="role-actions"><button type="button" class="secondary" id="r-to-photo">📷 写真から入力</button><button type="button" class="secondary" id="r-import-btn">保存データを読込</button></div>
+  <input id="r-import" type="file" accept=".json,application/json" hidden>
+  <p class="desc y-gap" id="r-source">手入力、写真読み取りの確認済み数値、または保存したJSONから入力できるよ。</p>
+  <label class="field y-gap">選手名<input id="r-name" maxlength="100" placeholder="任意"></label>
+  <div class="formgrid y-gap">
+   <label class="field">選手タイプ<select id="r-type"><option value="outfield">フィールドプレーヤー</option><option value="gk">GK</option></select></label>
+   <label class="field">現在の主な位置<select id="r-main"></select></label>
+   <label class="field">年齢<input id="r-age" type="number" min="14" max="55" step="1" inputmode="numeric" placeholder="任意"></label>
+   <label class="field">利き足<select id="r-foot"><option value="">不明</option><option value="left">左足</option><option value="right">右足</option><option value="both">両足</option></select></label>
+   <label class="field">主なサイド<select id="r-side"><option value="">不明／中央</option><option value="left">左</option><option value="right">右</option><option value="both">左右</option></select></label>
+   <label class="field">万能性（任意）<input id="r-vers" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="不明"></label>
+   <label class="field">CA（参考）<input id="r-ca" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="任意"></label>
+   <label class="field">PA（参考）<input id="r-pa" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="任意"></label>
+  </div>
+  <details class="role-detail y-gap">
+   <summary>ゲーム内のポジション適性（任意）</summary>
+   <p class="desc y-gap">実際に習熟している位置だけ入力。主な位置・能力スコアから適性を推定することはしないよ。</p>
+   <div id="r-proficiency" class="formgrid y-gap"></div>
+  </details>
+  <div class="sectiontitle">2. 能力値（1〜20）</div>
+  <p class="desc" id="r-count"></p>
+  <p class="desc y-gap">未入力は不明。能力値が全部そろった役割だけ順位を付け、足りない役割は点数範囲を表示するよ。GK専用能力の写真認識はまだ未対応なので手入力してね。</p>
+  <div id="r-fields"></div>
+  <div class="o-check"><label><input type="checkbox" id="r-confirm">入力した能力値を確認した</label></div>
+  <label class="field y-gap">重要能力を伸ばす目標値<select id="r-target"><option value="10">10（初期育成）</option><option value="12" selected>12（育成目安）</option><option value="14">14（高めの目安）</option><option value="16">16（高水準）</option></select></label>
+  <p class="desc y-gap">トレーニング提案用の優先目標。スコアやポジション順位には反映しないよ。</p>
+  <button type="button" class="primary" id="r-analyze">適性を診断する</button>
+  <p class="warn" id="r-error" role="alert"></p>
+  <div class="role-actions"><button type="button" class="secondary" id="r-export">入力データを保存（JSON）</button><button type="button" class="secondary" id="r-reset">新しい選手</button></div>
+ </div>
+ <div id="r-results" hidden>
+  <div class="card role-card" id="r-summary"></div>
+  <div class="card role-card">
+   <div class="y-title">ポジション別の能力適性</div>
+   <p class="desc">各位置の評価済み役割の最高スコア。習熟度や利き足と分けて確認しよう。</p>
+   <div id="r-positions"></div>
+  </div>
+  <div class="card role-card" id="r-conversion"></div>
+  <div class="card role-card">
+   <div class="y-title">役割・タスク別ランキング</div>
+   <div class="formgrid">
+    <label class="field">ポジション<select id="r-filter"></select></label>
+    <label class="field">タスク<select id="r-duty"><option value="">すべて</option><option value="守備">守備</option><option value="サポート">サポート</option><option value="攻撃">攻撃</option><option value="カバー">カバー</option></select></label>
+   </div>
+   <p class="desc y-gap">選手の能力に合う役割を比較。順位は評価済みの役割の中での順位だよ。</p>
+   <div id="r-ranking"></div>
+   <button type="button" class="secondary" id="r-more">すべての評価済み役割を表示</button>
+   <details class="role-detail y-gap" id="r-incomplete-wrap"><summary id="r-incomplete-title">能力値が不足している役割</summary><div id="r-incomplete"></div></details>
+  </div>
+  <div class="card role-card">
+   <div class="y-title">個人トレーニング提案</div>
+   <label class="field">育成したい役割<select id="r-training-role"></select></label>
+   <div id="r-training"></div>
+  </div>
+  <details class="card role-card role-detail">
+   <summary>診断指標の考え方</summary>
+   <p class="desc y-gap">基本スコアは、重要能力を3・補助能力を1で重み付けした平均×5（85%）と、重要能力の低い2項目の平均×5（15%）の合計。1〜20の能力値は5〜100点に換算されるよ。</p>
+   <p class="desc y-gap">役割とタスクに応じた独自の重み。公式の役割適性や試合成績を再現するものではないよ。CA・PA、年齢、利き足、万能性、ポジション適性はスコアから独立した参考情報。名称の翻訳はスキン・日本語版の表記により異なる場合があるよ。</p>
+   <p class="desc y-gap">未入力の能力は1〜20の範囲で計算し、順位外のスコア範囲として表示。成長・コンバート成功は保証しないよ。</p>
+  </details>
+ </div>
+</section>
+
 <section id="ocr-panel" hidden>
  <h2 class="y-heading">📷 選手の写真読み取り</h2>
  <p class="desc">FM24の選手画面を写真から入力。1枚を1時点の記録として扱い、読み取った候補を確認してから使うよ。</p>
@@ -132,6 +204,7 @@
   <div class="o-check"><label><input type="checkbox" id="o-confirm">表示された数値と撮影時期を確認した</label></div>
   <p class="warn" id="o-error" role="alert"></p>
   <button type="button" class="primary" id="o-youth">確認済みの値を若手育成診断へ</button>
+  <button type="button" class="primary" id="o-role" style="margin-top:8px">確認済みの値を役割適性診断へ</button>
   <button type="button" class="secondary" id="o-save">確認済みデータを保存（JSON）</button>
   <button type="button" class="secondary" id="o-new">新しい選手・写真へ</button>
   <p class="desc y-gap">診断へはCA・PA、意志の強さ、対応する隠し能力などを転記。全能力はJSONで保存できるよ。写真や未確認の結果は自動保存しないよ。GK専用能力の自動読み取りは未対応。</p>
@@ -405,7 +478,7 @@ const weights={
  'ST（DLF）':[.85,1.3,1.15,.7]
 };
 function setMode(mode){
- const ids=['guide','diagnose','library','week','youth','loan','ocr'];
+ const ids=['guide','diagnose','library','week','youth','loan','role','ocr'];
  ids.forEach(id=>{
   document.getElementById(id+'-panel').hidden=id!==mode;
   document.getElementById('mode-'+id).setAttribute('aria-selected',String(id===mode));
@@ -1435,7 +1508,7 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
 function pickCandidate(a,b,expectedMax,c=null,d=null,band=null,e=null){
  const candidates=[a,b,c,d,e].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
  if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':''),choices:[]};
@@ -1517,9 +1590,283 @@ $('youth').onclick=()=>{try{
  for(const f of fields)if(f.to&&p.values[f.id]!=null)y(f.to).value=String(p.values[f.id]);
  y('storage-msg').textContent='写真の確認済みデータを転記したよ。空欄の情報・撮影時期・出場状況を確認してから診断／保存してね。';setMode('youth');document.getElementById('y-form').scrollIntoView({behavior:'smooth',block:'start'});error('');
  }catch(e){error(e.message);}};
+$('role').onclick=()=>{try{const p=validated();if(typeof window.importRoleSnapshot!=='function')throw Error('役割診断の準備ができていないよ。');if(window.importRoleSnapshot(p))error('');}catch(e){error(e.message);}};
 $('save').onclick=()=>{try{const p=validated();const out={...p,attributes:fields.filter(f=>p.values[f.id]!=null).map(f=>({id:f.id,label:f.label,value:p.values[f.id]}))};const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='fm24-photo-data'+(p.year?'-'+p.year+'-'+String(p.month).padStart(2,'0'):'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);error('確認済みの数値をJSONファイルにまとめたよ。ファイルアプリ等に保存してね。');}catch(e){error(e.message);}};
 $('new').onclick=()=>{if(!permitClear())return;loadToken++;clearFields();clearIdentity();resetImage();setupBoxes();note('新しい写真を選べるよ。');$('file').scrollIntoView({behavior:'smooth',block:'center'});};
 buildUI();setupBoxes();note('写真がない場合も、下の入力欄で手入力できるよ。');
+})();
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById('r-'+id);
+const attrGroups=[
+ ['テクニカル',[['cross','クロス'],['corner','コーナーキック'],['tackle','タックル'],['technique','テクニック'],['dribble','ドリブル'],['pass','パス'],['touch','ファーストタッチ'],['fk','フリーキック'],['head','ヘディング'],['pen','ペナルティキック'],['mark','マーキング'],['longshot','ロングシュート'],['throw','ロングスロー'],['finish','決定力']]],
+ ['メンタル',[['off','オフザボール'],['teamwork','チームワーク'],['positioning','ポジショニング'],['lead','リーダーシップ'],['det','意志の強さ'],['work','運動量'],['vision','視野'],['concentration','集中力'],['aggression','積極性'],['flair','直観力'],['brave','度胸'],['decision','判断力'],['anticipation','予測力'],['composure','冷静さ']]],
+ ['フィジカル',[['jump','ジャンプ力'],['stamina','スタミナ'],['pace','スピード'],['balance','バランス'],['accel','加速力'],['natural','基礎体力'],['strength','強靭さ'],['agility','俊敏性']]],
+ ['GK専用（手入力）',[['gk_aerial','空中戦'],['gk_command','ペナルティエリア支配'],['gk_communication','コーチング'],['gk_handling','ハンドリング'],['gk_one','1対1'],['gk_reflex','反応'],['gk_kick','キック'],['gk_throw','スローイング']]]
+];
+const labels=Object.fromEntries(attrGroups.flatMap(g=>g[1]));
+const fieldIds=Object.keys(labels);
+const outfieldIds=fieldIds.filter(k=>!k.startsWith('gk_'));
+const gkShared=['pass','touch','positioning','concentration','decision','anticipation','composure','agility','balance','accel','pace','jump','strength','gk_aerial','gk_command','gk_communication','gk_handling','gk_one','gk_reflex','gk_kick','gk_throw'];
+const positions={GK:'GK',CB:'CB｜センターバック',SB:'SB｜サイドバック',WB:'WB｜ウィングバック',DM:'DM｜守備的MF',CM:'CM｜中央MF',WM:'ML/MR｜サイドMF',AM:'AM｜攻撃的MF',WG:'AML/AMR｜ウィング',ST:'ST｜ストライカー'};
+const profLabels={'':'未入力',natural:'本職・高い適性',capable:'ある程度の適性',low:'低い・未習得'};
+const outPos=Object.keys(positions).filter(k=>k!=='GK');
+const roles=[];
+function add(pos,id,name,duty,key,support,desc,foot=''){
+ const keys=key.split(' '),extras=support.split(' ').filter(k=>k&&!keys.includes(k)),weights=Object.fromEntries([...keys.map(k=>[k,3]),...extras.map(k=>[k,1])]);
+ roles.push({pos,id,name,duty,keys,weights,desc,foot});
+}
+// Role and duty profiles are transparent original heuristics, not FM internal ratings.
+add('GK','GK-D','ゴールキーパー（GK）','守備','gk_reflex gk_handling gk_one positioning','gk_aerial gk_command gk_communication concentration anticipation agility decision','ゴールを守り、安定したセービングとエリア管理を優先。');
+add('GK','SK-S','スイーパーキーパー（SK）','サポート','gk_reflex gk_one decision anticipation pass','gk_handling gk_kick gk_throw composure accel pace touch gk_command','ハイラインの背後をカバーし、配球にも参加。');
+add('CB','CD-D','セントラルディフェンダー（CD）','守備','mark tackle positioning head jump','anticipation concentration decision strength brave pace','守備ラインを維持し、対人と空中戦を安定させる。');
+add('CB','CD-C','セントラルディフェンダー（CD）','カバー','positioning anticipation pace accel mark','tackle concentration decision head jump composure','味方の背後や抜け出しへの対応。');
+add('CB','BPD-D','ボールプレイングディフェンダー（BPD）','守備','mark positioning tackle pass composure','head jump anticipation decision vision technique strength pace','守備の基礎を保ちつつ、後方から配球。');
+add('CB','WCB-S','ワイドセンターバック（WCB）','サポート','mark tackle positioning pace stamina','anticipation decision concentration pass cross dribble off jump','3バックの外側から幅と前進を支える。');
+add('CB','NCB-D','ノーナンセンスセンターバック（NCB）','守備','mark tackle positioning head jump strength','concentration brave anticipation decision aggression','安全なクリア、競り合い、守備を優先。');
+add('SB','FB-D','サイドバック（FB）','守備','tackle mark positioning pace decision','anticipation concentration accel teamwork stamina cross','後方の安定とサイドの対人守備を優先。','same');
+add('SB','FB-S','サイドバック（FB）','サポート','tackle positioning teamwork work pace','mark anticipation accel stamina cross pass decision','守備とサイドの攻撃参加のバランス。','same');
+add('SB','FB-A','サイドバック（FB）','攻撃','cross stamina accel pace off','tackle positioning dribble technique work decision teamwork','外側から積極的にオーバーラップ。','same');
+add('SB','IFB-D','インバーテッドフルバック（IFB）','守備','positioning tackle mark anticipation decision','head jump strength concentration pass composure pace','保持時に内側へ入り、CBのように後方を支える。');
+add('SB','IWB-S','インバーテッドウィングバック（IWB）','サポート','pass decision positioning tackle teamwork','touch technique anticipation work stamina composure vision','内側の中盤スペースで配球と守備を補助。');
+add('SB','SB-WB-S','ウィングバック（WB）','サポート','stamina work cross pace accel','tackle positioning teamwork dribble off decision technique','SBの位置から幅を維持し広い範囲を往復。','same');
+add('WB','WB-D','ウィングバック（WB）','守備','stamina positioning tackle work pace','mark anticipation teamwork accel cross decision','幅を保ちながら守備への帰陣を重視。','same');
+add('WB','WB-S','ウィングバック（WB）','サポート','stamina work cross pace accel','tackle positioning teamwork dribble off decision technique','3バックの幅を確保し、攻守を往復。','same');
+add('WB','WB-A','ウィングバック（WB）','攻撃','cross off pace accel stamina','dribble technique work touch decision tackle','高い位置で幅を取り、クロスと抜け出し。','same');
+add('WB','CWB-S','コンプリートウィングバック（CWB）','サポート','dribble cross technique stamina pace','off touch pass work accel decision teamwork positioning','自由度の高い攻撃参加と幅の提供。','same');
+add('WB','CWB-A','コンプリートウィングバック（CWB）','攻撃','dribble cross off accel stamina technique','pace touch flair pass decision work balance','積極的な突破と攻撃の主導。','same');
+add('WB','WB-IWB-S','インバーテッドウィングバック（IWB）','サポート','pass decision positioning tackle teamwork','touch technique anticipation work stamina composure vision','内側に入って中盤をサポート。');
+add('DM','DM-D','ディフェンシブミッドフィルダー（DM）','守備','positioning tackle anticipation decision teamwork','mark concentration strength work composure pass stamina','CB前を守り、中央の危険を抑える。');
+add('DM','DM-S','ディフェンシブミッドフィルダー（DM）','サポート','positioning tackle pass teamwork decision','anticipation work stamina touch composure mark vision','後方の守備と中盤へのつなぎ。');
+add('DM','ANC-D','アンカー（ANC）','守備','positioning anticipation concentration tackle decision','mark strength teamwork composure pass','最終ライン前でスペースを管理。');
+add('DM','HB-D','ハーフバック（HB）','守備','positioning mark tackle anticipation composure','head strength concentration decision pass teamwork','保持時に最終ラインへ落ち、後方を安定させる。');
+add('DM','DM-DLP-D','ディープライイングプレイメーカー（DLP）','守備','pass vision decision touch composure','positioning teamwork anticipation technique tackle concentration','低い位置を保ってパスの起点に。');
+add('DM','DM-DLP-S','ディープライイングプレイメーカー（DLP）','サポート','pass vision decision touch technique','composure teamwork anticipation positioning balance','低い位置から展開を組み立てる。');
+add('DM','DM-BWM-D','ボールウィニングミッドフィルダー（BWM）','守備','tackle work stamina aggression strength','teamwork anticipation positioning brave concentration','球際と運動量でボールを奪う。');
+add('DM','SV-S','セグンドボランチ（SV）','サポート','stamina work off tackle pass','anticipation decision accel longshot technique positioning teamwork','DMから前線へ飛び出す攻守の橋渡し。');
+add('DM','SV-A','セグンドボランチ（SV）','攻撃','off stamina work longshot finish','tackle pass accel decision technique anticipation balance','低い位置からゴール前へ積極的に進出。');
+add('DM','REG-S','レジスタ（REG）','サポート','pass vision technique touch decision','flair composure off teamwork anticipation balance','低い位置から自由度高く攻撃を組み立てる。');
+add('CM','CM-D','セントラルミッドフィルダー（CM）','守備','positioning tackle anticipation teamwork pass','stamina work mark decision concentration touch','中央の守備バランスと安全な配球。');
+add('CM','CM-S','セントラルミッドフィルダー（CM）','サポート','pass teamwork work decision touch','tackle stamina positioning off anticipation technique vision','攻守のつなぎと中盤のバランス。');
+add('CM','CM-A','セントラルミッドフィルダー（CM）','攻撃','off pass touch decision finish','stamina work longshot technique composure accel vision','中盤からゴール前へ飛び出す。');
+add('CM','BBM-S','ボックス・トゥ・ボックス（BBM）','サポート','stamina work teamwork off tackle','pass touch decision strength anticipation pace longshot','広い範囲を往復し攻守を支える。');
+add('CM','CM-BWM-S','ボールウィニングミッドフィルダー（BWM）','サポート','tackle work stamina aggression teamwork','strength brave anticipation positioning pass decision','中盤で奪取し、攻撃に接続。');
+add('CM','CM-DLP-S','ディープライイングプレイメーカー（DLP）','サポート','pass vision touch decision technique','composure teamwork anticipation positioning','後方からテンポと配球を担う。');
+add('CM','CM-AP-S','アドバンスドプレイメーカー（AP）','サポート','pass vision touch technique decision','flair off composure agility teamwork','中央でチャンスを創出する。');
+add('CM','MEZ-S','メッツァーラ（MEZ）','サポート','off pass technique touch work','accel dribble vision decision stamina flair','ハーフスペースに流れて攻撃をつなぐ。');
+add('CM','MEZ-A','メッツァーラ（MEZ）','攻撃','off dribble technique accel flair','pass touch vision decision finish longshot stamina','ハーフスペースを攻撃し、ゴールに接近。');
+add('CM','CAR-S','カリレロ（CAR）','サポート','teamwork work stamina positioning pass','tackle anticipation decision touch','横方向のカバーと中盤のバランス。');
+add('WM','WM-S','ワイドミッドフィルダー（WM）','サポート','teamwork work stamina cross pass','positioning tackle pace decision off touch','中盤のサイドで攻守を支える。','same');
+add('WM','WM-W-S','ウィング（W）','サポート','pace accel cross dribble stamina','technique off touch work decision','サイドを縦に使いクロスを供給。','same');
+add('WM','DW-S','ディフェンシブウィング（DW）','サポート','work stamina tackle teamwork pace','cross accel positioning mark decision','サイドのプレスと帰陣を担う。','same');
+add('WM','WM-IW-S','インバーテッドウィング（IW）','サポート','dribble touch pass technique accel','off vision decision composure pace','内側への運びと連携。','opposite');
+add('WM','WP-S','ワイドプレイメーカー（WP）','サポート','pass vision touch technique decision','flair off composure agility teamwork','サイドから内側に入り、創造性を提供。');
+add('AM','AM-S','アタッキングミッドフィルダー（AM）','サポート','touch pass off decision technique','vision dribble composure flair agility teamwork','前線と中盤をつなぐ。');
+add('AM','AM-A','アタッキングミッドフィルダー（AM）','攻撃','off finish touch technique composure','accel dribble decision vision pass longshot','ゴール前へ進出し得点にも関わる。');
+add('AM','AM-AP-S','アドバンスドプレイメーカー（AP）','サポート','pass vision technique touch decision','flair off composure agility teamwork','チャンスを作る攻撃の接続役。');
+add('AM','AM-AP-A','アドバンスドプレイメーカー（AP）','攻撃','vision pass dribble touch technique','flair off decision accel composure agility','ボールを運び、前線近くで機会を作る。');
+add('AM','SS-A','シャドーストライカー（SS）','攻撃','off finish accel anticipation composure','touch dribble technique work pace decision','ストライカーの背後から裏抜け・得点。');
+add('AM','ENG-S','エンガンチェ（ENG）','サポート','vision pass touch technique decision','composure flair balance anticipation','主に中央にとどまり攻撃をつなぐ。');
+add('AM','AM-T-A','トレクァルティスタ（T）','攻撃','flair vision touch technique off','dribble pass decision composure agility finish','自由度の高い創造的な攻撃役。');
+add('WG','W-S','ウィング（W）','サポート','dribble cross pace accel technique','touch off stamina decision work','外側で幅を取り、突破からクロス。','same');
+add('WG','W-A','ウィング（W）','攻撃','dribble pace accel cross off','technique touch flair decision agility','積極的な縦突破とゴール前への配球。','same');
+add('WG','IW-S','インバーテッドウィング（IW）','サポート','dribble touch technique pass accel','vision off decision composure agility pace','内側に運び、中盤・前線と連携。','opposite');
+add('WG','IW-A','インバーテッドウィング（IW）','攻撃','dribble accel technique off touch','flair finish vision decision agility pace pass','内側へ切り込み、得点機会を作る。','opposite');
+add('WG','IF-S','インサイドフォワード（IF）','サポート','dribble off technique touch accel','finish pass composure decision pace agility','内側へ入り味方と連携し得点にも関わる。','opposite');
+add('WG','IF-A','インサイドフォワード（IF）','攻撃','finish off dribble accel composure','technique touch pace anticipation decision balance','サイドから中央へ切り込み得点を狙う。','opposite');
+add('WG','RMD-A','ラウムドイター（RMD）','攻撃','off anticipation decision finish composure','accel touch balance pace','空いたスペースを見つけゴール前に進出。');
+add('WG','WG-AP-S','アドバンスドプレイメーカー（AP）','サポート','pass vision touch technique decision','flair off dribble composure agility','サイドから内側へ入る創造役。');
+add('WG','WTF-S','ワイドターゲットフォワード（WTF）','サポート','strength jump head balance touch','teamwork off pass brave anticipation','サイドでロングボールを受け、味方につなぐ。');
+add('ST','AF-A','アドバンストフォワード（AF）','攻撃','finish off accel pace composure','anticipation dribble touch technique decision','相手の背後を狙う得点役。');
+add('ST','P-A','ポーチャー（P）','攻撃','finish off anticipation composure accel','pace touch decision balance','ゴール前で機会を仕留める。');
+add('ST','DLF-S','ディープライイングフォワード（DLF）','サポート','touch pass strength teamwork off','technique vision decision balance composure finish','前線で受けて味方を活かす。');
+add('ST','DLF-A','ディープライイングフォワード（DLF）','攻撃','touch finish off pass composure','strength technique vision decision balance accel','下がって連携しながら得点にも向かう。');
+add('ST','PF-S','プレスフォワード（PF）','サポート','work stamina teamwork aggression accel','anticipation tackle strength touch pass off','前線から積極的にプレスし連携。');
+add('ST','PF-A','プレスフォワード（PF）','攻撃','work stamina off finish accel','teamwork aggression anticipation pace composure strength','プレスをかけながらゴールも狙う。');
+add('ST','TF-S','ターゲットフォワード（TF）','サポート','strength jump head touch balance','teamwork brave pass off anticipation','競り合いとボール保持で周囲を活かす。');
+add('ST','TF-A','ターゲットフォワード（TF）','攻撃','strength jump head finish off','balance brave anticipation composure touch','空中戦とゴール前のフィニッシュ。');
+add('ST','CF-S','コンプリートフォワード（CF）','サポート','touch technique pass off strength','vision decision finish dribble balance head jump accel composure','技術・連携・フィジカルを幅広く使う。');
+add('ST','CF-A','コンプリートフォワード（CF）','攻撃','finish off touch technique strength accel','head jump composure dribble pass pace decision','得点・突破・連携を幅広く担う。');
+add('ST','F9-S','偽9番（F9）','サポート','touch pass vision technique off','flair dribble decision agility composure','中盤へ下がり、スペースを作り連携。');
+add('ST','ST-T-A','トレクァルティスタ（T）','攻撃','flair off touch technique vision','pass dribble composure finish decision agility','自由に動き創造力と得点力を活かす。');
+
+const focusDefs=[
+ ['速さ',['accel','pace']],['俊敏性とバランス',['agility','balance']],['強靭さ',['strength']],['持久力',['stamina']],
+ ['守備のポジショニング',['positioning','anticipation','concentration']],['攻撃のムーブメント',['off','anticipation','decision']],['ファイナルサード',['composure','decision','vision']],['シュート',['finish','longshot','technique']],['パス',['pass','vision','technique']],['クロス',['cross','technique']],['ボールコントロール',['touch','dribble','technique']],['空中戦',['head','jump']],
+ ['反応',['gk_reflex','gk_one']],['戦術',['positioning','gk_communication']],['テクニック',['gk_handling','gk_aerial']],['配球（ロング／ショート）',['gk_kick','gk_throw','pass']]
+];
+const ui={},proUI={};let state=null,showAll=false,source='manual';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const goodNum=(x,max,min=1)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
+const rounded=x=>x.toFixed(1);
+const rankAt=(list,i,score)=>list.findIndex(x=>rounded(score(x))===rounded(score(list[i])))+1;
+const currentMatch=(pos,primary)=>primary==='SB／WB'?pos==='SB'||pos==='WB':primary==='WG／IF'?pos==='WG':pos===primary;
+function activePositions(type){return type==='gk'?['GK']:outPos;}
+function activeIds(type){return type==='gk'?gkShared:outfieldIds;}
+function roleScore(role,values){
+ const ids=Object.keys(role.weights),total=ids.reduce((sum,k)=>sum+role.weights[k],0),known=ids.filter(k=>goodNum(values[k],20)),missing=ids.filter(k=>!goodNum(values[k],20));
+ function calc(fill){const val=k=>goodNum(values[k],20)?values[k]:fill;const mean=ids.reduce((a,k)=>a+role.weights[k]*val(k),0)/total;const low=role.keys.map(val).sort((a,b)=>a-b).slice(0,2);return 5*(.85*mean+.15*low.reduce((a,b)=>a+b,0)/low.length);}
+ const min=calc(1),max=calc(20);return {role,complete:!missing.length,score:!missing.length?min:null,min,max,coverage:known.reduce((a,k)=>a+role.weights[k],0)/total,known,missing};
+}
+function analyzeData(p){
+ const rs=roles.filter(r=>activePositions(p.type).includes(r.pos)).map(r=>roleScore(r,p.values));
+ const sort=(a,b)=>b.score-a.score||a.role.id.localeCompare(b.role.id);
+ const complete=rs.filter(r=>r.complete).sort(sort),partial=rs.filter(r=>!r.complete).sort((a,b)=>b.coverage-a.coverage||b.min-a.min||a.role.id.localeCompare(b.role.id));
+ const pos=activePositions(p.type).map(k=>{const all=rs.filter(r=>r.role.pos===k),full=complete.filter(r=>r.role.pos===k);return {id:k,best:full[0]||null,known:full.length,total:all.length,low:Math.max(...all.map(r=>r.min)),high:Math.max(...all.map(r=>r.max))};}).sort((a,b)=>(b.best?.score??-1)-(a.best?.score??-1)||b.low-a.low||a.id.localeCompare(b.id));
+ const current=complete.find(r=>currentMatch(r.role.pos,p.main))||null;
+ return {p,complete,partial,pos,current,total:rs.length};
+}
+function recommendations(role,values,target){
+ const items=focusDefs.filter((_,i)=>role.pos==='GK'?i>=12||i<4:i<12).map(([name,ids])=>{
+ const related=ids.filter(k=>Object.hasOwn(role.weights,k)&&goodNum(values[k],20));if(!related.length)return null;
+ const gaps=related.filter(k=>values[k]<target),priority=gaps.reduce((a,k)=>a+(target-values[k])*role.weights[k],0);
+ return {name,ids:gaps,priority};
+ }).filter(x=>x&&x.priority>0).sort((a,b)=>b.priority-a.priority||a.name.localeCompare(b.name,'ja'));
+ return items;
+}
+function footAdvice(p,r){
+ if(!r.foot||!p.foot||p.foot==='both'||!p.side||p.side==='both')return '';
+ const same=p.foot===p.side;
+ if(r.foot==='same')return same?'利き足と起用サイドが同じ。縦突破・クロスの方向と相性を確認。':'逆足側で起用予定。縦突破やクロス時の利き足を確認。';
+ return same?'利き足と同じサイド。カットイン時の足の使い方も確認。':'逆足側で起用予定。内側へ切り込む方向と相性を確認。';
+}
+function statusText(p,pos){
+ const pf=p.proficiency[pos]||'';return {label:currentMatch(pos,p.main)?'現在の位置':pf==='natural'||pf==='capable'?'習熟あり':pf==='low'?'習得が必要':'習熟度不明',cls:currentMatch(pos,p.main)||pf==='natural'?'good':pf==='low'?'warn':'',detail:profLabels[pf]};
+}
+function createOptions(el,items){el.replaceChildren(...items.map(([v,t])=>new Option(t,v)));}
+function build(){
+ for(const [group,defs] of attrGroups){
+  const details=document.createElement('details');details.className='role-detail';details.open=group==='テクニカル';const title=document.createElement('summary');title.textContent=group;details.append(title);ui[group]={details,title,defs};
+  const grid=document.createElement('div');grid.className='role-attributes';
+  for(const [id,label] of defs){
+   const cell=document.createElement('div');cell.className='role-field';const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');
+   Object.assign(i,{id:'r-val-'+id,type:'number',inputMode:'numeric',min:'1',max:'20',step:'1',placeholder:'—'});i.oninput=()=>{dirty();count();};l.append(i);cell.append(l);grid.append(cell);ui[id]={input:i,cell};
+  }
+  details.append(grid);$('fields').append(details);
+ }
+ for(const [id,lab] of Object.entries(positions)){const l=document.createElement('label');l.className='field';l.textContent=lab;const sel=document.createElement('select');createOptions(sel,Object.entries(profLabels));sel.onchange=dirty;l.append(sel);$('proficiency').append(l);proUI[id]={sel,label:l};}
+ $('type').value='outfield';setType(false);count();
+}
+function setType(clearMain=true){
+ const type=$('type').value==='gk'?'gk':'outfield',old=$('main').value;const options=[['','未指定'],...activePositions(type).map(k=>[k,positions[k]])];
+ if(type!=='gk')options.push(['SB／WB','SB／WB（未区別）']);
+ createOptions($('main'),options);$('main').value=type==='gk'?'GK':!clearMain&&options.some(x=>x[0]===old)?old:'';
+ const ids=activeIds(type);for(const [group,defs] of attrGroups){const d=ui[group];for(const [id] of defs)ui[id].cell.hidden=!ids.includes(id);d.details.hidden=!defs.some(([id])=>ids.includes(id));if(type==='gk'&&group==='GK専用（手入力）')d.details.open=true;}
+ for(const [k,v] of Object.entries(proUI))v.label.hidden=!activePositions(type).includes(k);
+ dirty();count();
+}
+function count(){const ids=activeIds($('type').value),n=ids.filter(k=>goodNum(Number(ui[k].input.value),20)&&ui[k].input.value!=='').length;$('count').textContent='入力 '+n+' / '+ids.length+'項目';for(const [group,defs] of attrGroups){const list=defs.map(x=>x[0]).filter(k=>ids.includes(k));ui[group].title.textContent=group+'　'+list.filter(k=>ui[k].input.value!==''&&goodNum(+ui[k].input.value,20)).length+'/'+list.length;}}
+function dirty(){$('confirm').checked=false;$('results').hidden=true;state=null;$('error').textContent='';}
+function optional(id,min,max){const el=$(id),raw=el.value;if(raw===''&&!el.validity?.badInput)return null;const v=Number(raw);if(!goodNum(v,max,min))throw Error(id==='age'?'年齢は14〜55歳で入力してね。':(id==='vers'?'万能性は1〜20で入力してね。':'CA・PAは1〜200で入力してね。'));return v;}
+function readInput(requireConfirm=true){
+ if(requireConfirm&&!$('confirm').checked)throw Error('能力値を確認してチェックを入れてね。');
+ const type=$('type').value,active=activeIds(type),values={};
+ for(const id of active){const el=ui[id].input;if(el.value===''&&!el.validity?.badInput)continue;const n=+el.value;if(!goodNum(n,20))throw Error(labels[id]+'は1〜20の整数で入力してね。');values[id]=n;}
+ if(!Object.keys(values).length)throw Error('能力値を入力してね。');
+ const ca=optional('ca',1,200),pa=optional('pa',1,200);if(ca!==null&&pa!==null&&ca>pa)throw Error('現在CAがPAを超えているよ。');
+ return {format:'fm24-role-v1',name:$('name').value.trim(),type,main:$('main').value,age:optional('age',14,55),foot:$('foot').value,side:$('side').value,vers:optional('vers',1,20),ca,pa,proficiency:Object.fromEntries(activePositions(type).map(k=>[k,proUI[k].sel.value])),values,target:Number($('target').value)};
+}
+function hasInput(){return !!$('name').value||!!$('age').value||!!$('ca').value||!!$('pa').value||!!$('vers').value||fieldIds.some(k=>ui[k].input.value!=='')||Object.values(proUI).some(x=>x.sel.value);}
+function resetAll(){for(const k of ['name','age','ca','pa','foot','side','vers'])$(k).value='';for(const id of fieldIds)ui[id].input.value='';for(const v of Object.values(proUI))v.sel.value='';$('type').value='outfield';$('target').value='12';setType(true);$('source').textContent='手入力、写真読み取りの確認済み数値、または保存したJSONから入力できるよ。';source='manual';dirty();count();}
+function validateImported(p){
+ if(!p||typeof p!=='object'||!['fm24-photo-v1','fm24-role-v1'].includes(p.format)||!p.values||typeof p.values!=='object'||Array.isArray(p.values))throw Error('このツールで保存した写真・役割分析JSONを選んでね。');
+ const photo=p.format==='fm24-photo-v1';if(photo&&p.position==='GK')throw Error('GK専用能力の写真読み取りは未対応だよ。役割診断のGKモードで手入力してね。');const type=photo?'outfield':p.type;
+ if(!['outfield','gk'].includes(type))throw Error('選手タイプが不正だよ。');
+ const mainRaw=photo?(p.position||''):(p.main||''),main=mainRaw==='WG／IF'?'WG':mainRaw;
+ if(main&&!(activePositions(type).includes(main)||type==='outfield'&&main==='SB／WB'))throw Error('ポジションが不正だよ。');
+ const values={};for(const [k,v] of Object.entries(p.values)){if(!Object.hasOwn(labels,k))continue;if(!goodNum(v,20))throw Error(labels[k]+'の値が不正だよ。');if(activeIds(type).includes(k))values[k]=v;}
+ if(!Object.keys(values).length)throw Error('対応する能力値がないよ。GKは専用能力を手入力してね。');
+ const num=(v,min,max,label)=>{if(v==null||v==='')return null;if(!goodNum(v,max,min))throw Error(label+'が不正だよ。');return v;};
+ const name=typeof p.name==='string'?p.name.slice(0,100):'',ca=num(photo?p.values.ca:p.ca,1,200,'CA'),pa=num(photo?p.values.pa:p.pa,1,200,'PA');if(ca!=null&&pa!=null&&ca>pa)throw Error('CAがPAを超えているよ。');
+ const proficiency={};if(!photo)for(const id of activePositions(type)){const v=p.proficiency?.[id]??'';if(!Object.hasOwn(profLabels,v))throw Error('ポジション適性が不正だよ。');proficiency[id]=v;}
+ return {name,type,main,values,age:num(p.age,14,55,'年齢'),ca,pa,vers:num(photo?p.values.vers:p.vers,1,20,'万能性'),foot:!photo&&['left','right','both'].includes(p.foot)?p.foot:'',side:!photo&&['left','right','both'].includes(p.side)?p.side:'',proficiency,target:!photo&&[10,12,14,16].includes(p.target)?p.target:12,photo};
+}
+function receive(raw){
+ const p=validateImported(raw);if(hasInput()&&!confirm('現在の未保存の役割診断入力を、この選手のデータで置き換える？'))return false;
+ resetAll();$('type').value=p.type;setType(true);$('main').value=p.main|| (p.type==='gk'?'GK':'');
+ for(const k of ['name','age','foot','side','vers','ca','pa','target'])$(k).value=p[k]==null?'':String(p[k]);for(const [k,v] of Object.entries(p.values))ui[k].input.value=String(v);for(const [k,v] of Object.entries(p.proficiency))proUI[k].sel.value=v;
+ for(const [g,defs] of attrGroups)if(defs.some(([k])=>Object.hasOwn(p.values,k)))ui[g].details.open=true;
+ source=p.photo?'photo':'saved';$('source').textContent=p.photo?'写真の確認済み能力値を転記したよ。現在の位置・利き足・習熟度を必要に応じて補足してね。':'保存データを読み込んだよ。内容を確認してから診断してね。';dirty();count();setMode('role');$('input-card').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+window.importRoleSnapshot=receive;
+function tag(s,cls=''){return '<span class="role-tag '+esc(cls)+'">'+esc(s)+'</span>';}
+function bar(v){return '<div class="role-bar"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></div>';}
+function scoreRange(r){return rounded(r.min)+'〜'+rounded(r.max);}
+function roleName(r){return r.name+'｜'+r.duty;}
+function keyChips(role,p){return role.keys.map(k=>'<span class="role-chip">'+esc(labels[k])+' <em>'+esc(p.values[k]??'—')+'</em></span>').join('');}
+function chooseButton(id){return '<button type="button" class="role-choose" data-role="'+esc(id)+'">この役割の育成プラン</button>';}
+function rowResult(r,rank,p){const role=r.role,st=statusText(p,role.pos),foot=footAdvice(p,role);return '<div class="role-result-line"><div class="role-score-head"><strong><span class="role-rank">'+rank+'位</span>'+esc(roleName(role))+'</strong><span class="role-score">'+rounded(r.score)+'</span></div>'+bar(r.score)+tag(positions[role.pos])+tag(st.label,st.cls)+'<p class="role-copy">'+esc(role.desc)+'</p>'+ (foot?'<p class="role-small">'+esc(foot)+'</p>':'')+'<details class="role-detail"><summary>重要能力</summary><div>'+keyChips(role,p)+'</div></details>'+chooseButton(role.id)+'</div>';}
+function renderRanking(){
+ if(!state)return;const {p,complete,partial}=state,pos=$('filter').value,duty=$('duty').value;
+ const test=r=>(!pos||r.role.pos===pos)&&(!duty||r.role.duty===duty),full=complete.filter(test),part=partial.filter(test);
+ $('ranking').innerHTML=full.length?full.slice(0,showAll?full.length:6).map((r,i)=>rowResult(r,rankAt(full,i,x=>x.score),p)).join(''):'<p class="role-info">この範囲で必要能力がすべて入力済みの役割はまだないよ。</p>';
+ $('more').hidden=full.length<=6;$('more').textContent=showAll?'上位6件だけ表示':'すべての評価済み役割を表示（'+full.length+'件）';
+ $('incomplete-wrap').hidden=!part.length;$('incomplete-title').textContent='能力値が不足している役割（'+part.length+'件）';
+ $('incomplete').innerHTML=part.map(r=>'<div class="role-result-line"><div class="role-score-head"><strong>'+esc(roleName(r.role))+'</strong><span class="role-small">'+scoreRange(r)+'点</span></div><p class="role-small">'+esc(positions[r.role.pos])+'・必要能力の重み入力 '+Math.round(100*r.coverage)+'%</p><p class="role-small">未入力：'+r.missing.map(k=>esc(labels[k])).join('、')+'</p></div>').join('');
+}
+function renderConversion(a){
+ const p=a.p,cur=a.current;
+ let out='<div class="y-title">コンバート・起用候補</div>';
+ if(p.type==='gk')return out+'<p class="role-copy">GKの役割比較のみ。フィールドプレーヤーへのコンバート判定は対象外だよ。</p>';
+ if(!p.main)return out+'<p class="role-info">現在の主な位置を指定すると、今の位置からの差を比較できるよ。</p>';
+ if(!cur)return out+'<p class="role-info">現在の位置の能力値が不足しているため、差はまだ計算しないよ。</p>';
+ out+='<p class="role-copy">現在の位置の最良評価：<strong>'+esc(roleName(cur.role))+' '+rounded(cur.score)+'点</strong></p>';
+ const currentPos=a.pos.filter(x=>currentMatch(x.id,p.main));const limited=currentPos.some(x=>x.known<x.total);
+ if(limited)out+='<p class="role-small">現在の位置にも未評価の役割があるため差は暫定。</p>';
+ const alts=a.pos.filter(x=>x.best&&!currentMatch(x.id,p.main)).slice(0,3);
+ if(!alts.length)return out+'<p class="role-info">比較できる他の位置がないよ。</p>';
+ for(const x of alts){
+  const diff=x.best.score-cur.score,st=statusText(p,x.id),positive=diff>=3;out+='<div class="role-result-line"><div class="role-score-head"><strong>'+esc(positions[x.id])+'</strong><span class="role-score">'+(diff>=0?'+':'')+rounded(diff)+'</span></div>'+tag(positive?'能力的に試す候補':diff>=0?'現職と大きな差なし':'現職の評価が上',positive?'good':'')+tag(st.label,st.cls)+'<p class="role-copy">'+esc(roleName(x.best.role))+'</p>'+ (st.detail!=='未入力'?'<p class="role-small">ゲーム内適性：'+esc(st.detail)+'</p>':'<p class="role-small">ゲーム内の位置適性は要確認。</p>')+chooseButton(x.best.role.id)+'</div>';
+ }
+ const ageMessage=p.age==null?'年齢不明。':p.age<=20?'若手なので段階的な起用・役割練習を検討。':'新しい位置を学ぶ負担と出場機会を確認。';
+ out+='<p class="role-info">'+esc(ageMessage)+(p.vers!=null?' 万能性 '+p.vers+'/20（新しい役割・位置への適応を見る参考情報）。':' 万能性は未入力。')+' 能力の差だけで変更せず、試合・コーチ評価・習熟度も見てね。</p>';return out;
+}
+function renderPosition(a){
+ const {p,pos}=a;
+ const eligible=pos.filter(x=>x.best);
+ let html=eligible.map((x,i)=>{const r=x.best,st=statusText(p,x.id);return '<div class="role-result-line"><div class="role-score-head"><strong><span class="role-rank">'+rankAt(eligible,i,x=>x.best.score)+'位</span>'+esc(positions[x.id])+'</strong><span class="role-score">'+rounded(r.score)+'</span></div>'+bar(r.score)+tag(st.label,st.cls)+'<p class="role-copy">'+esc(roleName(r.role))+'</p><p class="role-small">評価済み '+x.known+'/'+x.total+'役割'+(x.known<x.total?'（順位は暫定）':'')+(st.detail!=='未入力'?'・ゲーム内適性：'+esc(st.detail):'')+'</p>'+chooseButton(r.role.id)+'</div>';}).join('');
+ const incomplete=pos.filter(x=>!x.best);
+ if(incomplete.length)html+='<div class="role-result-line"><strong>順位外：必要能力が不足</strong>'+incomplete.map(x=>'<p class="role-small">'+esc(positions[x.id])+'　評価可能範囲 '+rounded(x.low)+'〜'+rounded(x.high)+'点</p>').join('')+'</div>';
+ return html||'<p class="role-copy">まだ評価できる位置はないよ。</p>';
+}
+function renderSummary(a){
+ const {p,complete,current,partial}=a,best=complete[0];let html='<div class="y-title">診断結果'+(p.name?'｜'+esc(p.name):'')+'</div><p class="desc">'+(p.age!=null?p.age+'歳・':'')+esc(p.main==='SB／WB'?'SB／WB（未区別）':positions[p.main]||'現在位置未指定')+(p.ca!=null?'・CA '+p.ca:'')+(p.pa!=null?' / PA '+p.pa:'')+'</p>';
+ if(best){html+='<p class="role-small">能力値ベースで最高評価</p><h3 class="role-headline">'+esc(positions[best.role.pos])+'<br>'+esc(roleName(best.role))+'</h3><div class="role-score-head"><strong>独自適性スコア</strong><span class="role-score">'+rounded(best.score)+' / 100</span></div>'+bar(best.score)+tag(statusText(p,best.role.pos).label,statusText(p,best.role.pos).cls)+'<p class="role-copy">'+esc(best.role.desc)+'</p>';if(current)html+='<p class="role-small">現職の最良役割：'+esc(roleName(current.role))+' '+rounded(current.score)+'点</p>';}
+ else html+='<p class="role-info">まだ必要能力がそろった役割がないよ。順位外の範囲と不足項目を参考に追加してね。</p>';
+ html+='<p class="role-small">評価済み '+complete.length+' / '+a.total+'役割'+(partial.length?'・不足 '+partial.length+'役割は順位外':'')+'。ゲーム内の適性・星評価とは別だよ。</p>';return html;
+}
+function renderTraining(){
+ if(!state)return;const {p,complete}=state,id=$('training-role').value,r=complete.find(x=>x.role.id===id);if(!r){$('training').innerHTML='<p class="role-info">必要な能力がすべて入力済みの役割を選べると提案できるよ。</p>';return;}
+ const role=r.role,target=Number($('target').value),keys=role.keys.slice().sort((a,b)=>p.values[b]-p.values[a]);const strong=keys.slice(0,3),weak=keys.filter(k=>p.values[k]<target).sort((a,b)=>p.values[a]-p.values[b]);
+ const rec=recommendations(role,p.values,target);let out='<p class="role-copy"><strong>'+esc(roleName(role))+'</strong>・'+rounded(r.score)+'点</p><p class="role-small">重要能力の上位</p>'+strong.map(k=>'<span class="role-chip">'+esc(labels[k])+' <em>'+p.values[k]+'</em></span>').join('');
+ out+='<p class="role-small">目標 '+target+' に届いていない重要能力</p>'+(weak.length?weak.map(k=>'<span class="role-chip">'+esc(labels[k])+' '+p.values[k]+' → '+target+'</span>').join(''):'<p class="role-copy">すべての重要能力が設定した目標に到達しているよ。</p>');
+ const covered=new Set(rec.flatMap(x=>x.ids));const unmanaged=weak.filter(k=>!covered.has(k));if(rec.length){out+='<p class="role-small">個別育成の優先候補（同時に全部ではなく、一つを選んでね）</p>'+rec.slice(0,3).map((x,i)=>'<div class="role-training-item"><strong>'+(i+1)+'．'+esc(x.name)+'</strong><p class="role-small">'+x.ids.map(k=>esc(labels[k])+' '+p.values[k]).join('・')+'</p><button type="button" class="role-choose" data-focus="'+esc(x.name)+'">練習図鑑で確認</button></div>').join('');}
+ else out+='<p class="role-info">該当する追加フォーカスは見つからないよ。役割練習と試合の内容を見ながら判断してね。</p>';
+ if(unmanaged.length)out+='<p class="role-small">個別フォーカスに対応しない重要能力：'+unmanaged.map(k=>esc(labels[k])).join('、')+'。役割練習・チーム練習なども検討。</p>';
+ const foot=footAdvice(p,role);if(foot)out+='<p class="role-copy">'+esc(foot)+'</p>';
+ out+='<p class="role-info">独自の重要度と不足幅で優先。負荷・負傷・出場時間、スタッフ評価も確認し、無理な強度は避けてね。</p>';$('training').innerHTML=out;
+}
+function render(a){
+ state=a;showAll=false;$('results').hidden=false;$('summary').innerHTML=renderSummary(a);$('positions').innerHTML=renderPosition(a);$('conversion').innerHTML=renderConversion(a);
+ createOptions($('filter'),[['','すべて'],...activePositions(a.p.type).map(k=>[k,positions[k]])]);$('duty').value='';
+ createOptions($('training-role'),a.complete.map(r=>[r.role.id,positions[r.role.pos]+'｜'+roleName(r.role)+' '+rounded(r.score)]));
+ if(a.current)$('training-role').value=a.current.role.id;else if(a.complete[0])$('training-role').value=a.complete[0].role.id;
+ renderRanking();renderTraining();$('summary').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('type').onchange=()=>setType(true);for(const k of ['name','main','age','foot','side','ca','pa','vers'])$(k).oninput=dirty;
+$('target').onchange=()=>{if(state)renderTraining();};$('filter').onchange=()=>{showAll=false;renderRanking();};$('duty').onchange=()=>{showAll=false;renderRanking();};$('more').onclick=()=>{showAll=!showAll;renderRanking();};$('training-role').onchange=renderTraining;
+$('analyze').onclick=()=>{try{const p=readInput();$('error').textContent='';render(analyzeData(p));}catch(e){$('error').textContent=e.message;}};
+$('results').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;if(b.dataset.role&&state?.complete.some(r=>r.role.id===b.dataset.role)){$('training-role').value=b.dataset.role;renderTraining();$('training-role').scrollIntoView({behavior:'smooth',block:'start'});}
+ else if(b.dataset.focus&&typeof openFocusByName==='function')openFocusByName(b.dataset.focus);
+});
+$('to-photo').onclick=()=>{setMode('ocr');document.getElementById('ocr-panel').scrollIntoView({behavior:'smooth',block:'start'});};
+$('reset').onclick=()=>{if(!hasInput()||confirm('役割診断の現在の入力を消去する？ 保存したJSONや若手育成記録は変更しないよ。'))resetAll();};
+$('import-btn').onclick=()=>$('import').click();
+$('import').onchange=async()=>{const f=$('import').files?.[0];try{if(!f)return;if(f.size>2*1024*1024)throw Error('ファイルが大きすぎるよ。');receive(JSON.parse(await f.text()));}catch(e){$('error').textContent=e.message||'読み込みに失敗したよ。';}finally{$('import').value='';}};
+$('export').onclick=()=>{try{const p=readInput();const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fm24-role-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('error').textContent='確認済みの入力データを保存したよ。';}catch(e){$('error').textContent=e.message;}};
+build();
 })();
 
 </script></body></html>
