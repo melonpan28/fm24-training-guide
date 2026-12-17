@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3｜写真読み取り</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v6.3.1｜写真読み取り精度改善</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -59,7 +59,9 @@
 
 #mode-ocr{grid-column:1/-1;font-size:13px}
 .o-card{padding:15px}.o-card .field{min-width:0}.o-card input,.o-card select{min-width:0;max-width:100%}.o-picture{margin-top:10px;background:#0b1422;border:1px solid var(--line);border-radius:10px;overflow:hidden}.o-picture canvas{width:100%;height:auto;display:block}.o-adjust{margin:12px 0;border:1px solid var(--line);background:#0e1b2e;border-radius:12px;padding:10px}.o-adjust summary{font-size:13px;color:#b7fadd;font-weight:700;cursor:pointer}.o-zoom{max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px;overscroll-behavior:contain}.o-zoom canvas{display:block;max-width:none;cursor:crosshair;height:auto}.o-adjust textarea{width:100%;background:#101f32;border:1px solid #45627d;color:white;font:16px inherit;font-size:16px;padding:10px;border-radius:8px;resize:vertical;margin-top:10px}.o-card progress{width:100%;height:13px;accent-color:var(--accent);margin-top:12px}.o-review-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px;font-size:14px}.o-mini{border:1px solid var(--line);background:#20374c;color:#d4e6f4;border-radius:8px;padding:8px;font-size:12px;min-height:38px}.o-rows{margin-top:8px}.o-row{display:grid;grid-template-columns:minmax(0,1fr) 60px 62px;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.o-row label{font-size:13px;overflow-wrap:anywhere}.o-row small{display:block;font-size:10px;color:var(--muted)}.o-row input{width:100%;min-width:0;background:#0c1a2a;border:1px solid #4c667e;color:#fff;border-radius:8px;padding:7px 3px;min-height:40px;text-align:center;font-size:16px;appearance:textfield}.o-row input::-webkit-outer-spin-button,.o-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.o-row input[data-state="low"]{border-color:#e6bb68}.o-row input[data-state="blank"]{border-color:#c6796b}.o-row input[data-state="ok"]{border-color:#51b798}.o-crop{width:60px;height:36px;object-fit:contain;background:#152135;border:1px solid var(--line);border-radius:5px;cursor:zoom-in}.o-crop-empty{font-size:11px;color:var(--muted);text-align:center}.o-check{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.o-check label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer}.o-check input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}.o-card button:disabled,.o-card input:disabled,.o-card select:disabled{opacity:.5;cursor:default}.o-detail{margin-top:9px;border:1px solid var(--line);background:#0e1b2e;border-radius:10px;padding:10px}.o-detail summary{cursor:pointer;font-size:13px;font-weight:700;color:#cce5f3}.o-modal{position:fixed;inset:0;background:#08111deb;display:flex;align-items:center;justify-content:center;padding:25px;z-index:100}.o-modal-inner{max-width:460px;width:100%;background:#142238;border:1px solid var(--line);padding:15px;border-radius:14px}.o-modal-inner img{width:100%;height:180px;object-fit:contain}.o-modal-inner p{font-size:14px;color:#d9fff0}
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3｜写真読み取り（試験版）</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3 · 写真から数値を読み取り／育成診断へ転記</p></header>
+
+.o-color-check{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e1b2e}.o-color-check label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;min-height:38px}.o-color-check input{accent-color:var(--accent);width:21px;height:21px;flex-shrink:0}.o-color-check p{font-size:12px;margin:5px 0 0}#o-review-filter[aria-pressed=true]{border-color:var(--accent);background:#145244;color:#e7fff5}
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 6.3.1｜写真読み取り精度改善</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取りをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V6.3.1 · 色分離と要確認リスト</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -95,7 +97,8 @@
     </div>
     <button class="secondary" type="button" id="o-reset-box">初期位置に戻す</button>
    </details>
-   <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（3種類の画像処理で比較）</option></select></label>
+   <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（4種類の画像処理で比較）</option></select></label>
+   <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。色だけで数値は推測せず、色と一致する候補がなければ空欄で保留するよ。</p></div>
    <button type="button" id="o-start" class="primary">数値を読み取る</button>
    <button type="button" id="o-stop" class="secondary" hidden>読み取りを中止</button>
    <progress id="o-progress" max="1" value="0" hidden></progress>
@@ -119,7 +122,10 @@
    <button type="button" class="secondary" id="o-paste-btn">貼り付けた数値を反映</button>
   </details>
   <div class="o-review-head"><strong id="o-count">入力 0件</strong><button type="button" id="o-open-all" class="o-mini">全項目を開く</button></div>
-  <p class="desc">切り抜いた元画像と候補を比較し、誤読を直してね。赤・黄の表示は要確認。緑でも正しいとは限らないよ。</p>
+  <p class="desc" id="o-review-count"></p>
+  <button id="o-review-filter" type="button" class="secondary" aria-pressed="false">要確認だけ表示</button>
+  <p class="desc y-gap" id="o-filter-note" hidden>要確認の項目だけ表示中。全項目を確認するには「すべての項目を表示」を押してね。</p>
+  <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。緑でも正しいとは限らないよ。</p>
   <div id="o-fields"></div>
   <div class="o-check"><label><input type="checkbox" id="o-confirm">表示された数値と撮影時期を確認した</label></div>
   <p class="warn" id="o-error" role="alert"></p>
@@ -1206,7 +1212,7 @@ const groups=[
 const fields=groups.flatMap(g=>g.items);
 const byId=Object.fromEntries(fields.map(f=>[f.id,f]));
 const src=document.createElement('canvas'),ctx=src.getContext('2d',{willReadFrequently:true});
-let imageReady=false,boxes={},layout='hidden',target='first',running=false,stop=false,generation=0,loadToken=0,scriptPromise=null,workerRef=null;
+let imageReady=false,boxes={},layout='hidden',target='first',running=false,stop=false,generation=0,loadToken=0,scriptPromise=null,workerRef=null,reviewOnly=false;
 const ui={},preset=(w,h,x1,y1,x2,y2,bw,bh,align='center')=>({a:[x1/w,y1/h],b:[x2/w,y2/h],w:bw/w,h:bh/h,align});
 function defaults(l){
  if(l==='normal'){const p=(...x)=>preset(784,1387,...x);return {
@@ -1228,9 +1234,12 @@ function numberValue(raw,max){const s=String(raw??'').normalize('NFKC').trim();i
 function note(s){$('status').textContent=s;}
 function error(s){$('error').textContent=s;}
 function unconfirm(){$('confirm').checked=false;error('');}
-function count(){const n=fields.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+fields.length+'件';groups.forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
+function needsReview(f){const u=ui[f.id];return !!(u.scanned||u.input.value)&&u.input.dataset.state!=='ok';}
+function count(){const n=fields.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+fields.length+'件';$('review-count').textContent='要確認 '+fields.filter(needsReview).length+'件（未読・単独候補・不一致など）';groups.forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
+function applyReviewFilter(){for(const g of groups){for(const f of g.items)ui[f.id].row.hidden=reviewOnly&&!needsReview(f);const detail=ui[g.id+'-detail'];detail.hidden=reviewOnly&&!g.items.some(needsReview);if(reviewOnly&&!detail.hidden)detail.open=true;}$('review-filter').textContent=reviewOnly?'すべての項目を表示':'要確認だけ表示';$('review-filter').setAttribute('aria-pressed',String(reviewOnly));$('filter-note').hidden=!reviewOnly;}
+
 function setField(id,value,state,label){const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;}
-function clearFields(){for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();}
+function clearFields(){reviewOnly=false;for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].scanned=false;ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();applyReviewFilter();}
 function clearIdentity(){for(const k of ['name','age','pos','year','month','paste'])$(k).value='';}
 function hasData(){return ['name','age','year','month','pos'].some(k=>$(k).value)||fields.some(f=>ui[f.id].input.value);}
 function permitClear(){return !hasData()||confirm('今の未保存の入力を消して、別の写真・記録に切り替える？');}
@@ -1247,7 +1256,7 @@ function buildUI(){
    const crop=document.createElement('img');crop.className='o-crop';crop.hidden=true;crop.alt=f.label+'の拡大';crop.tabIndex=0;crop.setAttribute('role','button');crop.onclick=()=>zoomCrop(f,crop.src);crop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crop.click();}};
    const empty=document.createElement('span');empty.className='o-crop-empty';empty.textContent='—';
    const inp=document.createElement('input');Object.assign(inp,{type:'number',inputMode:'numeric',id:'o-val-'+f.id,min:'1',max:String(f.max),step:'1',placeholder:'—'});inp.oninput=()=>{inp.dataset.state=numberValue(inp.value,f.max)?'ok':'blank';status.textContent=inp.value?'手入力・修正':'未入力';unconfirm();count();};
-   const cropWrap=document.createElement('div');cropWrap.append(crop,empty);row.append(label,cropWrap,inp);rows.append(row);ui[f.id]={input:inp,crop,empty,status};
+   const cropWrap=document.createElement('div');cropWrap.append(crop,empty);row.append(label,cropWrap,inp);rows.append(row);ui[f.id]={input:inp,crop,empty,status,row,scanned:false};
   }
   details.append(rows);$('fields').append(details);
  }
@@ -1293,20 +1302,45 @@ $('file').onchange=async()=>{
  }catch(e){if(token===loadToken)note(e.message||'画像を開けなかったよ。');}finally{if(url)URL.revokeObjectURL(url);$('file').value='';}
 };
 const otsu=arr=>{const hist=new Uint32Array(256);for(const v of arr)hist[Math.round(Math.max(0,Math.min(255,v)))]++;let total=0;for(let i=0;i<256;i++)total+=i*hist[i];let w=0,s=0,best=0,th=0;for(let i=0;i<256;i++){w+=hist[i];s+=i*hist[i];if(!w||w===arr.length)continue;const diff=total*w-s*arr.length,score=diff*diff/(w*(arr.length-w));if(score>best){best=score;th=i;}}return th;};
-function median(a){a.sort((x,y)=>x-y);return a[Math.floor(a.length/2)];}
+function percentile(a,q){const sorted=Array.from(a).sort((x,y)=>x-y);if(!sorted.length)return 0;const i=(sorted.length-1)*q,j=Math.floor(i),t=i-j;return sorted[j]*(1-t)+sorted[Math.min(j+1,sorted.length-1)]*t;}
+function median(a){return percentile(a,.5);}
+function foregroundProfile(c){
+ const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,channels=[[],[],[]];
+ for(let i=0;i<w*h;i++)for(let k=0;k<3;k++)channels[k].push(p[i*4+k]);
+ const bg=channels.map(median),diff=[],rank=[],bright=[];
+ for(let i=0;i<w*h;i++){
+  const delta=[p[i*4]-bg[0],p[i*4+1]-bg[1],p[i*4+2]-bg[2]],positive=Math.max(...delta),x=i%w,y=Math.floor(i/w);
+  diff.push(delta);bright.push(positive);rank.push(x===0||y===0||x===w-1||y===h-1?0:Math.max(0,positive));
+ }
+ const threshold=Math.max(15,percentile(rank,.88)),chosen=[[],[],[]];
+ for(let i=0;i<rank.length;i++)if(rank[i]>=threshold)for(let k=0;k<3;k++)chosen[k].push(diff[i][k]);
+ if(chosen[0].length<3)return null;
+ const direction=chosen.map(median),norm=Math.hypot(...direction);if(norm<15)return null;
+ const unit=direction.map(x=>x/norm),base=Math.max(15,percentile(bright,.90)),values=new Uint8Array(w*h);
+ for(let i=0;i<rank.length;i++)values[i]=Math.max(0,Math.min(255,Math.max(0,diff[i].reduce((a,v,k)=>a+v*unit[k],0))*Math.max(0,Math.min(1.5,bright[i]/base))));
+ const [r,g,b]=direction.map((v,k)=>v+bg[k]);let band=null;
+ // The skin's color bands are optional. Never infer a number from the hue alone.
+ if(Math.min(r,g)-b>25&&Math.abs(r-g)<65)band={min:6,max:10,name:'黄'};
+ else if(Math.min(g,b)-r>25&&Math.abs(g-b)<65)band={min:16,max:20,name:'水色'};
+ else if(r-g>25&&r-b>25)band={min:1,max:5,name:'赤'};
+ else if(g-r>25&&g-b>25)band={min:11,max:15,name:'緑'};
+ return {values,band};
+}
+function inBand(value,band){return !band||Number(value)>=band.min&&Number(value)<=band.max;}
+
 function cropCanvas(r){const c=document.createElement('canvas');c.width=Math.max(1,r.w);c.height=Math.max(1,r.h);c.getContext('2d').drawImage(src,r.x,r.y,r.w,r.h,0,0,c.width,c.height);return c;}
-function preproc(c,method){
- const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,channels=[[],[],[]],values=new Uint8Array(w*h);
+function preproc(c,method,profile=null){
+ const w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,channels=[[],[],[]],values=method===3&&profile?profile.values:new Uint8Array(w*h);if(method===3&&!profile)return null;
  for(let i=0;i<w*h;i++)for(let k=0;k<3;k++)channels[k].push(p[i*4+k]);
  const bg=channels.map(median);
- for(let i=0;i<w*h;i++){const a=[p[i*4],p[i*4+1],p[i*4+2]];values[i]=method===0?Math.max(...a):method===1?Math.max(0,...a.map((v,k)=>v-bg[k])):Math.max(0,a.reduce((sum,v,k)=>sum+v-bg[k],0)/3);}
+ if(method!==3)for(let i=0;i<w*h;i++){const a=[p[i*4],p[i*4+1],p[i*4+2]];values[i]=method===0?Math.max(...a):method===1?Math.max(0,...a.map((v,k)=>v-bg[k])):Math.max(0,a.reduce((sum,v,k)=>sum+v-bg[k],0)/3);}
  const th=Math.max(otsu(values),method===0?85:method===1?12:10);
  let x0=w,y0=h,x1=-1,y1=-1;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(values[y*w+x]>th){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
  if(x1-x0<1||y1-y0<2)return null;
  const base=document.createElement('canvas');base.width=x1-x0+1;base.height=y1-y0+1;const b=base.getContext('2d'),im=b.createImageData(base.width,base.height);
  for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){const a=values[(y+y0)*w+x+x0]>th?0:255,i=(y*base.width+x)*4;im.data.set([a,a,a,255],i);}b.putImageData(im,0,0);
- const out=document.createElement('canvas'),scale=method===2?5:Math.max(2,Math.min(5,Math.ceil(50/base.height)));out.width=base.width*scale+40;out.height=base.height*scale+40;const o=out.getContext('2d');o.fillStyle='white';o.fillRect(0,0,out.width,out.height);o.imageSmoothingEnabled=true;o.drawImage(base,20,20,base.width*scale,base.height*scale);return out;
+ const out=document.createElement('canvas'),scale=method>=2?5:Math.max(2,Math.min(5,Math.ceil(50/base.height)));out.width=base.width*scale+40;out.height=base.height*scale+40;const o=out.getContext('2d');o.fillStyle='white';o.fillRect(0,0,out.width,out.height);o.imageSmoothingEnabled=true;o.drawImage(base,20,20,base.width*scale,base.height*scale);return out;
 }
 function timeout(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));}
 function loadOCR(){
@@ -1316,39 +1350,48 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','new','paste-btn','youth','save','confirm'])$(k).disabled=on;for(const f of fields)ui[f.id].input.disabled=on;}
-function pickCandidate(a,b,expectedMax,c=null){
- const candidates=[a,b,c].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
- if(!candidates.length)return {value:'',state:'blank',label:'認識できず'};
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','save','confirm'])$(k).disabled=on;for(const f of fields)ui[f.id].input.disabled=on;}
+function pickCandidate(a,b,expectedMax,c=null,d=null,band=null){
+ const candidates=[a,b,c,d].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
+ if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':'')};
  const scores={};for(const r of candidates){if(!scores[r.value])scores[r.value]={n:0,max:0};scores[r.value].n++;scores[r.value].max=Math.max(scores[r.value].max,r.confidence);}
  const ordered=Object.entries(scores).sort((x,y)=>y[1].n-x[1].n||y[1].max-x[1].max);
- const [value,score]=ordered[0],different=ordered.length>1;
- return {value,state:different||score.max<80?'low':'ok',label:different?'候補 '+ordered.map(x=>x[0]).join(' / '):score.n>1?'複数処理一致・要確認':score.max<80?'低信頼・要確認':'候補・要確認'};
+ const matched=band?ordered.filter(x=>inBand(x[0],band)):ordered;
+ const all=ordered.map(x=>x[0]).join(' / ');
+ if(!matched.length)return {value:'',state:'blank',label:'文字色と不一致：候補 '+all+'（'+band.name+' '+band.min+'〜'+band.max+'）'};
+ const [value,score]=matched[0],different=ordered.length>1,shifted=band&&value!==ordered[0][0];
+ const low=different||score.max<80||score.n<2;
+ return {value,state:low?'low':'ok',label:shifted?'文字色を参考に選択：候補 '+all:different?'候補 '+all:score.n>1?'複数処理一致・要確認':score.max<80?'低信頼・要確認':'単独候補・要確認'};
 }
 $('start').onclick=async()=>{
  if(running||!imageReady)return;
  if(fields.some(f=>ui[f.id].input.value)&&!confirm('読み取り対象の入力済み数値も、新しい読み取り候補に置き換える？'))return;
- const rects=allRects(),quality=$('quality').value;if(!rects.length)return;const session=++generation;stop=false;unconfirm();busy(true);$('progress').max=rects.length;$('progress').value=0;note('認識エンジンを準備中…（初回は時間がかかるよ）');
+ const rects=allRects(),quality=$('quality').value,colorCheck=$('color-check').checked;if(!rects.length)return;const session=++generation;stop=false;reviewOnly=false;applyReviewFilter();unconfirm();busy(true);$('progress').max=rects.length;$('progress').value=0;note('認識エンジンを準備中…（初回は時間がかかるよ）');
  let worker=null;
  try{
   const T=await loadOCR();if(stop)return;
   const init=T.createWorker('eng',1,{logger:m=>{if(session===generation&&!stop&&m.status!=='recognizing text')note('認識エンジンを準備中…');},errorHandler:()=>{}});
   init.then(w=>{if(session!==generation||stop&&!worker)w.terminate().catch(()=>{});}).catch(()=>{});
   worker=await timeout(init,90000,'認識エンジンの準備に時間がかかりすぎたよ。ネット接続を確認してね。');workerRef=worker;if(stop)return;
-  await timeout(worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7',user_defined_dpi:'300'}),20000,'認識設定に失敗したよ。');
+  await timeout(worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7',user_defined_dpi:'300'}),20000,'認識設定に失敗したよ。');let psm='7';
   for(let i=0;i<rects.length;i++){
    if(stop)break;
-   const r=rects[i],f=r.f;note('読み取り中 '+(i+1)+' / '+rects.length+'：'+f.label);
+   const r=rects[i],f=r.f;ui[f.id].scanned=true;note('読み取り中 '+(i+1)+' / '+rects.length+'：'+f.label);
    if(r.w<4||r.h<5){setField(f.id,'','blank','枠が範囲外');ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;$('progress').value=i+1;continue;}
    const c=cropCanvas(r);ui[f.id].crop.src=c.toDataURL('image/png');ui[f.id].crop.hidden=false;ui[f.id].empty.hidden=true;
-   async function recognize(method){const p=preproc(c,method);if(!p)return null;if(method===2)await timeout(worker.setParameters({tessedit_pageseg_mode:'8'}),10000,'認識設定に失敗したよ。');try{const {data}=await timeout(worker.recognize(p),30000,'数値認識がタイムアウトしたよ。');return {text:data.text,confidence:Number(data.confidence)||0};}finally{if(method===2&&!stop)await timeout(worker.setParameters({tessedit_pageseg_mode:'7'}),10000,'認識設定に失敗したよ。');}}
-   const a=await recognize(0),b=!stop&&(quality==='careful'||!a||!numberValue(a.text,f.max)||a.confidence<80)?await recognize(1):null;
-   const av=a&&numberValue(a.text,f.max),bv=b&&numberValue(b.text,f.max);const third=!stop&&(quality==='careful'||(!av||a.confidence<80)&&(!bv||b.confidence<80)||av&&bv&&av!==bv)?await recognize(2):null;
-   if(stop)break;const res=pickCandidate(a,b,f.max,third);setField(f.id,res.value,res.state,res.label);$('progress').value=i+1;count();
+   const profile=foregroundProfile(c),band=colorCheck&&f.max===20?profile?.band:null;
+   async function recognize(method){const p=preproc(c,method,profile);if(!p)return null;const next=method>=2?'8':'7';if(psm!==next){await timeout(worker.setParameters({tessedit_pageseg_mode:next}),10000,'認識設定に失敗したよ。');psm=next;}const {data}=await timeout(worker.recognize(p),30000,'数値認識がタイムアウトしたよ。');return {text:data.text,confidence:Number(data.confidence)||0};}
+   const unreliable=r=>!r||!numberValue(r.text,f.max)||r.confidence<80||!inBand(numberValue(r.text,f.max),band);
+   const a=await recognize(0),b=!stop&&(quality==='careful'||unreliable(a))?await recognize(1):null;
+   const av=a&&numberValue(a.text,f.max),bv=b&&numberValue(b.text,f.max);
+   const third=!stop&&(quality==='careful'||unreliable(a)&&unreliable(b)||av&&bv&&av!==bv)?await recognize(2):null;
+   const interim=pickCandidate(a,b,f.max,third,null,band);
+   const fourth=!stop&&(quality==='careful'||interim.state!=='ok')?await recognize(3):null;
+   if(stop)break;const res=pickCandidate(a,b,f.max,third,fourth,band);setField(f.id,res.value,res.state,res.label);$('progress').value=i+1;count();
   }
   note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値が正しいか、元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
  }catch(e){note(stop?'中止したよ。':(e.message||'読み取りに失敗したよ。')+' 手入力や文字の貼り付けも使えるよ。');}
- finally{generation++;workerRef=null;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);count();}
+ finally{generation++;workerRef=null;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);count();applyReviewFilter();}
 };
 $('stop').onclick=()=>{stop=true;note('中止しています…現在の処理が終わるまで少し待ってね。');};
 const aliases={'CA':'ca','現在CA':'ca','現在の能力':'ca','PA':'pa','潜在的能力':'pa','潜在能力':'pa','推奨CA':'rca','プロ意識':'pro','プロフェッショナリズム':'pro','決断力':'decision','直感力':'flair','強靭性':'strength','故障しやすさ':'prone','安定性':'cons'};
@@ -1363,7 +1406,8 @@ function parsePaste(text){
  }
  for(const id of conflicts)delete values[id];return {values,conflicts:[...conflicts],unmatched};
 }
-$('paste-btn').onclick=()=>{const p=parsePaste($('paste').value),entries=Object.entries(p.values);if(entries.some(([id,v])=>ui[id].input.value&&ui[id].input.value!==v)&&!confirm('貼り付けた数値で、同じ項目の入力を上書きする？'))return;for(const [id,v] of entries){setField(id,v,'low','貼り付け・要確認');const g=groups.find(x=>x.items.some(f=>f.id===id));ui[g.id+'-detail'].open=true;}unconfirm();count();error(entries.length+'件を反映。'+(p.conflicts.length?' 重複して異なる値の項目 '+p.conflicts.map(id=>byId[id].label).join('、')+' は反映していないよ。':'')+(p.unmatched.length?' 読み取れなかった行 '+p.unmatched.length+'件。':'')+' 数値を確認してね。');};
+$('paste-btn').onclick=()=>{const p=parsePaste($('paste').value),entries=Object.entries(p.values);if(entries.some(([id,v])=>ui[id].input.value&&ui[id].input.value!==v)&&!confirm('貼り付けた数値で、同じ項目の入力を上書きする？'))return;for(const [id,v] of entries){setField(id,v,'low','貼り付け・要確認');const g=groups.find(x=>x.items.some(f=>f.id===id));ui[g.id+'-detail'].open=true;}reviewOnly=false;applyReviewFilter();unconfirm();count();error(entries.length+'件を反映。'+(p.conflicts.length?' 重複して異なる値の項目 '+p.conflicts.map(id=>byId[id].label).join('、')+' は反映していないよ。':'')+(p.unmatched.length?' 読み取れなかった行 '+p.unmatched.length+'件。':'')+' 数値を確認してね。');};
+$('review-filter').onclick=()=>{reviewOnly=!reviewOnly;applyReviewFilter();};
 $('open-all').onclick=()=>{const open=groups.some(g=>!ui[g.id+'-detail'].open);for(const g of groups)ui[g.id+'-detail'].open=open;$('open-all').textContent=open?'全項目を閉じる':'全項目を開く';};
 for(const k of ['name','age','pos','year','month'])$(k).oninput=unconfirm;
 function validated(){
