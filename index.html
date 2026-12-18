@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v7.2｜フォーメーション選択拡張</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b2b"><title>FM24監督アシスタント v7.3｜移籍・スカウト候補比較</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color-scheme:dark;--bg:#0b1422;--card:#142238;--line:#2b3c53;--muted:#9bafc4;--accent:#52e2b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7fb;line-height:1.55}.wrap{max-width:560px;margin:auto;padding:22px 16px 55px}header{padding:8px 0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:800}h1{font-size:25px;line-height:1.35;margin:7px 0 8px}.desc{font-size:13px;color:var(--muted);margin:0}.label{font-size:14px;font-weight:700;margin:26px 0 11px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;color:#c3d2e1;background:#152338;font-size:14px;font-weight:700;cursor:pointer;min-height:46px}.tab[aria-selected=true]{background:#123e38;color:#b8ffdf;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.card{margin-top:16px;border-radius:18px;background:var(--card);padding:18px;border:1px solid var(--line)}.title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.hint{font-size:12px;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c2e}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.metric .suffix{font-size:11px;color:var(--muted)}.focus{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.focus strong{font-size:13px;color:#b7fadd}.focus p{font-size:14px;margin:5px 0 0}.footnote{font-size:12px;color:var(--muted);padding:14px 4px;margin:0}.guide{background:#101d30;border-radius:14px;border:1px solid var(--line);padding:14px 16px}.guide p{font-size:13px;margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.legend span{font-size:12px;padding:8px;background:var(--card);border-radius:8px}.small{font-size:12px;color:var(--muted);margin-top:22px}.print-only{display:none}@media print{body{color:#000;background:white}.wrap{max-width:100%}.tabs{display:none}.card{break-inside:avoid} .print-only{display:block}}
 
 .modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
@@ -72,7 +72,10 @@
 
 .t-formation-main{display:flex;align-items:center;gap:9px;padding:12px;margin-top:12px;border:1px solid #4cab89;background:#123b33;border-radius:11px}.t-formation-main span{font-size:12px;color:#b6ddcc}.t-formation-main strong{font-size:18px;color:#e1fff0;flex:1}.t-formation-main .t-main-fixed{font-size:11px;padding:3px 7px;background:#1d5244;border-radius:5px}.t-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:55px;line-height:1.2;padding:6px 3px}.t-tab span{font-size:10px;color:#abc9d8}.t-tab strong{font-size:13px;overflow-wrap:anywhere}.t-tab[aria-selected=true] span{color:#c0f9e0}#t-secondary,#t-tertiary{font-size:16px;padding:8px 6px}
 
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.2｜フォーメーション選択拡張</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.2 · 19種類のフォーメーション・第2／第3戦術を自由に変更</p></header>
+#mode-scout{grid-column:1/-1;font-size:13px}.s-card{padding:15px}.s-card .field{min-width:0}.s-card input,.s-card select{min-width:0;max-width:100%}.s-tactic-link{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);margin-top:13px;padding-top:11px}.s-tactic-link strong{font-size:13px;color:#c9f9e4}.s-tactic-link .t-mini{flex-shrink:0}.s-person{border-top:1px solid var(--line);padding:11px 0}.s-person-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.s-person-name{font-size:15px;font-weight:850;overflow-wrap:anywhere;min-width:0}.s-checkbox{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.s-checkbox input{width:21px;height:21px;flex:none;accent-color:var(--accent)}.s-small{font-size:12px;color:var(--muted);margin:5px 0}.s-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.s-chip{display:inline-block;border:1px solid #3d566e;background:#122838;border-radius:7px;font-size:12px;padding:4px 7px;color:#d5e8f0;margin:4px 4px 0 0}.s-chip b{color:#a6f1d1}.s-budget{display:inline-block;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:800;background:#21394d;color:#c9e7ff}.s-budget.good{background:#145244;color:#c1ffe4}.s-budget.bad{background:#4b2d2c;color:#ffc3ba}.s-score{font-size:22px;font-weight:850;color:#a3f5d5;white-space:nowrap;font-variant-numeric:tabular-nums}.s-comparison{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;gap:5px;align-items:center;font-size:12px;padding:8px 0;border-top:1px solid var(--line)}.s-comparison span:nth-child(2),.s-comparison span:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}.s-highlight{background:#10352e;border:1px solid #398774;border-radius:8px;padding:10px;margin:10px 0;color:#d5f9e8;font-size:13px}.s-rankhead{font-weight:800;color:#bafce2;margin-top:15px;font-size:14px}.s-formation{border:1px solid var(--line);padding:11px;border-radius:10px;margin-top:11px;background:#102036}.s-formation-title{display:flex;justify-content:space-between;align-items:flex-start;gap:5px;font-size:14px;font-weight:800}.s-formation-title span{color:#a7f4d6;white-space:nowrap}.s-delta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.s-detail-row{padding:7px 0;border-top:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}.s-detail-row strong{color:#c8f8e3}.s-balance{font-size:12px;color:#c7e8db;margin:5px 0}.s-empty{font-size:13px;color:var(--muted);border:1px dashed #405771;border-radius:9px;padding:12px;margin-top:10px}@media(max-width:390px){.s-card{padding:12px}.s-card .formgrid{gap:9px}.s-comparison{grid-template-columns:minmax(0,1fr) 60px 60px}}
+.s-comparison span{overflow-wrap:anywhere}.s-person-head .s-budget{flex-shrink:0;max-width:45%;text-align:center}
+
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.3｜移籍・スカウト候補比較</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーションをまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.3 · 獲得前後の戦力・移籍金・年俸を比較</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -80,11 +83,102 @@
 <button class="mode" id="mode-week" type="button" aria-selected="false" onclick="setMode('week')">📅 週間練習</button>
 <button class="mode" id="mode-youth" type="button" aria-selected="false" onclick="setMode('youth')">🌱 若手育成診断</button>
 <button class="mode" id="mode-loan" type="button" aria-selected="false" onclick="setMode('loan')">🔄 レンタル先評価</button>
+<button class="mode" id="mode-scout" type="button" aria-selected="false" onclick="setMode('scout')">🔎 移籍・スカウト候補比較</button>
 <button class="mode" id="mode-tactic" type="button" aria-selected="false" onclick="setMode('tactic')">⚽ 戦術別ベストイレブン診断</button>
 <button class="mode" id="mode-db" type="button" aria-selected="false" onclick="setMode('db')">📋 選手データベース・スカッド管理</button>
 <button class="mode" id="mode-role" type="button" aria-selected="false" onclick="setMode('role')">⚽ 役割適性診断</button>
 <button class="mode" id="mode-ocr" type="button" aria-selected="false" onclick="setMode('ocr')">📷 写真読み取り（試験版）</button>
 </div>
+<section id="scout-panel" hidden>
+ <h2 class="y-heading">🔎 移籍・スカウト候補比較</h2>
+ <p class="desc">候補を獲得した場合の先発・控え・戦力の変化をシミュレーション。選手データベースは変更しないよ。</p>
+ <div class="card s-card">
+  <div class="y-title">補強条件</div>
+  <p class="desc">金額はすべて万円単位（1億円＝10,000万円）。予算は残っている金額を入力してね。</p>
+  <div class="formgrid y-gap">
+   <label class="field">残り移籍予算（万円）<input id="s-budget" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="任意"></label>
+   <label class="field">追加年俸の余力（万円／年）<input id="s-wages" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="任意"></label>
+  </div>
+  <div class="s-tactic-link"><div><strong>比較する戦術</strong><p class="desc" id="s-tactics"></p></div><button type="button" class="t-mini" id="s-to-tactic">戦術設定へ</button></div>
+  <p class="desc y-gap">ベストイレブン診断の3戦術・対象範囲・適性条件をそのまま使用。候補は仮にトップ所属として追加し、現所属選手の売却・年俸削減は想定しないよ。</p>
+  <button type="button" class="secondary" id="s-save-budget">予算条件を保存</button>
+  <p class="db-msg" id="s-msg" role="status"></p>
+ </div>
+ <div class="card s-card">
+  <div class="y-title">スカウト候補</div>
+  <div class="db-actions">
+   <button type="button" class="primary" id="s-new">＋ 候補を登録</button>
+   <button type="button" class="secondary" id="s-to-photo">📷 写真から登録</button>
+  </div>
+  <div class="db-actions">
+   <button type="button" class="secondary" id="s-source-btn">写真／役割JSONを読込</button>
+   <button type="button" class="secondary" id="s-backup">候補一覧をバックアップ</button>
+  </div>
+  <button type="button" class="secondary" id="s-restore-btn">候補バックアップを復元</button>
+  <input id="s-source-file" type="file" accept=".json,application/json" hidden>
+  <input id="s-restore-file" type="file" accept=".json,application/json" hidden>
+  <label class="field y-gap">候補名・所属先で検索<input id="s-search" type="search" placeholder="任意"></label>
+  <div id="s-list-count" class="db-small"></div>
+  <div id="s-list"></div>
+  <div class="db-actions">
+   <button type="button" class="secondary" id="s-select-first">表示中を選択（最大10人）</button>
+   <button type="button" class="secondary" id="s-clear">選択を解除</button>
+  </div>
+  <p class="desc y-gap">比較したい候補を最大10人チェック。各選手を単独で獲得する場合の差を比較するよ。</p>
+  <button type="button" class="primary" id="s-run">選択した候補を比較する</button>
+ </div>
+ <div class="card s-card" id="s-form" hidden>
+  <div class="y-title" id="s-form-title">新規候補</div>
+  <p class="desc" id="s-source"></p>
+  <label class="field y-gap">選手名<input id="s-name" maxlength="100" placeholder="必須"></label>
+  <label class="field y-gap">所属クラブ<input id="s-club" maxlength="100" placeholder="任意"></label>
+  <div class="formgrid y-gap">
+   <label class="field">年齢<input id="s-age" type="number" min="14" max="55" step="1" inputmode="numeric" placeholder="任意"></label>
+   <label class="field">主なポジション<select id="s-pos"></select></label>
+   <label class="field">ゲーム内の年<input id="s-year" type="number" min="2023" max="9999" inputmode="numeric" placeholder="任意"></label>
+   <label class="field">月<select id="s-month"></select></label>
+   <label class="field">利き足<select id="s-foot"><option value="">不明</option><option value="left">左足</option><option value="right">右足</option><option value="both">両足</option></select></label>
+   <label class="field">主なサイド<select id="s-side"><option value="">不明／中央</option><option value="left">左</option><option value="right">右</option><option value="both">左右</option></select></label>
+   <label class="field">負傷状況<select id="s-injury"><option value="">不明</option><option value="ok">問題なし</option><option value="often">負傷が多い</option><option value="rehab">離脱・復帰中</option></select></label>
+  </div>
+  <details class="role-detail y-gap"><summary>ゲーム内のポジション適性（任意）</summary><div class="formgrid y-gap" id="s-prof"></div></details>
+  <div class="sectiontitle">獲得条件（万円）</div>
+  <div class="formgrid">
+   <label class="field">移籍金<input id="s-fee" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="不明"></label>
+   <label class="field">年俸（年間）<input id="s-salary" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="不明"></label>
+   <label class="field">契約金・代理人等（一時費用）<input id="s-extra" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="不明"></label>
+  </div>
+  <p class="desc y-gap">無料移籍など実際に0なら「0」。金額不明は空欄にしてね。予算判定は移籍金と年俸を別々に比較。一時費用も初年度費用に加算するよ。</p>
+  <label class="field y-gap">メモ<input id="s-note" maxlength="200" placeholder="契約条件など"></label>
+  <div class="sectiontitle">能力・隠しステータス</div>
+  <p class="desc" id="s-count"></p>
+  <div id="s-fields"></div>
+  <div class="o-check"><label><input type="checkbox" id="s-confirm">数値・選手・獲得条件を確認した</label></div>
+  <button type="button" class="primary" id="s-save">候補を保存する</button>
+  <button type="button" class="secondary" id="s-cancel">入力を閉じる</button>
+  <p class="warn" id="s-error" role="alert"></p>
+ </div>
+ <div id="s-results" hidden>
+  <div class="card s-card">
+   <div class="y-title">獲得優先順位</div>
+   <label class="field y-gap">比較の重視項目<select id="s-rank-mode"><option value="impact">即戦力（メイン戦術を優先）</option><option value="efficiency">費用対効果（初年度費用）</option><option value="future">将来性（PAを優先）</option></select></label>
+   <p class="desc y-gap" id="s-rank-note"></p>
+   <div id="s-baseline"></div>
+   <div id="s-ranking"></div>
+  </div>
+  <div class="card s-card" id="s-detail" hidden>
+   <div id="s-detail-head"></div>
+   <div id="s-detail-body"></div>
+  </div>
+  <details class="card s-card role-detail">
+   <summary>評価方法・注意点</summary>
+   <p class="desc y-gap">即戦力はメインの埋まった先発枠の増加→11枠の適性合計の増加→控え・他戦術の改善の順に比較。空き枠を埋めた場合は、元の選手との実力差ではなく、新たに評価可能になった枠の点数も含むよ。予算内・未判定・超過を分けて表示。</p>
+   <p class="desc y-gap">費用対効果はメイン戦術の11枠合計の増加点÷初年度費用（移籍金＋年俸＋一時費用）×1億円。3つの費用がすべて判明し、費用が正のときのみ計算。将来性はPA順、同値なら年齢が若い順（不明は順位外）。能力値・金額が不足している場合は補足後に再診断してね。</p>
+   <p class="desc y-gap">ゲーム内の交渉成立・登録資格・契約の出来高・税金・分割払い・給与上限・戦術習熟・試合結果は予測しないよ。選手記録の年月がそろっていない場合は注意。</p>
+  </details>
+ </div>
+</section>
+
 <section id="tactic-panel" hidden>
  <h2 class="y-heading">⚽ 戦術別ベストイレブン診断</h2>
  <p class="desc">登録済みの選手から、指定したフォーメーションと役割に合う組み合わせを探すよ。</p>
@@ -293,6 +387,7 @@
   <p class="warn" id="r-error" role="alert"></p>
   <div class="role-actions"><button type="button" class="secondary" id="r-export">入力データを保存（JSON）</button><button type="button" class="secondary" id="r-reset">新しい選手</button></div>
   <button type="button" class="secondary" id="r-to-db">確認済みの値を選手データベースへ</button>
+  <button type="button" class="secondary" id="r-to-scout">確認済みの値をスカウト候補へ</button>
  </div>
  <div id="r-results" hidden>
   <div class="card role-card" id="r-summary"></div>
@@ -388,6 +483,7 @@
   <button type="button" class="primary" id="o-youth">確認済みの値を若手育成診断へ</button>
   <button type="button" class="primary" id="o-role" style="margin-top:8px">確認済みの値を役割適性診断へ</button>
   <button type="button" class="primary" id="o-db" style="margin-top:8px">確認済みの値を選手データベースへ</button>
+  <button type="button" class="primary" id="o-scout" style="margin-top:8px">確認済みの値をスカウト候補へ</button>
   <button type="button" class="secondary" id="o-save">確認済みデータを保存（JSON）</button>
   <button type="button" class="secondary" id="o-new">新しい選手・写真へ</button>
   <p class="desc y-gap">診断へはCA・PA、意志の強さ、対応する隠し能力などを転記。全能力はJSONで保存できるよ。写真や未確認の結果は自動保存しないよ。GK専用能力の自動読み取りは未対応。</p>
@@ -661,11 +757,12 @@ const weights={
  'ST（DLF）':[.85,1.3,1.15,.7]
 };
 function setMode(mode){
- const ids=['guide','diagnose','library','week','youth','loan','role','ocr','db','tactic'];
+ const ids=['guide','diagnose','library','week','youth','loan','role','ocr','db','tactic','scout'];
  ids.forEach(id=>{
   document.getElementById(id+'-panel').hidden=id!==mode;
   document.getElementById('mode-'+id).setAttribute('aria-selected',String(id===mode));
  });
+ if(mode==='scout'&&window.refreshScout)window.refreshScout();
  if(mode==='tactic'&&window.refreshTactic)window.refreshTactic();
  if(mode==='db'&&window.refreshSquadDB)window.refreshSquadDB();
  if(mode==='loan'&&window.refreshLoanPlayers)window.refreshLoanPlayers();
@@ -1693,7 +1790,7 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','scout','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
 function pickCandidate(a,b,expectedMax,c=null,d=null,band=null,e=null){
  const candidates=[a,b,c,d,e].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
  if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':''),choices:[]};
@@ -1777,6 +1874,7 @@ $('youth').onclick=()=>{try{
  }catch(e){error(e.message);}};
 $('role').onclick=()=>{try{const p=validated();if(typeof window.importRoleSnapshot!=='function')throw Error('役割診断の準備ができていないよ。');if(window.importRoleSnapshot(p))error('');}catch(e){error(e.message);}};
 $('db').onclick=()=>{try{const p=validated();if(typeof window.importDbSnapshot!=='function')throw Error('データベースの準備ができていないよ。');if(window.importDbSnapshot(p))error('');}catch(e){error(e.message);}};
+$('scout').onclick=()=>{try{const p=validated();if(typeof window.importScoutSnapshot!=='function')throw Error('スカウト候補の準備ができていないよ。');if(window.importScoutSnapshot(p))error('');}catch(e){error(e.message);}};
 $('save').onclick=()=>{try{const p=validated();const out={...p,attributes:fields.filter(f=>p.values[f.id]!=null).map(f=>({id:f.id,label:f.label,value:p.values[f.id]}))};const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='fm24-photo-data'+(p.year?'-'+p.year+'-'+String(p.month).padStart(2,'0'):'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);error('確認済みの数値をJSONファイルにまとめたよ。ファイルアプリ等に保存してね。');}catch(e){error(e.message);}};
 $('new').onclick=()=>{if(!permitClear())return;loadToken++;clearFields();clearIdentity();resetImage();setupBoxes();note('新しい写真を選べるよ。');$('file').scrollIntoView({behavior:'smooth',block:'center'});};
 buildUI();setupBoxes();note('写真がない場合も、下の入力欄で手入力できるよ。');
@@ -2062,6 +2160,7 @@ $('reset').onclick=()=>{if(!hasInput()||confirm('役割診断の現在の入力�
 $('import-btn').onclick=()=>$('import').click();
 $('import').onchange=async()=>{const f=$('import').files?.[0];try{if(!f)return;if(f.size>2*1024*1024)throw Error('ファイルが大きすぎるよ。');receive(JSON.parse(await f.text()));}catch(e){$('error').textContent=e.message||'読み込みに失敗したよ。';}finally{$('import').value='';}};
 $('to-db').onclick=()=>{try{const p=readInput();if(typeof window.importDbSnapshot!=='function')throw Error('データベースの準備ができていないよ。');window.importDbSnapshot(p);}catch(e){$('error').textContent=e.message;}};
+$('to-scout').onclick=()=>{try{const p=readInput();if(typeof window.importScoutSnapshot!=='function')throw Error('スカウト候補の準備ができていないよ。');window.importScoutSnapshot(p);}catch(e){$('error').textContent=e.message;}};
 $('export').onclick=()=>{try{const p=readInput();const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fm24-role-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('error').textContent='確認済みの入力データを保存したよ。';}catch(e){$('error').textContent=e.message;}};
 build();
 })();
@@ -2360,6 +2459,7 @@ function setup(){
  $('youth').onclick=()=>{try{importYouth();}catch(e){status(e.message);}};
  readStore();attrCount();renderAll();
 }
+window.fm24ScoutSchema=()=>({groups:JSON.parse(JSON.stringify(groups)),positions:{...positions},parse:snapshotFrom,clean:cleanRecord});
 window.refreshSquadDB=()=>{renderAll();};
 window.fm24SquadForTactic=()=>{
  if(loadFailed)throw Error('選手データベースの保存記録が読み込めないよ。');
@@ -2525,7 +2625,7 @@ function assignment(matrix){
  for(let j=1;j<=m0;j++)if(p[j]&&matrix[p[j]-1][j-1]!=null)out[p[j]-1]=j-1;
  return out;
 }
-function analyzeFormation(f,pool,all,opts,scoreMap){
+function analyzeFormation(f,pool,all,opts,scoreMap,light=false){
  const slots=formationSlots(f),evaluation=slots.map(s=>pool.map(p=>evaluate(p,s,opts,scoreMap))),matrix=evaluation.map(row=>row.map(x=>x.candidate?.score??null)),assign=assignment(matrix);
  const starters=assign.map((a,i)=>a===-1?null:evaluation[i][a].candidate);
  const starterIds=new Set(starters.filter(Boolean).map(c=>c.p.id)),filled=starterIds.size,total=starters.reduce((s,c)=>s+(c?.score??0),0);
@@ -2533,7 +2633,7 @@ function analyzeFormation(f,pool,all,opts,scoreMap){
   const ev=evaluation[i],list=ev.flatMap(x=>x.candidate?[x.candidate]:[]).sort((a,b)=>b.score-a.score||b.raw-a.raw||a.p.name.localeCompare(b.p.name,'ja'));
   const unassigned=list.filter(c=>!starterIds.has(c.p.id));
   const missing=ev.filter(x=>x.reason==='missing').length,positionUnknown=ev.filter(x=>x.reason==='position').length;
-  const successors=all.filter(p=>!starterIds.has(p.id)&&p.record.team!=='other'&&p.record.age!=null&&p.record.age<=23).flatMap(p=>{const e=evaluate(p,s,opts,scoreMap);return e.candidate?[e.candidate]:[];}).sort((a,b)=>(b.p.record.values.pa??-1)-(a.p.record.values.pa??-1)||b.score-a.score||a.p.name.localeCompare(b.p.name,'ja')).slice(0,3);
+  const successors=light?[]:all.filter(p=>!starterIds.has(p.id)&&p.record.team!=='other'&&p.record.age!=null&&p.record.age<=23).flatMap(p=>{const e=evaluate(p,s,opts,scoreMap);return e.candidate?[e.candidate]:[];}).sort((a,b)=>(b.p.record.values.pa??-1)-(a.p.record.values.pa??-1)||b.score-a.score||a.p.name.localeCompare(b.p.name,'ja')).slice(0,3);
   return {s,starter:starters[i],list,unassigned,missing,positionUnknown,successors};
  });
  const benchPool=pool.filter(p=>!starterIds.has(p.id)),benchGroups=['GK','DEF','DEF','MID','MID','ATT','ATT'];
@@ -2553,12 +2653,13 @@ function importance(row,goal){
  if(!row.benchCovered)return {level:4,label:'選出ベンチに控えなし',cls:'',note:'ベンチ枠の配分を確認。'};
  return {level:5,label:'登録上は候補あり',cls:'good',note:'同時に複数の欠場がある場合は再診断してね。'};
 }
-function calculate(all,opts){
+function calculate(all,opts,sharedScores=null,light=false){
  const pool=all.filter(p=>eligibleScope(p,opts)).sort((a,b)=>a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id));
  const selectedIds=[...new Set(formations.flatMap(f=>formationSlots(f).map(s=>s.profile.id)))];
  const poolIds=new Set(pool.map(p=>p.id));
- const scoreMap=new Map(all.filter(p=>poolIds.has(p.id)||p.record.age!=null&&p.record.age<=23&&p.record.team!=='other').map(p=>[p.id,window.fm24RoleForTactic(p.record.type,p.record.values,selectedIds)]));
- const list=formations.map(f=>analyzeFormation(f,pool,all,opts,scoreMap));
+ const scoreMap=sharedScores||new Map();
+ for(const p of all)if((poolIds.has(p.id)||!light&&p.record.age!=null&&p.record.age<=23&&p.record.team!=='other')&&!scoreMap.has(p.id))scoreMap.set(p.id,window.fm24RoleForTactic(p.record.type,p.record.values,selectedIds));
+ const list=formations.map(f=>analyzeFormation(f,pool,all,opts,scoreMap,light));
  return {list,opts,allCount:all.length,poolCount:pool.length,excludedRehab:all.filter(p=>p.record.injury==='rehab'&&p.record.team!=='other'&&eligibleScope(p,{...opts,injury:'include'})&&opts.injury==='exclude').length};
 }
 function readOptions(){return {scope:$('scope').value,policy:$('policy').value,goal:Number($('goal').value),injury:$('injury').value};}
@@ -2639,8 +2740,228 @@ function init(){
  $('save-settings').onclick=()=>{try{localStorage.setItem(settingsKey,JSON.stringify(settings()));$('message').textContent='選んだ3戦術と全フォーメーションの役割設定を端末に保存したよ。';}catch(e){$('message').textContent='戦術設定を保存できなかったよ。';}};
  $('to-db').onclick=()=>{setMode('db');document.getElementById('db-panel').scrollIntoView({behavior:'smooth',block:'start'});};
 }
+window.fm24TacticContext=()=>{
+ const opts=readOptions(),scopeLabel={top:'トップのみ',topunknown:'トップ＋所属未指定',club:'トップ＋ユース/B＋未指定',future:'レンタル含む（将来戦力）'}[opts.scope];
+ return {formations:formations.map(f=>({f,name:defs[f].name})),scopeLabel,policyLabel:opts.policy==='explore'?'探索モード':'本職・習熟優先',opts};
+};
+window.fm24TransferScenarios=candidates=>{
+ if(!Array.isArray(candidates)||!candidates.length||candidates.length>10||new Set(candidates.map(c=>c.id)).size!==candidates.length)throw Error('候補は1〜10人の異なる選手を選んでね。');
+ const all=roster(),opts=readOptions(),sharedScores=new Map(),base=calculate(all,opts,sharedScores,true),used=new Set(all.map(p=>p.id));
+ const compact=c=>c?{id:c.p.id,name:c.p.name,score:c.score}:null;
+ const benchNum=r=>r.bench.filter(b=>b.candidate).length;
+ const scenarios=candidates.map(c=>{
+  let id='scout:'+c.id;while(used.has(id))id='scout:'+id;used.add(id);
+  const after=calculate([...all,{id,name:c.name,record:{...c.record,team:'top'}}],opts,sharedScores,true);
+  const list=base.list.map(before=>{
+   const next=after.list.find(f=>f.f===before.f),st=next.rows.find(r=>r.starter?.p.id===id),bench=next.bench.find(b=>b.candidate?.p.id===id),chosen=st?.starter||bench?.candidate,eligible=next.rows.some(r=>r.list.some(x=>x.p.id===id));
+   const changes=before.rows.flatMap((row,i)=>{const dest=next.rows[i];return row.starter?.p.id===dest.starter?.p.id?[]:[{slot:slotLabel(row.s),role:roleLabel(row.s.profile),before:compact(row.starter),after:compact(dest.starter)}];});
+   const replaced=st?compact(before.rows.find(r=>r.s.id===st.s.id)?.starter):null;
+   const diff=next.total-before.total;
+   return {f:before.f,name:defs[before.f].name,eligible,candidateStarter:!!st,candidateStatus:st?'先発入り':bench?'ベンチ入り':eligible?'選出外':'評価対象外・不足',candidateSlot:chosen?slotLabel(chosen.s):'',candidateRole:chosen?roleLabel(chosen.s.profile):'',candidateScore:chosen?.score??null,replaced,changes,dropped:before.starters.filter(x=>x&&!next.starterIds.has(x.p.id)).map(x=>x.p.name),beforeFilled:before.filled,afterFilled:next.filled,filledDelta:next.filled-before.filled,beforeTotal:before.total,afterTotal:next.total,totalDelta:Math.abs(diff)<1e-7?0:diff,beforeBench:benchNum(before),afterBench:benchNum(next),benchDelta:benchNum(next)-benchNum(before)};
+  });
+  return {candidateId:c.id,formations:list};
+ });
+ return {scenarios,baseline:base.list.map(r=>({f:r.f,name:defs[r.f].name,filled:r.filled,total:r.total,benchCount:benchNum(r)})),rosterCount:all.length,poolCount:base.poolCount,context:window.fm24TacticContext()};
+};
 window.refreshTactic=()=>{renderRoster();if(results)run({scroll:false});};
 init();
+})();
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById('s-'+id);
+const key='fm24-scout-candidates-v1',budgetKey='fm24-scout-budget-v1',format='fm24-scout-v1',limit=10;
+const schema=window.fm24ScoutSchema?.();
+const groups=schema?.groups||[],positions=schema?.positions||{};
+const defs=Object.fromEntries(groups.flatMap(g=>g[1]).map(([id,label,max=20])=>[id,{label,max}]));
+const inputs={},profUI={},groupUI={};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+const fmt=v=>v==null?'—':String(v),num=v=>v==null?'不明':v.toLocaleString('ja-JP')+'万円',one=v=>v==null?'—':v.toFixed(1),delta=v=>v==null?'—':(v>1e-7?'+':'')+(Math.abs(v)<1e-7?0:v).toFixed(1),norm=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+let candidates=[],storedRaw=null,loadFailed=false,selected=new Set(),editId=null,draftOpen=false,draftDirty=false,results=null,visible=[];
+const meta=['name','club','age','pos','year','month','foot','side','injury','fee','salary','extra','note'];
+const status=s=>$('msg').textContent=s;
+function errIf(condition,s){if(condition)throw Error(s);}
+function number(v,min,max,label){if(v==null||v==='')return null;errIf(typeof v!=='number'||!int(v,min,max),label+'は'+min.toLocaleString('ja-JP')+'〜'+max.toLocaleString('ja-JP')+'の整数で入力してね。');return v;}
+function money(v,label){return number(v,0,1000000000,label);}
+function str(v,max,label,required=false){v=v??'';errIf(typeof v!=='string'||v.length>max,label+'が不正だよ。');v=v.trim();errIf(required&&!v,label+'を入力してね。');return v;}
+function cleanCandidate(c){
+ errIf(!isObj(c)||!isObj(c.record),'候補データが不正だよ。');
+ const id=str(c.id,100,'候補ID',true),name=str(c.name,100,'選手名',true),club=str(c.club,100,'所属クラブ'),note=str(c.note,200,'メモ');
+ let {year,month}=c.record;year=number(year,2023,9999,'年');month=number(month,1,12,'月');errIf((year===null)!==(month===null),'ゲーム内の年と月は両方入力するか、両方空欄にしてね。');
+ const record=schema.clean({...c.record,year:year??2023,month:month??1,team:'',chance:'',actual:'',note:''});
+ // Temporary validation dates never appear in the saved candidate record.
+ record.year=year;record.month=month;
+ return {id,name,club,note,record,fee:money(c.fee,'移籍金'),salary:money(c.salary,'年間年俸'),extra:money(c.extra,'一時費用')};
+}
+function validateList(raw){
+ errIf(!isObj(raw)||raw.format!==format||!Array.isArray(raw.candidates)||raw.candidates.length>500,'このスカウト候補バックアップの形式ではないよ。');
+ const ids=new Set();return raw.candidates.map(c=>{const p=cleanCandidate(c);errIf(ids.has(p.id),'候補IDが重複しているよ。');ids.add(p.id);return p;});
+}
+function readStore(){
+ try{storedRaw=localStorage.getItem(key);candidates=storedRaw===null?[]:validateList(JSON.parse(storedRaw));loadFailed=false;}
+ catch(e){loadFailed=true;status('候補の保存データを読み込めなかったよ。上書きせず、バックアップから復元してね。');}
+}
+function persist(next,restore=false){
+ errIf(loadFailed&&!restore,'候補の保存が停止中。バックアップから復元してね。');
+ const clean=validateList({format,candidates:next}),serialized=JSON.stringify({format,candidates:clean});
+ try{errIf(localStorage.getItem(key)!==storedRaw,'別タブで候補データが変更されたよ。入力を控えてからページを再読み込みしてね。');localStorage.setItem(key,serialized);}
+ catch(e){throw Error(e.message?.includes('別タブ')?e.message:'候補を保存できなかったよ。空き容量・保存設定を確認してね。');}
+ candidates=clean;storedRaw=serialized;loadFailed=false;selected=new Set([...selected].filter(id=>candidates.some(c=>c.id===id)));clearResults();renderList();
+}
+function newId(){let id;do{id=globalThis.crypto?.randomUUID?.()??'s-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}while(candidates.some(c=>c.id===id));return id;}
+function readNum(el,min,max,label){errIf(el.validity?.badInput,label+'を確認してね。');return number(el.value===''?null:Number(el.value),min,max,label);}
+function readBudget(){return {fee:readNum($('budget'),0,1000000000,'残り移籍予算'),salary:readNum($('wages'),0,1000000000,'追加年俸の余力')};}
+function applyBudget(c,b){
+ const feeKnown=c.fee!=null&&b.fee!=null,salaryKnown=c.salary!=null&&b.salary!=null;
+ const feeRemain=feeKnown?b.fee-c.fee:null,salaryRemain=salaryKnown?b.salary-c.salary:null;
+ const state=(feeKnown&&feeRemain<0)||(salaryKnown&&salaryRemain<0)?'over':feeKnown&&salaryKnown?'ok':'unknown';
+ const cost=[c.fee,c.salary,c.extra].every(x=>x!=null)?c.fee+c.salary+c.extra:null;
+ return {state,feeRemain,salaryRemain,cost,subtotal:c.fee!=null&&c.salary!=null?c.fee+c.salary:null};
+}
+function showBudget(a){return '<span class="s-budget '+(a.state==='ok'?'good':a.state==='over'?'bad':'')+'">'+({ok:'入力条件内',unknown:'予算・費用未判定',over:'予算超過'}[a.state])+'</span>';}
+function chip(k,v){return '<span class="s-chip">'+esc(k)+' <b>'+esc(fmt(v))+'</b></span>';}
+function date(r){return r.year==null?'時期未入力':r.year+'年'+r.month+'月';}
+function clearResults(){results=null;$('results').hidden=true;$('detail').hidden=true;}
+function readBudgetSafe(){try{return readBudget();}catch(e){return {fee:null,salary:null};}}
+function renderList(){
+ const search=norm($('search').value),b=readBudgetSafe();visible=candidates.filter(c=>!search||norm(c.name+' '+c.club).includes(search));
+ $('list-count').textContent='登録 '+candidates.length+'人・表示 '+visible.length+'人・比較選択 '+selected.size+'/'+limit+'人';
+ $('list').innerHTML=visible.length?visible.map(c=>'<div class="s-person"><div class="s-person-head"><label class="s-checkbox"><input type="checkbox" data-s-select="'+esc(c.id)+'" '+(selected.has(c.id)?'checked':'')+'><span class="s-person-name">'+esc(c.name)+'</span></label>'+showBudget(applyBudget(c,b))+'</div><p class="s-small">'+esc(c.club||'所属先未入力')+'・'+fmt(c.record.age)+'歳・'+esc(positions[c.record.pos]||'未指定')+'・'+esc(date(c.record))+'</p><div>'+chip('CA',c.record.values.ca)+chip('PA',c.record.values.pa)+chip('移籍金',num(c.fee))+chip('年俸',num(c.salary))+'</div><div class="s-actions"><button type="button" class="t-mini" data-s-edit="'+esc(c.id)+'">編集</button><button type="button" class="t-mini" data-s-delete="'+esc(c.id)+'">削除</button></div></div>').join(''):'<p class="s-empty">'+(candidates.length?'条件に合う候補がいないよ。':'写真・役割診断から候補を登録できるよ。')+'</p>';
+}
+function attrCount(){let n=0;for(const [title,ds] of groups){const c=ds.filter(([id,,max=20])=>inputs[id].value!==''&&int(Number(inputs[id].value),1,max)).length;groupUI[title].summary.textContent=title+'　'+c+'/'+ds.length;n+=c;}$('count').textContent='入力 '+n+' / '+Object.keys(defs).length+'項目（GK専用含む）';}
+function dirty(){draftDirty=true;$('confirm').checked=false;$('error').textContent='';attrCount();}
+function permitDraft(){return !draftOpen||!draftDirty||confirm('入力中の未保存の候補を置き換える？');}
+function newForm(c=null,source=''){
+ if(!permitDraft())return false;editId=c?.id||null;draftOpen=true;draftDirty=!!c;
+ const r=c?.record||{};$('form').hidden=false;$('form-title').textContent=editId?'候補を編集':'新規候補';$('source').textContent=source||'写真から転記するか、分かっている項目を入力してね。';
+ for(const k of meta){const v=['name','club','fee','salary','extra','note'].includes(k)?c?.[k]:r[k];$(k).value=v==null?'':String(v);}
+ for(const [k,el] of Object.entries(profUI))el.value=r.proficiency?.[k]||'';
+ for(const [k,el] of Object.entries(inputs))el.value=r.values?.[k]==null?'':String(r.values[k]);
+ for(const [title,ds] of groups)groupUI[title].details.open=ds.some(([k])=>r.values?.[k]!=null)||title==='能力の実数値';
+ $('confirm').checked=false;$('error').textContent='';attrCount();$('form').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+function closeForm(){draftOpen=false;draftDirty=false;editId=null;$('form').hidden=true;$('error').textContent='';}
+function receive(raw){
+ const snap=schema.parse(raw),matches=candidates.filter(c=>snap.name&&norm(c.name)===norm(snap.name));
+ let existing=null;
+ if(matches.length===1&&confirm('同名の候補「'+matches[0].name+'」を更新する？ 数値は今回の記録に置き換え、金額・メモは引き継ぐよ。キャンセルで新しい候補として入力するよ。'))existing=matches[0];
+ const draft={...(existing||{}),name:snap.name,record:snap.rec};
+ if(!newForm(draft,snap.source+'から転記したよ。所属先・年月・金額・数値を確認してね。'))return false;
+ setMode('scout');$('form').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+window.importScoutSnapshot=receive;
+function formData(){
+ errIf(!$('confirm').checked,'入力した数値と条件の確認にチェックを入れてね。');
+ const values={};for(const [k,el] of Object.entries(inputs)){const n=readNum(el,1,defs[k].max,defs[k].label);if(n!==null)values[k]=n;}
+ const pos=$('pos').value,year=readNum($('year'),2023,9999,'年'),month=readNum($('month'),1,12,'月');
+ const record={year,month,pos,type:pos==='GK'?'gk':'outfield',age:readNum($('age'),14,55,'年齢'),foot:$('foot').value,side:$('side').value,injury:$('injury').value,proficiency:Object.fromEntries(Object.entries(profUI).map(([k,el])=>[k,el.value])),values};
+ return cleanCandidate({id:editId||newId(),name:$('name').value,club:$('club').value,note:$('note').value,fee:readNum($('fee'),0,1000000000,'移籍金'),salary:readNum($('salary'),0,1000000000,'年俸'),extra:readNum($('extra'),0,1000000000,'一時費用'),record});
+}
+function saveForm(){
+ const c=formData();if(!editId&&candidates.some(p=>norm(p.name)===norm(c.name))&&!confirm('同名候補が登録済みだよ。別の候補として保存する？'))return false;
+ if(editId&&!confirm('この候補の情報を更新する？ 空欄にした項目は削除されるよ。'))return false;
+ if(editId)errIf(!candidates.some(x=>x.id===editId),'候補が見つからないよ。');
+ persist(editId?candidates.map(p=>p.id===editId?c:p):[...candidates,c]);
+ if(selected.size<limit)selected.add(c.id);closeForm();renderList();status(c.name+' をスカウト候補に保存したよ。');return true;
+}
+function remove(id){
+ const c=candidates.find(x=>x.id===id);if(!c)return;
+ if(!confirm(c.name+' を候補一覧から削除する？ 選手データベースには影響しないよ。'))return;
+ persist(candidates.filter(x=>x.id!==id));if(editId===id)closeForm();status('候補を削除したよ。');
+}
+function summaryOf(c,sim,b){
+ const main=sim.formations.find(f=>f.f==='4231'),others=sim.formations.filter(f=>f.f!=='4231'),budget=applyBudget(c,b);
+ const impactKnown=sim.formations.some(f=>f.eligible),efficiency=main.eligible&&budget.cost!=null&&budget.cost>0?main.totalDelta*10000/budget.cost:null;
+ return {c,sim,main,others,budget,impactKnown,efficiency};
+}
+const budgetOrder={ok:0,unknown:1,over:2};
+function compareRows(a,b,mode){
+ const bdiff=budgetOrder[a.budget.state]-budgetOrder[b.budget.state];if(bdiff)return bdiff;
+ if(mode==='efficiency')return (b.efficiency??-Infinity)-(a.efficiency??-Infinity)||b.main.totalDelta-a.main.totalDelta||a.c.name.localeCompare(b.c.name,'ja');
+ if(mode==='future')return (b.c.record.values.pa??-Infinity)-(a.c.record.values.pa??-Infinity)||(a.c.record.age??Infinity)-(b.c.record.age??Infinity)||b.main.totalDelta-a.main.totalDelta||a.c.name.localeCompare(b.c.name,'ja');
+ const aOther=a.others.reduce((s,f)=>s+f.totalDelta,0),bOther=b.others.reduce((s,f)=>s+f.totalDelta,0);
+ return Number(b.impactKnown)-Number(a.impactKnown)||b.main.filledDelta-a.main.filledDelta||b.main.totalDelta-a.main.totalDelta||b.main.benchDelta-a.main.benchDelta||bOther-aOther||a.c.name.localeCompare(b.c.name,'ja');
+}
+function renderRank(){
+ if(!results)return;const mode=$('rank-mode').value;
+ $('rank-note').textContent=mode==='impact'?'予算区分ごとに、メイン戦術の先発改善を最優先。適性を算出できない候補は順位外。':mode==='efficiency'?'予算区分ごとに、1億円あたりのメイン戦術の適性増加を比較。費用・適性が不足する候補は順位外。':'予算区分ごとに、PAが高い順。同値なら年齢が若い順。PA不明は順位外。';
+ const rankable=x=>mode==='impact'?x.impactKnown:mode==='efficiency'?x.efficiency!=null:x.c.record.values.pa!=null;
+ const rows=results.rows.slice().sort((a,b)=>compareRows(a,b,mode));
+ $('ranking').innerHTML=['ok','unknown','over'].map(state=>{
+  const g=rows.filter(x=>x.budget.state===state);if(!g.length)return '';
+  const good=g.filter(rankable),bad=g.filter(x=>!rankable(x));
+  function line(x,i){const value=mode==='impact'?(x.impactKnown?delta(x.main.totalDelta):'—'):mode==='efficiency'?one(x.efficiency):fmt(x.c.record.values.pa),suffix=mode==='future'?'PA':mode==='efficiency'?'点/億円':'点';
+   const m=x.main;return '<div class="s-person"><div class="s-person-head"><strong class="s-person-name">'+(i==null?'順位外　':(i+1)+'位　')+esc(x.c.name)+'</strong><span class="s-score">'+esc(value)+' <small style="font-size:11px">'+suffix+'</small></span></div><p class="s-small">'+fmt(x.c.record.age)+'歳・CA '+fmt(x.c.record.values.ca)+' / PA '+fmt(x.c.record.values.pa)+'・'+esc(x.c.club||'所属不明')+'</p><div>'+chip('メイン先発',m.afterFilled+'/11')+chip('適性差',delta(m.totalDelta))+chip('獲得後',m.candidateStatus)+'</div><p class="s-small">移籍金 '+num(x.c.fee)+' ／ 年俸 '+num(x.c.salary)+' ／ 初年度 '+num(x.budget.cost)+'</p><button type="button" class="t-mini" data-s-result="'+esc(x.c.id)+'">3戦術の獲得効果を見る</button></div>';
+  }
+  return '<div class="s-rankhead">'+showBudget({state})+'　'+g.length+'人</div>'+good.map(line).join('')+bad.map(x=>line(x,null)).join('');
+ }).join('');
+}
+function renderBaseline(s){
+ const incomplete=s.baseline.some(f=>f.filled<11);
+ $('baseline').innerHTML='<div class="s-highlight"><strong>獲得前の戦力（登録済み '+s.rosterCount+'人／対象 '+s.poolCount+'人）</strong>'+s.baseline.map(f=>'<p class="s-small">'+esc(f.name)+'：'+f.filled+'/11枠・合計 '+one(f.total)+'点・控え '+f.benchCount+'/7</p>').join('')+(incomplete?'<p class="s-small t-warn">先発に空きがあるよ。増加点には空き枠を埋めた効果も含まれるため、実際の戦力向上とは区別してね。</p>':'')+'</div>';
+}
+function budgetText(x){return x==null?'未判定':x<0?num(-x)+'超過':num(x)+'余り';}
+function risk(c){const v=c.record.values,notes=[];if(v.pro!=null&&v.pro<=9)notes.push('プロらしさが低め');if(v.amb!=null&&v.amb<=9)notes.push('野心が低め');if(v.det!=null&&v.det<=9)notes.push('意志の強さが低め');if(v.cons!=null&&v.cons<=9)notes.push('試合での継続性が低め');if(v.prone!=null&&v.prone>=15)notes.push('故障頻発性が高め');if(c.record.injury==='rehab')notes.push('離脱・復帰中');return notes;}
+function renderDetail(id){
+ if(!results)return;const x=results.rows.find(x=>x.c.id===id);if(!x)return;const {c,budget}=x;
+ $('detail').hidden=false;$('detail-head').innerHTML='<div class="y-title">'+esc(c.name)+'｜獲得シミュレーション</div><p class="s-small">'+esc(c.club||'所属不明')+'・'+fmt(c.record.age)+'歳・'+esc(date(c.record))+'</p>'+showBudget(budget);
+ const v=c.record.values,rr=risk(c);
+ let out='<div class="s-delta">'+chip('CA',v.ca)+chip('PA',v.pa)+chip('残りの伸びしろ',v.ca!=null&&v.pa!=null?v.pa-v.ca:null)+chip('メイン費用対効果',x.efficiency!=null?one(x.efficiency)+'点/億円':'未判定')+'</div>';
+ out+='<div class="s-comparison"><strong>費用</strong><span>金額</span><span>予算余力</span></div><div class="s-comparison"><span>移籍金</span><span>'+esc(num(c.fee))+'</span><span>'+esc(budgetText(budget.feeRemain))+'</span></div><div class="s-comparison"><span>年俸</span><span>'+esc(num(c.salary))+'</span><span>'+esc(budgetText(budget.salaryRemain))+'</span></div><div class="s-comparison"><span>一時費用</span><span>'+esc(num(c.extra))+'</span><span>別途確認</span></div><p class="s-balance">初年度費用：'+esc(num(budget.cost))+(budget.cost==null&&budget.subtotal!=null?'（移籍金＋年俸 '+num(budget.subtotal)+'、一時費用不明）':'')+'</p>';
+ out+='<p class="s-small">育成関連：プロらしさ '+fmt(v.pro)+'・野心 '+fmt(v.amb)+'・意志の強さ '+fmt(v.det)+'</p>'+(rr.length?'<p class="s-small t-warn">注意：'+esc(rr.join('・'))+'</p>':'');
+ for(const f of x.sim.formations){
+  out+='<div class="s-formation"><div class="s-formation-title"><strong>'+esc(f.name)+'</strong><span>'+delta(f.totalDelta)+'点</span></div><p class="s-small">'+esc(f.candidateStatus)+(f.candidateSlot?'｜'+esc(f.candidateSlot)+'・'+esc(f.candidateRole)+' '+one(f.candidateScore)+'点':'')+'</p><div class="s-delta">'+chip('先発',f.beforeFilled+' → '+f.afterFilled+'/11')+chip('適性合計',one(f.beforeTotal)+' → '+one(f.afterTotal))+chip('控え',f.beforeBench+' → '+f.afterBench+'/7')+'</div>';
+  if(f.candidateSlot&&f.candidateStarter)out+='<p class="s-small">該当枠の獲得前：'+esc(f.replaced?.name||'空き枠')+(f.replaced?' '+one(f.replaced.score)+'点':'')+'</p>';
+  if(f.changes.length)out+='<details class="role-detail"><summary>先発の変更 '+f.changes.length+'枠</summary>'+f.changes.map(ch=>'<div class="s-detail-row"><strong>'+esc(ch.slot)+'｜'+esc(ch.role)+'</strong><div>'+esc(ch.before?.name||'空き枠')+' '+one(ch.before?.score)+' → '+esc(ch.after?.name||'空き枠')+' '+one(ch.after?.score)+'</div></div>').join('')+'</details>';
+  if(f.dropped.length)out+='<p class="s-small">先発から外れる：'+esc(f.dropped.join('、'))+'</p>';
+  if(!f.eligible)out+='<p class="s-small t-warn">現在の条件では評価できる役割がないよ。必要能力値・位置適性・負傷状況を確認してね。</p>';
+  out+='</div>';
+ }
+ out+='<p class="s-small">各候補を単独で獲得した場合。複数人を同時に獲得した効果ではないよ。</p>';
+ $('detail-body').innerHTML=out;$('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderTactics(){try{const a=window.fm24TacticContext();$('tactics').textContent=a.formations.map(x=>x.name).join(' ／ ')+'｜'+a.scopeLabel+'・'+a.policyLabel;}catch(e){$('tactics').textContent='戦術設定が準備できていないよ。';}}
+function run(){
+ try{
+  errIf(!selected.size,'比較する候補をチェックしてね。');const b=readBudget(),list=candidates.filter(c=>selected.has(c.id));
+  errIf(!list.length||list.length>limit,'比較する候補は1〜10人選んでね。');
+  const roster=window.fm24SquadForTactic(),same=list.filter(c=>roster.some(p=>norm(p.name)===norm(c.name)));
+  if(same.length&&!confirm('現スカッドに同名選手がいる候補：'+same.map(c=>c.name).join('、')+'。別人としてシミュレーションする？ 同一人物の場合はキャンセルしてね。'))return;
+  const data=window.fm24TransferScenarios(list.map(c=>({id:c.id,name:c.name,record:c.record})));
+  results={rows:list.map(c=>summaryOf(c,data.scenarios.find(s=>s.candidateId===c.id),b)),data};
+  renderBaseline(data);renderRank();$('detail').hidden=true;$('results').hidden=false;status('候補 '+list.length+'人を個別に比較したよ。');$('results').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){clearResults();status(e.message||'比較できなかったよ。');}
+}
+function readFile(el,fn){return async()=>{try{const f=el.files?.[0];if(!f)return;errIf(f.size>8*1024*1024,'ファイルが大きすぎるよ（8MB上限）。');fn(JSON.parse(await f.text()));}catch(e){status(e.message||'読み込めなかったよ。');}finally{el.value='';}};}
+function download(obj,name){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function restore(raw){const next=validateList(raw);if(!permitDraft()||!confirm('現在の候補一覧 '+candidates.length+'人をバックアップの '+next.length+'人で置き換える？ スカッドには影響しないよ。'))return false;persist(next,true);closeForm();selected.clear();renderList();status('スカウト候補一覧を復元したよ。');return true;}
+function setup(){
+ if(!schema||!window.fm24TransferScenarios){status('関連機能の準備ができていないよ。');$('run').disabled=true;return;}
+ $('pos').replaceChildren(...Object.entries(positions).map(([id,label])=>new Option(label,id)));$('month').replaceChildren(new Option('未入力',''),...Array.from({length:12},(_,i)=>new Option((i+1)+'月',String(i+1))));
+ for(const [id,label] of Object.entries(positions).filter(([k])=>k&&k!=='SB／WB')){const l=document.createElement('label');l.className='field';l.textContent=label;const el=document.createElement('select');el.replaceChildren(...[['','未入力'],['natural','本職・高い適性'],['capable','ある程度の適性'],['low','低い・未習得']].map(([v,t])=>new Option(t,v)));el.onchange=dirty;l.append(el);$('prof').append(l);profUI[id]=el;}
+ for(const [title,ds] of groups){const details=document.createElement('details');details.className='role-detail';const summary=document.createElement('summary');details.append(summary);const grid=document.createElement('div');grid.className='db-attrs';
+  for(const [id,label,max=20] of ds){const l=document.createElement('label');l.textContent=label;const el=document.createElement('input');Object.assign(el,{type:'number',min:'1',max:String(max),step:'1',inputMode:'numeric',placeholder:'—'});el.oninput=dirty;inputs[id]=el;l.append(el);grid.append(l);}details.append(grid);$('fields').append(details);groupUI[title]={details,summary};}
+ for(const k of meta)$(k).oninput=dirty;
+ $('new').onclick=()=>newForm();$('cancel').onclick=()=>{if(permitDraft())closeForm();};$('save').onclick=()=>{try{saveForm();}catch(e){$('error').textContent=e.message;}};
+ $('search').oninput=renderList;
+ for(const k of ['budget','wages'])$(k).oninput=()=>{clearResults();renderList();};
+ $('save-budget').onclick=()=>{try{localStorage.setItem(budgetKey,JSON.stringify(readBudget()));status('予算条件をこの端末に保存したよ。');}catch(e){status(e.message);}};
+ $('to-tactic').onclick=()=>setMode('tactic');$('to-photo').onclick=()=>setMode('ocr');
+ $('source-btn').onclick=()=>$('source-file').click();$('source-file').onchange=readFile($('source-file'),receive);
+ $('restore-btn').onclick=()=>$('restore-file').click();$('restore-file').onchange=readFile($('restore-file'),restore);
+ $('backup').onclick=()=>{try{errIf(loadFailed,'保存データの読み込み失敗中。空のバックアップは作らないよ。');download({format,candidates},'fm24-scout-backup.json');status('候補一覧のバックアップを作成したよ。');}catch(e){status(e.message);}};
+ $('clear').onclick=()=>{selected.clear();clearResults();renderList();};
+ $('select-first').onclick=()=>{for(const c of visible){if(selected.size>=limit)break;selected.add(c.id);}clearResults();renderList();};
+ $('run').onclick=run;$('rank-mode').onchange=renderRank;
+ document.getElementById('scout-panel').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const {sEdit,sDelete,sResult}=btn.dataset;try{if(sEdit){const c=candidates.find(x=>x.id===sEdit);if(c)newForm(c);}else if(sDelete)remove(sDelete);else if(sResult)renderDetail(sResult);}catch(err){status(err.message);}});
+ document.getElementById('scout-panel').addEventListener('change',e=>{const id=e.target.dataset.sSelect;if(!id||!candidates.some(x=>x.id===id))return;if(e.target.checked){if(selected.size>=limit){e.target.checked=false;status('一度に比較できるのは10人までだよ。');return;}selected.add(id);}else selected.delete(id);clearResults();renderList();});
+ try{const raw=localStorage.getItem(budgetKey);if(raw){const b=JSON.parse(raw);const fee=money(b.fee,'移籍予算'),salary=money(b.salary,'年俸余力');$('budget').value=fee??'';$('wages').value=salary??'';}}catch(e){status('予算条件を読み込めなかったよ。');}
+ readStore();attrCount();renderList();renderTactics();
+}
+window.refreshScout=()=>{renderTactics();clearResults();renderList();};
+setup();
 })();
 
 </script></body></html>
