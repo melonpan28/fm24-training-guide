@@ -79,7 +79,9 @@
 
 #mode-opponent{grid-column:1/-1;font-size:13px}.m-keyplayer{margin:8px 0;padding:10px;background:#102036;border:1px solid var(--line);border-radius:9px}.m-keyplayer .formgrid{grid-template-columns:1fr 1fr}.m-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.m-fact{min-width:0;padding:11px;border-radius:9px;border:1px solid var(--line);background:#102036}.m-fact small{display:block;color:var(--muted);font-size:12px}.m-fact strong{display:block;font-size:21px;font-variant-numeric:tabular-nums;color:#e3f4fc}.m-rank{border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0;background:#102036}.m-rank.m-active{border-color:#51d7ad;box-shadow:0 0 0 1px #51d7ad}.m-scoreline{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:6px 0}.m-scorebar{height:7px;background:#31465c;border-radius:20px;overflow:hidden;margin:5px 0 9px}.m-scorebar i{height:100%;display:block;background:#4ed6a4}.m-rule{padding:8px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.6}.m-rule strong{display:block;color:#c9eaf9}.m-planrow{padding:12px 0;border-bottom:1px solid var(--line)}.m-planrow:last-child{border-bottom:0}.m-planrow strong{display:block;color:#b8f4dd;font-size:15px}.m-planrow p{font-size:13px;margin:6px 0;line-height:1.65}.m-planrow small{font-size:12px;color:var(--muted)}.m-recommend{background:#103a30;border:1px solid #388673;border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.m-recommend strong{font-size:18px;color:#b8f9db}.m-recommend p{font-size:13px;margin:8px 0;color:#d8f2e9}.m-choice{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.m-keyplayer input,.m-keyplayer select{min-width:0;max-width:100%}.m-match-list{max-height:390px;overflow-y:auto}.m-pill{font-size:11px;border:1px solid var(--line);padding:3px 6px;border-radius:7px;color:var(--muted);white-space:nowrap}.m-danger{color:#f5cb80}
 
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.5｜対戦相手分析・試合プラン</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.5 · 相手の特徴から3戦術と試合プランを比較</p></header>
+.o-name-preview{margin:8px 0}.o-name-preview img:not([hidden]){display:block;width:100%;max-width:440px;max-height:96px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#142238;padding:4px}.o-name-candidates{display:flex;flex-wrap:wrap;gap:6px}.o-name-choice{padding:8px 10px!important;border:1px solid #b79b58;border-radius:8px;background:#23364b;color:#ffe39a;font-size:13px;text-align:left;overflow-wrap:anywhere;min-height:42px}.o-name-matches{display:flex;flex-direction:column;gap:6px}.o-name-match{text-align:left;padding:10px 12px!important;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;border-radius:8px;border:1px solid var(--line);background:#14273c;color:#dbeaf3}.o-name-match strong{display:block;font-size:14px}.o-name-match small{display:block;font-size:11px;color:#a4bbce;line-height:1.5;margin-top:4px}.o-name-match.o-name-selected{border:2px solid #57d9a6;background:#163f35}.o-name-matches .o-mini{align-self:flex-start}.o-name-choice:disabled,.o-name-match:disabled{opacity:.5}
+
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.6｜選手名の写真認識・登録名照合</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.6 · 名前も読み取り、登録済み選手と照合</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -558,7 +560,7 @@
   <p class="desc y-gap">ようすけのスキンの写真を元に初期位置を設定。写真は端末内で処理するよ。認識機能の初回起動にはネット接続が必要。</p>
   <div id="o-preview-wrap" hidden>
    <div class="sectiontitle">読み取り位置を確認</div>
-   <p class="desc">緑の枠が各数値を囲んでいればそのまま進めてね。ずれていたら位置を調整。</p>
+   <p class="desc">緑の枠が数値、金色の枠が選手名を囲んでいればそのまま進めてね。ずれていたら位置を調整。</p>
    <div class="o-picture"><canvas id="o-preview" aria-label="写真と読み取り枠"></canvas></div>
    <details id="o-adjust" class="o-adjust">
     <summary>読み取り位置を調整</summary>
@@ -568,7 +570,7 @@
     <div class="y-buttons"><button type="button" class="secondary" id="o-first">最初の数字を指定</button><button type="button" class="secondary" id="o-last">最後の数字を指定</button></div>
     <p class="desc y-gap">縦の能力値は数字の右端寄り、横の隠し能力値は数字の中央をタップ。拡大表示は横スクロールできるよ。枠の変更は次回の読み取りに反映されるよ。</p>
     <label class="field y-gap">拡大率<select id="o-zoom"><option value="1">等倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option><option value="3">3倍</option></select></label>
-    <div class="formgrid y-gap">
+    <div class="formgrid y-gap" id="o-size-fields">
      <label class="field">枠の横幅（％）<input type="number" id="o-width" min="1" max="20" step=".1"></label>
      <label class="field">枠の高さ（％）<input type="number" id="o-height" min=".3" max="10" step=".1"></label>
     </div>
@@ -576,7 +578,11 @@
    </details>
    <label class="field y-gap">読み取り方法<select id="o-quality"><option value="fast">標準（不明・低信頼時に再試行）</option><option value="careful">丁寧（4種類＋曖昧な数値は追加処理）</option></select></label>
    <div class="o-color-check"><label><input type="checkbox" id="o-color-check" checked> このスキンの文字色を照合する</label><p class="desc">赤1〜5・黄6〜10・緑11〜15・水色16〜20の配色を目安に照合。違う配色のスキンではオフにしてね。背景との差も照合し、色が不確実なら候補を残して要確認にするよ。黄色の6・8・9とCA・PAの8／9は形状も参考にするよ（試験機能）。</p></div>
-   <button type="button" id="o-start" class="primary">数値を読み取る</button>
+   <div class="o-color-check"><label><input type="checkbox" id="o-name-auto" checked> 選手名も自動で読み取る</label></div>
+   <label class="field y-gap">名前の文字<select id="o-name-language"><option value="eng">アルファベット（標準）</option><option value="jpn">日本語＋アルファベット</option></select></label>
+   <p class="desc">日本語は追加の認識データをダウンロードするため初回は時間がかかるよ。名前だけ読み取る場合は下のボタンを使用。</p>
+   <button type="button" id="o-start" class="primary">写真を読み取る（数値＋選手名）</button>
+   <button type="button" id="o-name-only" class="secondary">名前だけ読み取る</button>
    <button type="button" id="o-stop" class="secondary" hidden>読み取りを中止</button>
    <progress id="o-progress" max="1" value="0" hidden></progress>
   </div>
@@ -584,8 +590,10 @@
  </div>
  <div class="card o-card" id="o-review">
   <div class="y-title">2. 選手情報と数値を確認</div>
-  <p class="desc">名前・年齢・撮影時期・ポジションは手入力。空欄は不明として扱うよ。写真にない項目は無理に入力しなくてOK。</p>
+  <p class="desc">名前は写真から認識した候補を確認・修正できるよ。年齢・撮影時期・ポジションは手入力。空欄は不明として扱うよ。</p>
   <label class="field y-gap">選手名<input id="o-name" maxlength="100" placeholder="例：IVAN LUDWIG"></label>
+  <div class="o-name-preview"><img id="o-name-crop" alt="切り抜いた名前欄" hidden><p class="desc" id="o-name-status" role="status"></p><div id="o-name-candidates" class="o-name-candidates"></div></div>
+  <p class="desc" id="o-name-match-status"></p><div id="o-name-matches" class="o-name-matches"></div>
   <div class="formgrid y-gap">
    <label class="field">年齢<input id="o-age" type="number" min="14" max="55" step="1" inputmode="numeric" placeholder="任意"></label>
    <label class="field">ポジション<select id="o-pos"><option value="">未指定</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option>AM</option><option>WG／IF</option><option>ST</option></select></label>
@@ -604,7 +612,7 @@
   <p class="desc y-gap" id="o-filter-note" hidden>要確認の項目だけ表示中。全項目を確認するには「すべての項目を表示」を押してね。</p>
   <p class="desc y-gap">切り抜いた元画像と候補を比較し、誤読を直してね。単独候補・不一致・空欄は要確認。判別に迷う項目は候補の数字ボタンをタップして修正できるよ。緑でも正しいとは限らないよ。</p>
   <div id="o-fields"></div>
-  <div class="o-check"><label><input type="checkbox" id="o-confirm">表示された数値と撮影時期を確認した</label></div>
+  <div class="o-check"><label><input type="checkbox" id="o-confirm">選手名・表示された数値・撮影時期を確認した</label></div>
   <p class="warn" id="o-error" role="alert"></p>
   <button type="button" class="primary" id="o-youth">確認済みの値を若手育成診断へ</button>
   <button type="button" class="primary" id="o-role" style="margin-top:8px">確認済みの値を役割適性診断へ</button>
@@ -889,6 +897,7 @@ function setMode(mode){
   document.getElementById(id+'-panel').hidden=id!==mode;
   document.getElementById('mode-'+id).setAttribute('aria-selected',String(id===mode));
  });
+ if(mode==='ocr'&&window.refreshOcrNames)window.refreshOcrNames();
  if(mode==='opponent'&&window.refreshOpponent)window.refreshOpponent();
  if(mode==='track'&&window.refreshLoanTracking)window.refreshLoanTracking();
  if(mode==='scout'&&window.refreshScout)window.refreshScout();
@@ -1700,6 +1709,130 @@ const byId=Object.fromEntries(fields.map(f=>[f.id,f]));
 const src=document.createElement('canvas'),ctx=src.getContext('2d',{willReadFrequently:true});
 let imageReady=false,boxes={},layout='hidden',target='first',running=false,stop=false,generation=0,loadToken=0,scriptPromise=null,workerRef=null,reviewOnly=false;
 const ui={},preset=(w,h,x1,y1,x2,y2,bw,bh,align='center')=>({a:[x1/w,y1/h],b:[x2/w,y2/h],w:bw/w,h:bh/h,align});
+// Name-band detection is separate from numeric OCR and never changes the chosen identity on its own.
+let nameBox=null,nameCorner='first',nameOptions=[],nameMatchId='',nameMatchName='',nameStamp='',nameScanDone=false;
+const nameDefault=l=>l==='manual'?null:l==='normal'?{x:.027,y:.246,w:.409,h:.03,detected:false}:{x:.026,y:.226,w:.305,h:.034,detected:false};
+function clampNameRect(x,y,w,h){const xx=Math.max(0,Math.min(1,x)),yy=Math.max(0,Math.min(1,y)),r=Math.min(1,xx+Math.max(0,w)),b=Math.min(1,yy+Math.max(0,h));return {x:xx,y:yy,w:r-xx,h:b-yy,detected:false};}
+function detectNameBand(p,W,H,l){
+ if(l==='manual'||W<100||H<100)return nameDefault(l);
+ const base=nameDefault(l),left=Math.round(base.x*W),right=Math.round((base.x+base.w)*W),y0=Math.round(H*(l==='normal'?.225:.19)),y1=Math.round(H*(l==='normal'?.30:.285)),step=Math.max(1,Math.floor((right-left)/150)),rows=[];
+ for(let y=y0;y<y1;y++){
+  let white=0,blue=0,n=0;
+  for(let x=left;x<right;x+=step){const i=(y*W+x)*4,r=p[i],g=p[i+1],b=p[i+2];n++;
+   if(Math.min(r,g,b)>145&&Math.max(r,g,b)-Math.min(r,g,b)<58)white++;
+   if(b>145&&b-r>70&&b-g>40&&g>50&&g<180)blue++;
+  }
+  rows.push({type:white/n>=.62?'light':blue/n>=.62?'blue':'',ratio:Math.max(white,blue)/n,white:white/n,blue:blue/n,y});
+ }
+ const runs=[];let i=0;
+ while(i<rows.length){if(!rows[i].type){i++;continue;}const type=rows[i].type,a=i;while(i<rows.length&&rows[i].type===type)i++;const b=i-1,n=b-a+1;
+  if(n>=Math.max(6,H*.007)&&n<=H*.048){const avg=rows.slice(a,b+1).reduce((sum,r)=>sum+r.ratio,0)/n,center=(rows[a].y+rows[b].y)/2/H,aim=l==='normal'?.262:.24,score=avg+.15*Math.min(1,n/(H*.025))-.8*Math.abs(center-aim);runs.push({score,type,top:rows[a].y,bottom:rows[b].y+1});}
+ }
+ if(!runs.length)return base;runs.sort((a,b)=>b.score-a.score);
+ const a=runs[0],pad=Math.max(1,Math.round(H*.0012)),channel=a.type==='light'?'white':'blue';
+ let top=a.top,bottom=a.bottom;const extend=Math.ceil(H*.012);
+ while(top>y0&&a.top-top<extend&&rows[top-1-y0][channel]>=.38)top--;
+ while(bottom<y1&&bottom-a.bottom<extend&&rows[bottom-y0][channel]>=.38)bottom++;
+ return {...clampNameRect(base.x,(top+pad)/H,a.type==='blue'?base.w-.012:base.w,Math.max(1,bottom-top-2*pad)/H),detected:true,background:a.type};
+}
+function getNameRect(){if(!nameBox)return null;const x=Math.max(0,Math.floor(src.width*nameBox.x)),y=Math.max(0,Math.floor(src.height*nameBox.y)),r=Math.min(src.width,Math.ceil(src.width*(nameBox.x+nameBox.w))),b=Math.min(src.height,Math.ceil(src.height*(nameBox.y+nameBox.h)));return {x,y,w:r-x,h:b-y};}
+function setupNameBox(){nameBox=nameDefault(layout);nameCorner='first';nameStamp='';if(imageReady&&nameBox){try{nameBox=detectNameBand(ctx.getImageData(0,0,src.width,src.height).data,src.width,src.height,layout)||nameBox;}catch(e){/* manual calibration remains available */}}}
+function nameSetPoint(p){if(!nameBox||!p.every(v=>v>=0&&v<=1&&Number.isFinite(v)))return;const a=nameCorner==='first'?p:[nameBox.x,nameBox.y],b=nameCorner==='first'?[nameBox.x+nameBox.w,nameBox.y+nameBox.h]:p;
+ const x1=Math.min(a[0],b[0]),y1=Math.min(a[1],b[1]),x2=Math.max(a[0],b[0]),y2=Math.max(a[1],b[1]);
+ if(nameCorner==='first'){nameStamp=p;nameCorner='last';$('guide').textContent='次は名前欄の右下をタップしてね。';return;}
+ const c=Array.isArray(nameStamp)?nameStamp:a,xx=Math.min(c[0],p[0]),yy=Math.min(c[1],p[1]),ww=Math.abs(c[0]-p[0]),hh=Math.abs(c[1]-p[1]);if(ww<.025||hh<.004||ww>.85||hh>.12){$('guide').textContent='名前欄だけを囲むように右下を指定してね。';return;}
+ nameBox=clampNameRect(xx,yy,ww,hh);nameStamp='';nameCorner='first';$('guide').textContent='名前欄を設定したよ。金色の枠を確認してね。';clearNameScan(true);redraw();
+}
+function nameNorm(v){return String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();}
+function cleanName(raw){
+ let s=String(raw??'').normalize('NFKC').trim().replace(/[\r\n]+/g,' ').replace(/\s+/g,' ');
+ if(/<[^>]*>/.test(s))return '';
+ s=s.replace(/^\d{1,3}(?:\s*[.．:：]\s*|\s+)/,'').replace(/^[|<>●•]+\s*/u,'').replace(/\s*[|<>●•▲△▼▽]+$/u,'').trim();
+ if(!s||s.length>100||!/^[\p{L}\p{M}\s.'’・·=＝\-‐‑]+$/u.test(s)||Array.from(s.matchAll(/\p{L}/gu)).length<2)return '';
+ return s;
+}
+function nameFold(s){return nameNorm(s).normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');}
+function editDistance(a,b){a=Array.from(a);b=Array.from(b);let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=0;i<a.length;i++){const now=[i+1];for(let j=0;j<b.length;j++)now[j+1]=Math.min(now[j]+1,prev[j+1]+1,prev[j]+(a[i]===b[j]?0:1));prev=now;}return prev[b.length];}
+function rankNameMatches(raw,index){
+ const needle=nameNorm(raw),fold=nameFold(raw);if(!needle||Array.from(fold).length<2)return [];
+ const n=Array.from(fold).length,limit=n>=11?2:n>=4?1:0,ranked=[];
+ for(const p of index){if(!p||typeof p.name!=='string'||typeof p.id!=='string')continue;const exact=nameNorm(p.name)===needle,v=nameFold(p.name);
+  let distance=0;if(!exact){if(Math.abs(Array.from(v).length-n)>limit)continue;distance=editDistance(v,fold);if(distance>limit)continue;}
+  ranked.push({...p,exact,folded:!exact&&distance===0,distance});
+ }
+ return ranked.sort((a,b)=>Number(b.exact)-Number(a.exact)||a.distance-b.distance||a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id)).slice(0,8);
+}
+function resetNameMatch(){nameMatchId='';nameMatchName='';}
+function clearNameScan(keepName=false){nameOptions=[];nameScanDone=false;resetNameMatch();$('name-crop').hidden=true;$('name-crop').removeAttribute('src');$('name-candidates').replaceChildren();$('name-status').textContent=keepName?'名前欄を変更したよ。再読み取りで候補を確認してね。':'';
+ if(!keepName){$('name-matches').replaceChildren();$('name-match-status').textContent='';}else renderNameMatches();}
+function renderNameMatches(){
+ const text=$('name').value.trim();$('name-matches').replaceChildren();$('name-match-status').textContent='';
+ if(!text){resetNameMatch();return;}if(nameMatchId&&nameNorm(text)!==nameNorm(nameMatchName))resetNameMatch();
+ let index=[];try{index=window.fm24NameIndex?.()||[];}catch(e){$('name-match-status').textContent=e.message;resetNameMatch();return;}
+ if(nameMatchId&&!index.some(p=>p.id===nameMatchId&&nameNorm(p.name)===nameNorm(text)))resetNameMatch();
+ const matched=rankNameMatches(text,index);
+ if(!matched.length){$('name-match-status').textContent=index.length?'近い登録名は見つからなかったよ。新規選手ならこのまま確認。':'';return;}
+ const exact=matched.filter(x=>x.exact);
+ $('name-match-status').textContent=nameMatchId?'登録先候補を選択済み（データベースで最終確認）':exact.length>1?'同名の登録選手が複数いるよ。所属・年月を確認して選んでね。':exact.length===1?'登録済みの同名候補。本人かどうか確認してね。':'似ている名前が見つかったよ。誤認識か別人か確認してね。';
+ for(const p of matched){const row=document.createElement('button');row.type='button';row.className='o-name-match'+(p.id===nameMatchId?' o-name-selected':'');row.disabled=running;
+  const main=document.createElement('strong');main.textContent=p.name;const small=document.createElement('small');small.textContent=(p.exact?'同名':p.folded?'表記違い候補':'類似候補')+'｜'+[p.team,p.age!=null?p.age+'歳':'',p.pos,p.ca!=null?'CA '+p.ca:'',p.year&&p.month?p.year+'年'+p.month+'月':''].filter(Boolean).join('・');
+  row.append(main,small);row.onclick=()=>{if(running)return;if(!confirm('登録済みの「'+p.name+'」を照合候補にする？ 別人でないことを確認してね。'))return;$('name').value=p.name;nameMatchId=p.id;nameMatchName=p.name;unconfirm();renderNameMatches();};$('name-matches').append(row);
+ }
+ if(nameMatchId){const cancel=document.createElement('button');cancel.type='button';cancel.className='o-mini';cancel.textContent='登録先の選択を解除';cancel.disabled=running;cancel.onclick=()=>{resetNameMatch();unconfirm();renderNameMatches();};$('name-matches').append(cancel);}
+}
+function pickNameCandidates(reads){
+ const map=new Map();for(const r of reads){if(!r)continue;const name=cleanName(r.text);if(!name)continue;const key=nameNorm(name),prior=map.get(key);if(prior){prior.votes++;if(r.confidence>prior.confidence){prior.confidence=r.confidence;prior.name=name;}}else map.set(key,{name,confidence:Number(r.confidence)||0,votes:1});}
+ return [...map.values()].sort((a,b)=>b.votes-a.votes||b.confidence-a.confidence).slice(0,4);
+}
+function renderNameCandidates(reads){nameOptions=pickNameCandidates(reads);nameScanDone=true;$('name-candidates').replaceChildren();
+ if(!nameOptions.length){$('name-status').textContent='名前を認識できなかったよ。金色の枠を調整するか、手入力してね。';return;}
+ const best=nameOptions[0];$('name-status').textContent=(nameOptions.length>1?'複数の読み取り候補あり':best.votes>1?'複数処理一致':'単独候補')+'・必ず写真と照合してね。';
+ if(!$('name').value.trim()){$('name').value=best.name;resetNameMatch();unconfirm();}
+ for(const p of nameOptions){const button=document.createElement('button');button.type='button';button.className='o-name-choice';button.textContent=p.name+'（OCR '+Math.round(p.confidence)+'点）';button.disabled=running;button.onclick=()=>{if(running)return;if($('name').value.trim()&&nameNorm($('name').value)!==nameNorm(p.name)&&!confirm('名前欄を「'+p.name+'」に変更する？'))return;$('name').value=p.name;resetNameMatch();unconfirm();renderNameMatches();};$('name-candidates').append(button);}
+ renderNameMatches();
+}
+// Line-specific preprocessing: preserve letters with accents and spaces, unlike the digit crops.
+function namePrep(c,method){
+ const W=c.width,H=c.height,rgba=c.getContext('2d').getImageData(0,0,W,H).data,channels=[[],[],[]];
+ for(let i=0;i<W*H;i++)for(let k=0;k<3;k++)channels[k].push(rgba[4*i+k]);
+ const bg=channels.map(median),light=(bg[0]+bg[1]+bg[2])/3>145,signal=new Uint8Array(W*H);
+ for(let i=0;i<W*H;i++){const rgb=[rgba[4*i],rgba[4*i+1],rgba[4*i+2]],d=rgb.map((v,k)=>light?bg[k]-v:v-bg[k]);
+  signal[i]=Math.max(0,Math.min(255,method===0?d.reduce((a,b)=>a+b,0)/3:Math.max(...d)));
+ }
+ const th=Math.max(12,otsu(signal)),row=Array(H).fill(0);
+ for(let y=0;y<H;y++)for(let x=1;x<W-1;x++)if(signal[y*W+x]>th)row[y]++;
+ // Crop out long solid edge lines, then bound the text's occupied rows.
+ const valid=row.map((n,y)=>n>=Math.max(2,W*.009)&&n<W*.67&&y>=1&&y<H-1);
+ let y0=valid.findIndex(Boolean),y1=valid.findLastIndex(Boolean);if(y0<0||y1-y0<4){y0=0;y1=H-1;}
+ y0=Math.max(0,y0-1);y1=Math.min(H-1,y1+1);
+ let x0=W-1,x1=0;for(let y=y0;y<=y1;y++)if(row[y]<W*.67)for(let x=1;x<W-1;x++)if(signal[y*W+x]>th){x0=Math.min(x,x0);x1=Math.max(x,x1);}
+ if(x1-x0<4){x0=0;x1=W-1;}x0=Math.max(0,x0-2);x1=Math.min(W-1,x1+2);
+ const base=document.createElement('canvas');base.width=x1-x0+1;base.height=y1-y0+1;const b=base.getContext('2d'),im=b.createImageData(base.width,base.height),peak=Math.max(th+1,percentile(signal,.98));
+ for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){const v=signal[(y+y0)*W+x+x0],g=method===1?v>th?0:255:255-Math.round(255*Math.min(1,Math.max(0,(v-th*.18)/(peak-th*.18))));im.data.set([g,g,g,255],(y*base.width+x)*4);}b.putImageData(im,0,0);
+ const scale=Math.min(5,Math.max(2,Math.ceil(60/base.height))),out=document.createElement('canvas');out.width=base.width*scale+40;out.height=base.height*scale+40;const q=out.getContext('2d');q.fillStyle='white';q.fillRect(0,0,out.width,out.height);q.imageSmoothingEnabled=true;q.drawImage(base,20,20,base.width*scale,base.height*scale);return out;
+}
+async function readNameWithWorker(worker){
+ if(stop||!imageReady)return;const r=getNameRect();if(!r||r.w<12||r.h<6){$('name-status').textContent='名前欄の枠を確認してね。';return;}
+ const c=cropCanvas(r);$('name-crop').src=c.toDataURL('image/png');$('name-crop').hidden=false;note('選手名を読み取り中…');
+ await timeout(worker.setParameters({tessedit_char_whitelist:'',tessedit_pageseg_mode:'7',user_defined_dpi:'300'}),20000,'選手名の認識設定に失敗したよ。');
+ const results=[];
+ for(let method=0;method<2&&!stop;method++){const {data}=await timeout(worker.recognize(namePrep(c,method)),30000,'選手名の認識がタイムアウトしたよ。');results.push({text:data.text,confidence:Number(data.confidence)||0});}
+ if(!stop)renderNameCandidates(results);
+}
+async function createNameWorker(T,session){
+ const langs=$('name-language').value==='jpn'?['jpn','eng']:'eng';
+ let worker=null;const init=T.createWorker(langs,1,{logger:()=>{},errorHandler:()=>{}});
+ init.then(w=>{if(session!==generation||stop&&!worker)w.terminate().catch(()=>{});}).catch(()=>{});
+ worker=await timeout(init,90000,'名前認識の準備に時間がかかりすぎたよ。');return worker;
+}
+async function nameOnly(){
+ if(running||!imageReady)return;
+ const session=++generation;stop=false;unconfirm();busy(true);$('progress').value=0;$('progress').max=1;let worker=null;
+ try{const T=await loadOCR();if(stop)return;worker=await createNameWorker(T,session);if(stop)return;await readNameWithWorker(worker);if(!stop){$('progress').value=1;note('名前の読み取りが終わったよ。候補と元画像を確認してね。');$('name').scrollIntoView({behavior:'smooth',block:'center'});}}
+ catch(e){if(!stop){$('name-status').textContent=e.message||'名前認識に失敗したよ。';note('名前は手入力でも続けられるよ。');}}
+ finally{generation++;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);renderNameMatches();if(stop)note('中止したよ。');}
+}
+
 function defaults(l){
  if(l==='normal'){const p=(...x)=>preset(784,1387,...x);return {
  tech:p(254,703,254,1025,36,24,'right'),mental:p(505,705,505,1027,36,24,'right'),physical:p(760,709,760,881,36,24,'right')};}
@@ -1730,7 +1863,7 @@ function setField(id,value,state,label,choices=[]){
  u.quick.replaceChildren(...list.map(digit=>{const b=document.createElement('button');b.type='button';b.textContent=digit;b.className='o-quick-digit';b.disabled=running;b.setAttribute('aria-label',f.label+'を'+digit+'に修正');b.onclick=()=>{if(running)return;setField(id,digit,'ok','手動で確認・修正');unconfirm();count();};return b;}));u.quick.hidden=list.length===0;
 }
 function clearFields(){reviewOnly=false;for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].scanned=false;ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();applyReviewFilter();}
-function clearIdentity(){for(const k of ['name','age','pos','year','month','paste'])$(k).value='';}
+function clearIdentity(){for(const k of ['name','age','pos','year','month','paste'])$(k).value='';clearNameScan();}
 function hasData(){return ['name','age','year','month','pos'].some(k=>$(k).value)||fields.some(f=>ui[f.id].input.value);}
 function permitClear(){return !hasData()||confirm('今の未保存の入力を消して、別の写真・記録に切り替える？');}
 function buildUI(){
@@ -1766,21 +1899,22 @@ function drawCanvas(id,selected=false){
  const scale=Math.min(1,1500/Math.max(src.width,src.height));c.width=Math.round(src.width*scale);c.height=Math.round(src.height*scale);
  const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);
  const group=groups.find(g=>g.id===$('group').value);
- const list=selected&&group&&boxes[group.id]?rects(group,boxes[group.id],src.width,src.height):allRects();
+ const nameSelected=selected&&$('group').value==='name';const list=nameSelected?[]:selected&&group&&boxes[group.id]?rects(group,boxes[group.id],src.width,src.height):allRects();
  x.lineWidth=selected?2:1.6;x.strokeStyle=selected?'#ffdc79':'#55f4b9';
  for(const r of list){x.strokeRect(r.x*scale,r.y*scale,r.w*scale,r.h*scale);}
+ if(nameBox&&(!selected||nameSelected)){const r=getNameRect();x.strokeStyle='#ffdc79';x.lineWidth=2;x.strokeRect(r.x*scale,r.y*scale,r.w*scale,r.h*scale);if(nameSelected&&Array.isArray(nameStamp)){x.fillStyle='#ffdc79';x.beginPath();x.arc(nameStamp[0]*c.width,nameStamp[1]*c.height,4,0,Math.PI*2);x.fill();}}
  if(selected){const b=boxes[group?.id];if(b){x.fillStyle='#ffdc79';for(const point of [b.a,b.b]){x.beginPath();x.arc(point[0]*c.width,point[1]*c.height,3,0,Math.PI*2);x.fill();}}}
 }
 function redraw(){drawCanvas('preview');drawCanvas('cal',true);$('cal').style.width=($('cal').width*Number($('zoom').value||1))+'px';}
-function syncGroup(){const b=boxes[$('group').value];if(!b)return;$('width').value=(b.w*100).toFixed(1);$('height').value=(b.h*100).toFixed(1);target='first';$('guide').textContent='最初の数字をタップ → 最後の数字をタップ。';redraw();}
-function setupBoxes(){boxes=defaults(layout);$('group').replaceChildren(...groups.filter(g=>boxes[g.id]).map(g=>new Option(g.name,g.id)));if(Object.keys(boxes).length){$('group').value=boxes.tech?'tech':Object.keys(boxes)[0];syncGroup();}else $('preview-wrap').hidden=true;}
-function applyPoints(p){const b=boxes[$('group').value];if(!b||!p.every(n=>Number.isFinite(n)&&n>=0&&n<=1))return;b[target==='first'?'a':'b']=p;target=target==='first'?'last':'first';$('guide').textContent=target==='last'?'次に最後の数字をタップしてね。':'設定したよ。もう一度調整する場合は最初の数字から。';redraw();}
+function syncGroup(){const isName=$('group').value==='name';$('size-fields').hidden=isName;$('first').textContent=isName?'名前欄の左上を指定':'最初の数字を指定';$('last').textContent=isName?'名前欄の右下を指定':'最後の数字を指定';if(isName){nameCorner='first';nameStamp='';$('guide').textContent='名前欄の左上 → 右下をタップ。';redraw();return;}const b=boxes[$('group').value];if(!b)return;$('width').value=(b.w*100).toFixed(1);$('height').value=(b.h*100).toFixed(1);target='first';$('guide').textContent='最初の数字をタップ → 最後の数字をタップ。';redraw();}
+function setupBoxes(){boxes=defaults(layout);setupNameBox();$('group').replaceChildren(...groups.filter(g=>boxes[g.id]).map(g=>new Option(g.name,g.id)),...(nameBox?[new Option('選手名（金色の枠）','name')]:[]));if(Object.keys(boxes).length){$('group').value=boxes.tech?'tech':Object.keys(boxes)[0];syncGroup();}else $('preview-wrap').hidden=true;}
+function applyPoints(p){if($('group').value==='name'){nameSetPoint(p);redraw();return;}const b=boxes[$('group').value];if(!b||!p.every(n=>Number.isFinite(n)&&n>=0&&n<=1))return;b[target==='first'?'a':'b']=p;target=target==='first'?'last':'first';$('guide').textContent=target==='last'?'次に最後の数字をタップしてね。':'設定したよ。もう一度調整する場合は最初の数字から。';redraw();}
 $('cal').onclick=e=>{if(running)return;const r=$('cal').getBoundingClientRect();applyPoints([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);};
-$('first').onclick=()=>{target='first';$('guide').textContent='最初の数字をタップしてね。';};
-$('last').onclick=()=>{target='last';$('guide').textContent='最後の数字をタップしてね。';};
+$('first').onclick=()=>{if($('group').value==='name'){nameCorner='first';nameStamp='';$('guide').textContent='名前欄の左上をタップしてね。';redraw();return;}target='first';$('guide').textContent='最初の数字をタップしてね。';};
+$('last').onclick=()=>{if($('group').value==='name'){nameCorner='last';if(!Array.isArray(nameStamp)&&nameBox)nameStamp=[nameBox.x,nameBox.y];$('guide').textContent='名前欄の右下をタップしてね。';return;}target='last';$('guide').textContent='最後の数字をタップしてね。';};
 $('group').onchange=syncGroup;$('zoom').onchange=redraw;
 for(const [key,dim,min,max] of [['width','w',1,20],['height','h',.3,10]])$(key).onchange=()=>{const v=Number($(key).value),b=boxes[$('group').value];if(b&&v>=min&&v<=max){b[dim]=v/100;redraw();}else syncGroup();};
-$('reset-box').onclick=()=>{if(running)return;boxes[$('group').value]=defaults(layout)[$('group').value];syncGroup();};
+$('reset-box').onclick=()=>{if(running)return;if($('group').value==='name'){setupNameBox();clearNameScan(true);syncGroup();return;}boxes[$('group').value]=defaults(layout)[$('group').value];syncGroup();};
 function resetImage(){imageReady=false;src.width=1;src.height=1;$('preview-wrap').hidden=true;for(const id of ['preview','cal']){$(id).width=1;$(id).height=1;}$('file').value='';$('progress').hidden=true;}
 $('layout').onchange=()=>{if(running){$('layout').value=layout;return;}const next=$('layout').value;if(!permitClear()){$('layout').value=layout;return;}loadToken++;layout=next;clearFields();clearIdentity();resetImage();setupBoxes();note(layout==='manual'?'数値の貼り付け・手入力が使えるよ。':'写真を選んでね。');};
 $('file').onchange=async()=>{
@@ -1790,7 +1924,7 @@ $('file').onchange=async()=>{
  try{note('写真を開いているよ…');url=URL.createObjectURL(f);const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=()=>rej(Error('画像を開けなかったよ。JPEG・PNG・WebP形式を試してね。'));im.src=url;});if(token!==loadToken)return;
   clearFields();clearIdentity();
   if(layout==='manual'){layout='hidden';$('layout').value=layout;}
-  const sc=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));src.width=Math.max(1,Math.round(im.naturalWidth*sc));src.height=Math.max(1,Math.round(im.naturalHeight*sc));ctx.drawImage(im,0,0,src.width,src.height);imageReady=true;setupBoxes();$('preview-wrap').hidden=false;redraw();note('写真を開いたよ。緑の枠が数字を囲んでいるか確認してね。');
+  const sc=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));src.width=Math.max(1,Math.round(im.naturalWidth*sc));src.height=Math.max(1,Math.round(im.naturalHeight*sc));ctx.drawImage(im,0,0,src.width,src.height);imageReady=true;setupBoxes();$('preview-wrap').hidden=false;redraw();note('写真を開いたよ。緑の数字枠と金色の名前枠を確認してね。'+(nameBox&&!nameBox.detected?'名前枠は初期位置だよ。ずれていたら調整してね。':''));
  }catch(e){if(token===loadToken)note(e.message||'画像を開けなかったよ。');}finally{if(url)URL.revokeObjectURL(url);$('file').value='';}
 };
 const otsu=arr=>{const hist=new Uint32Array(256);for(const v of arr)hist[Math.round(Math.max(0,Math.min(255,v)))]++;let total=0;for(let i=0;i<256;i++)total+=i*hist[i];let w=0,s=0,best=0,th=0;for(let i=0;i<256;i++){w+=hist[i];s+=i*hist[i];if(!w||w===arr.length)continue;const diff=total*w-s*arr.length,score=diff*diff/(w*(arr.length-w));if(score>best){best=score;th=i;}}return th;};
@@ -1919,7 +2053,7 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','scout','save','confirm'])$(k).disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','scout','save','confirm','name','age','pos','year','month','name-auto','name-language','name-only'])$(k).disabled=on;for(const k of ['name-candidates','name-matches'])for(const b of $(k).children)b.disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
 function pickCandidate(a,b,expectedMax,c=null,d=null,band=null,e=null){
  const candidates=[a,b,c,d,e].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
  if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':''),choices:[]};
@@ -1961,10 +2095,20 @@ $('start').onclick=async()=>{
    if(stop)break;const before=pickCandidate(a,b,f.max,third,fourth,band),fifth=before.state!=='ok'&&!stop?await recognize(4):null;if(stop)break;
    const base=pickCandidate(a,b,f.max,third,fourth,band,fifth);const res=f.max===200?refineCA(base,profile,c.width,c.height):band?.min===6?refine68(base,[a,b,third,fourth,fifth],band,shape68(profile,c.width,c.height)):base;setField(f.id,res.value,res.state,res.label,res.choices||[]);$('progress').value=i+1;count();
   }
-  note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値が正しいか、元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
+  if(!stop&&$('name-auto').checked){
+   try{
+    if($('name-language').value==='jpn'){
+     try{await timeout(worker.terminate(),4000,'');}catch(e){}worker=null;workerRef=null;
+     if(!stop){note('日本語の名前認識を準備中…');worker=await createNameWorker(T,session);workerRef=worker;}
+    }
+    if(!stop&&worker)await readNameWithWorker(worker);
+   }catch(e){if(!stop)$('name-status').textContent='名前は読み取れなかったよ。'+(e.message||'手入力で続けてね。');}
+  }
+  note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値と選手名が正しいか元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
  }catch(e){note(stop?'中止したよ。':(e.message||'読み取りに失敗したよ。')+' 手入力や文字の貼り付けも使えるよ。');}
- finally{generation++;workerRef=null;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);count();applyReviewFilter();}
+ finally{generation++;workerRef=null;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);count();applyReviewFilter();renderNameMatches();}
 };
+$('name-only').onclick=nameOnly;$('name-auto').onchange=()=>{$('start').textContent=$('name-auto').checked?'写真を読み取る（数値＋選手名）':'数値を読み取る';};
 $('stop').onclick=()=>{stop=true;note('中止しています…現在の処理が終わるまで少し待ってね。');};
 const aliases={'CA':'ca','現在CA':'ca','現在の能力':'ca','PA':'pa','潜在的能力':'pa','潜在能力':'pa','推奨CA':'rca','プロ意識':'pro','プロフェッショナリズム':'pro','決断力':'decision','直感力':'flair','強靭性':'strength','故障しやすさ':'prone','安定性':'cons'};
 for(const f of fields)aliases[f.label.normalize('NFKC')]=f.id;
@@ -1981,9 +2125,11 @@ function parsePaste(text){
 $('paste-btn').onclick=()=>{const p=parsePaste($('paste').value),entries=Object.entries(p.values);if(entries.some(([id,v])=>ui[id].input.value&&ui[id].input.value!==v)&&!confirm('貼り付けた数値で、同じ項目の入力を上書きする？'))return;for(const [id,v] of entries){setField(id,v,'low','貼り付け・要確認');const g=groups.find(x=>x.items.some(f=>f.id===id));ui[g.id+'-detail'].open=true;}reviewOnly=false;applyReviewFilter();unconfirm();count();error(entries.length+'件を反映。'+(p.conflicts.length?' 重複して異なる値の項目 '+p.conflicts.map(id=>byId[id].label).join('、')+' は反映していないよ。':'')+(p.unmatched.length?' 読み取れなかった行 '+p.unmatched.length+'件。':'')+' 数値を確認してね。');};
 $('review-filter').onclick=()=>{reviewOnly=!reviewOnly;applyReviewFilter();};
 $('open-all').onclick=()=>{const open=groups.some(g=>!ui[g.id+'-detail'].open);for(const g of groups)ui[g.id+'-detail'].open=open;$('open-all').textContent=open?'全項目を閉じる':'全項目を開く';};
-for(const k of ['name','age','pos','year','month'])$(k).oninput=unconfirm;
+for(const k of ['age','pos','year','month'])$(k).oninput=unconfirm;
+$('name').oninput=()=>{resetNameMatch();unconfirm();renderNameMatches();};
+window.refreshOcrNames=()=>renderNameMatches();
 function validated(){
- if(!$('confirm').checked)throw Error('数値と撮影時期を確認して、チェックを入れてね。');
+ if(!$('confirm').checked)throw Error('選手名・数値・撮影時期を確認して、チェックを入れてね。');
  const values={};for(const f of fields){const raw=ui[f.id].input.value;if(raw===''){if(ui[f.id].input.validity?.badInput)throw Error(f.label+'の数値を確認してね。');continue;}const v=numberValue(raw,f.max);if(!v)throw Error(f.label+'は1〜'+f.max+'の整数で入力してね。');values[f.id]=Number(v);}
  if(!Object.keys(values).length)throw Error('数値がまだ入力されていないよ。');
  if(values.ca&&values.pa&&values.ca>values.pa)throw Error('現在CAがPAを超えているよ。');
@@ -2002,7 +2148,7 @@ $('youth').onclick=()=>{try{
  y('storage-msg').textContent='写真の確認済みデータを転記したよ。空欄の情報・撮影時期・出場状況を確認してから診断／保存してね。';setMode('youth');document.getElementById('y-form').scrollIntoView({behavior:'smooth',block:'start'});error('');
  }catch(e){error(e.message);}};
 $('role').onclick=()=>{try{const p=validated();if(typeof window.importRoleSnapshot!=='function')throw Error('役割診断の準備ができていないよ。');if(window.importRoleSnapshot(p))error('');}catch(e){error(e.message);}};
-$('db').onclick=()=>{try{const p=validated();if(typeof window.importDbSnapshot!=='function')throw Error('データベースの準備ができていないよ。');if(window.importDbSnapshot(p))error('');}catch(e){error(e.message);}};
+$('db').onclick=()=>{try{const p=validated();if(typeof window.importDbSnapshot!=='function')throw Error('データベースの準備ができていないよ。');if(window.importDbSnapshot(p,nameMatchId&&nameNorm(p.name)===nameNorm(nameMatchName)?nameMatchId:''))error('');}catch(e){error(e.message);}};
 $('scout').onclick=()=>{try{const p=validated();if(typeof window.importScoutSnapshot!=='function')throw Error('スカウト候補の準備ができていないよ。');if(window.importScoutSnapshot(p))error('');}catch(e){error(e.message);}};
 $('save').onclick=()=>{try{const p=validated();const out={...p,attributes:fields.filter(f=>p.values[f.id]!=null).map(f=>({id:f.id,label:f.label,value:p.values[f.id]}))};const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='fm24-photo-data'+(p.year?'-'+p.year+'-'+String(p.month).padStart(2,'0'):'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);error('確認済みの数値をJSONファイルにまとめたよ。ファイルアプリ等に保存してね。');}catch(e){error(e.message);}};
 $('new').onclick=()=>{if(!permitClear())return;loadToken++;clearFields();clearIdentity();resetImage();setupBoxes();note('新しい写真を選べるよ。');$('file').scrollIntoView({behavior:'smooth',block:'center'});};
@@ -2479,11 +2625,12 @@ function newForm({name='',record={},source='',id='',edit=false}={}){
  draftDirty=!!(name||record.year||Object.keys(record.values||{}).length||edit);$('form').scrollIntoView({behavior:'smooth',block:'start'});return true;
 }
 function closeForm(){formOpen=false;draftDirty=false;editKey=null;$('form').hidden=true;$('error').textContent='';}
-function receive(raw){
+function receive(raw,explicitId=''){
  const p=snapshotFrom(raw),matches=players.filter(x=>norm(x.name)===norm(p.name)&&p.name);
- // Never choose automatically among identical names. The user sees and can change the destination.
- const id=matches.length===1?matches[0].id:'';
- if(!newForm({name:p.name,record:p.rec,source:p.source+'を転記したよ。'+(matches.length===1?'同名の選手を登録先に選んだよ。別人なら新規選手に変更してね。':matches.length>1?'同名選手が複数いるので登録先を選んでね。':'登録先と年月を確認してね。'),id}))return false;
+ // An explicitly selected matching ID disambiguates identical names. Still require the normal DB save confirmation.
+ if(explicitId){invalid(loadFailed||localStorage.getItem(key)!==storedRaw,'選手データが変更されたよ。ページを再読み込みしてから照合してね。');invalid(!matches.some(x=>x.id===explicitId),'照合した登録先が見つからないよ。もう一度選択してね。');}
+ const id=explicitId||(matches.length===1?matches[0].id:'');
+ if(!newForm({name:p.name,record:p.rec,source:p.source+'を転記したよ。'+(explicitId?'写真の照合で選んだ選手を登録先に設定したよ。必ず年月と本人を確認してね。':matches.length===1?'同名の選手を登録先に選んだよ。別人なら新規選手に変更してね。':matches.length>1?'同名選手が複数いるので登録先を選んでね。':'登録先と年月を確認してね。'),id}))return false;
  setMode('db');$('form').scrollIntoView({behavior:'smooth',block:'start'});return true;
 }
 window.importDbSnapshot=receive;
@@ -2591,6 +2738,11 @@ function setup(){
 }
 window.fm24ScoutSchema=()=>({groups:JSON.parse(JSON.stringify(groups)),positions:{...positions},parse:snapshotFrom,clean:cleanRecord});
 window.refreshSquadDB=()=>{renderAll();};
+window.fm24NameIndex=()=>{
+ if(loadFailed)throw Error('選手データベースの保存記録が読み込めないよ。');
+ if(localStorage.getItem(key)!==storedRaw)throw Error('別タブで選手データが変更されたよ。ページを再読み込みしてね。');
+ return players.map(p=>{const r=last(p);return {id:p.id,name:p.name,age:r.age,pos:r.pos,team:teams[r.team]||'',ca:r.values.ca??null,year:r.year,month:r.month};});
+};
 window.fm24LoanHistory=()=>{
  if(loadFailed)throw Error('選手データベースの保存記録が読み込めないよ。');
  if(localStorage.getItem(key)!==storedRaw)throw Error('別タブで選手データが変更されたよ。ページを再読み込みしてね。');
