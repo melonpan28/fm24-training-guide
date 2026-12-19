@@ -81,7 +81,7 @@
 
 .o-name-preview{margin:8px 0}.o-name-preview img:not([hidden]){display:block;width:100%;max-width:440px;max-height:96px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#142238;padding:4px}.o-name-candidates{display:flex;flex-wrap:wrap;gap:6px}.o-name-choice{padding:8px 10px!important;border:1px solid #b79b58;border-radius:8px;background:#23364b;color:#ffe39a;font-size:13px;text-align:left;overflow-wrap:anywhere;min-height:42px}.o-name-matches{display:flex;flex-direction:column;gap:6px}.o-name-match{text-align:left;padding:10px 12px!important;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;border-radius:8px;border:1px solid var(--line);background:#14273c;color:#dbeaf3}.o-name-match strong{display:block;font-size:14px}.o-name-match small{display:block;font-size:11px;color:#a4bbce;line-height:1.5;margin-top:4px}.o-name-match.o-name-selected{border:2px solid #57d9a6;background:#163f35}.o-name-matches .o-mini{align-self:flex-start}.o-name-choice:disabled,.o-name-match:disabled{opacity:.5}
 
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.8｜GKの写真認識・データ連携</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.8 · GK写真読み取り・基本プロフィール・記録年月の編集</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.9｜スカッド・育成・レンタル連携</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.9 · スカッド・若手育成・レンタル先評価の連携</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -474,7 +474,7 @@
   </div>
   <div id="b-detail-body"></div>
   <div class="db-actions"><button type="button" class="secondary" id="b-detail-add">＋ 次の記録を追加</button><button type="button" class="secondary" id="b-detail-edit">情報・年月を編集</button></div>
-  <div class="db-actions"><button type="button" class="secondary" id="b-detail-role">役割適性診断へ</button><button type="button" class="secondary" id="b-detail-track">レンタル追跡</button><button type="button" class="secondary" id="b-detail-delete">表示中の記録を削除</button></div>
+  <div class="db-actions"><button type="button" class="secondary" id="b-detail-role">役割適性診断へ</button><button type="button" class="secondary" id="b-detail-youth">若手育成診断へ</button><button type="button" class="secondary" id="b-detail-loan">レンタル先評価へ</button><button type="button" class="secondary" id="b-detail-track">レンタル追跡</button><button type="button" class="secondary" id="b-detail-delete">表示中の記録を削除</button></div>
  </div>
  <div class="card db-card">
   <div class="y-title">ポジション別戦力ランキング</div>
@@ -623,7 +623,7 @@
   <p class="desc" id="o-name-match-status"></p><div id="o-name-matches" class="o-name-matches"></div>
   <div class="formgrid y-gap">
    <label class="field">年齢<input id="o-age" type="number" min="14" max="55" step="1" inputmode="numeric" placeholder="任意"></label>
-   <label class="field">ポジション<select id="o-pos"><option value="">未指定</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option>AM</option><option>WG／IF</option><option>ST</option></select></label>
+   <label class="field">ポジション<select id="o-pos"><option value="">未指定</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option value="WM">WM（サイドMF）</option><option>AM</option><option>WG／IF</option><option>ST</option></select></label>
    <label class="field">ゲーム内の年<input id="o-year" type="number" min="2023" max="9999" inputmode="numeric" placeholder="任意"></label>
    <label class="field">月<select id="o-month"><option value="">未指定</option></select></label>
   </div>
@@ -667,13 +667,13 @@
  <form id="loan-form" novalidate>
   <div class="card loan-card">
    <div class="y-title">選手情報</div>
-   <label class="field">若手育成診断の保存済み選手<select id="loan-player"><option value="">手動入力</option></select></label>
-   <button type="button" class="secondary" id="loan-reload" hidden>選択選手の最新記録を反映</button>
+   <label class="field">スカッド・育成履歴から選択<select id="loan-player"><option value="">手動入力</option></select></label>
+   <div id="loan-date-wrap" hidden><label class="field y-gap">記録年月<select id="loan-date"></select></label></div><button type="button" class="secondary" id="loan-reload" hidden>選択した記録を再反映</button>
    <p id="loan-player-msg" class="desc loan-note" aria-live="polite"></p>
    <label class="field y-gap">選手名（任意）<input id="loan-name" maxlength="100" placeholder="例：Marques"></label>
    <div class="formgrid y-gap">
     <label class="field">年齢<input id="loan-age" type="number" min="14" max="45" step="1" inputmode="numeric" placeholder="19"></label>
-    <label class="field">ポジション<select id="loan-pos"><option value="">任意</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option>AM</option><option>WG／IF</option><option>ST</option><option>複数・その他</option></select></label>
+    <label class="field">ポジション<select id="loan-pos"><option value="">任意</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option value="WM">WM（サイドMF）</option><option>AM</option><option>WG／IF</option><option>ST</option><option>複数・その他</option></select></label>
     <label class="field">現在の能力 CA（任意）<input id="loan-ca" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="115"></label>
     <label class="field">潜在的能力 PA（任意）<input id="loan-pa" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="170"></label>
     <label class="field">順応性（任意）<input id="loan-adapt" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="15"></label>
@@ -732,7 +732,14 @@
  <h2 class="y-heading">🌱 若手選手の育成方針診断</h2>
  <p class="desc">14〜26歳の選手向け。成長・出場機会・育成環境から、次の半年の方針を考えよう。</p>
  <div class="card y-card">
-  <div class="y-title">保存済みの選手 <span id="y-count" class="hint"></span></div>
+  <div class="y-title">スカッドから選手を選択</div>
+  <label class="field">登録済み選手<select id="y-squad-player"><option value="">選手を選択</option></select></label>
+  <div id="y-squad-date-wrap" hidden><label class="field y-gap">記録年月<select id="y-squad-date"></select></label></div>
+  <button type="button" class="secondary" id="y-squad-apply" disabled>選択した記録を診断に反映</button>
+  <p id="y-squad-msg" class="desc y-note" role="status">スカッドの最新・過去の記録を読み込めるよ。</p>
+ </div>
+ <div class="card y-card">
+  <div class="y-title">保存済みの育成診断 <span id="y-count" class="hint"></span></div>
   <label class="field">選手を呼び出す<select id="y-load"><option value="">新規選手</option></select></label>
   <div id="y-saved-tools" hidden>
    <label class="field">記録した時期<select id="y-history"></select></label>
@@ -755,7 +762,7 @@
   <label class="field">選手名（診断のみなら空欄可）<input id="y-name" maxlength="100" placeholder="例：Marques"></label>
   <div class="formgrid y-gap">
    <label class="field">年齢<input id="y-age" type="number" inputmode="numeric" min="14" max="26" step="1" placeholder="19"></label>
-   <label class="field">ポジション<select id="y-pos"><option value="">未指定</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option>AM</option><option>WG／IF</option><option>ST</option></select></label>
+   <label class="field">ポジション<select id="y-pos"><option value="">未指定</option><option>GK</option><option>CB</option><option>SB／WB</option><option>DM</option><option>CM</option><option value="WM">WM（サイドMF）</option><option>AM</option><option>WG／IF</option><option>ST</option></select></label>
    <label class="field">ゲーム内の年（保存用）<input id="y-year" type="number" inputmode="numeric" min="2023" max="9999" step="1" placeholder="2032"></label>
    <label class="field">月<select id="y-month"><option value="">選択</option></select></label>
   </div>
@@ -782,7 +789,7 @@
    <p class="desc y-note">星はスタッフやチーム戦力に左右される相対評価。CA換算や成長量の判定はしないよ。</p>
   </div>
   <div class="sectiontitle">出場機会・所属</div>
-  <label class="field">現在の所属<select id="y-team"><option value="top">自クラブ・トップチーム</option><option value="youth">自クラブ・ユース／Bチーム</option><option value="loan">レンタル先</option></select></label>
+  <label class="field">現在の所属<select id="y-team"><option value="top">自クラブ・トップチーム</option><option value="youth">自クラブ・ユース／Bチーム</option><option value="loan">レンタル先</option><option value="">未指定・その他</option></select></label>
   <label class="field y-gap">自クラブのトップで今後見込める出場機会<select id="y-chance"><option value="">不明</option><option value="regular">先発レギュラー以上</option><option value="rotation">ローテーション</option><option value="low">途中出場中心・少ない</option><option value="none">ほとんどない</option></select></label>
   <label class="field y-gap">現在の所属先での実際の起用<select id="y-actual"><option value="">不明</option><option value="regular">先発レギュラー以上</option><option value="rotation">ローテーション</option><option value="low">途中出場中心・少ない</option><option value="none">ほとんどない</option></select></label>
   <div id="y-detail-fields" hidden>
@@ -940,10 +947,12 @@ function setMode(mode){
  if(mode==='tactic'&&window.refreshTactic)window.refreshTactic();
  if(mode==='db'&&window.refreshSquadDB)window.refreshSquadDB();
  if(mode==='loan'&&window.refreshLoanPlayers)window.refreshLoanPlayers();
+ if(mode==='youth'&&window.refreshYouthSquad)window.refreshYouthSquad();
  if(mode==='library')renderLibrary();
  if(mode==='week'&&!document.getElementById('week-output').innerHTML)buildWeek();
 }
 
+window.fm24NavigatePanel=setMode;
 const posSelect=document.getElementById('pselect');
 data.forEach((d,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=d.p;posSelect.appendChild(op)});
 posSelect.value='5';
@@ -1345,7 +1354,7 @@ const card=(heading,html,c='')=>'<section class="y-result '+c+'">'+title(heading
 const metric=(label,val)=>'<div class="metric"><small>'+txt(label)+'</small><strong>'+txt(val)+'</strong></div>';
 const bar=p=>'<div class="y-bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>';
 const roleText={'':'不明',regular:'先発レギュラー以上',rotation:'ローテーション',low:'出場が少ない',none:'ほぼ出場なし'};
-const teamText={top:'自クラブ・トップ',youth:'自クラブ・ユース／B',loan:'レンタル先'};
+const teamText={'':'不明',top:'自クラブ・トップ',youth:'自クラブ・ユース／B',loan:'レンタル先'};
 for(const [group,defs] of Object.entries(attrGroups)){
  for(const [id,label] of defs){
   const l=document.createElement('label');l.className='field';l.textContent=label;
@@ -1464,7 +1473,7 @@ function stamp(v){return v.year+'年'+v.month+'月';}
 function notify(s){$('storage-msg').textContent=s;}
 function writeStore(next){try{localStorage.setItem(key,JSON.stringify(next));players=next;storageOK=true;return true;}catch(e){storageOK=false;notify('端末内への保存に失敗したよ。ブラウザの保存設定と空き容量を確認してね。既存記録は変更していないよ。');return false;}}
 const selectOptions={
- pos:['','GK','CB','SB／WB','DM','CM','AM','WG／IF','ST'],team:['top','youth','loan'],chance:Object.keys(roleText),actual:Object.keys(roleText),injury:['','ok','often','rehab'],facility:['','high','middle','low'],level:['','fit','easy','hard'],country:['','home','abroad']
+ pos:['','GK','CB','SB／WB','DM','CM','WM','AM','WG／IF','ST'],team:['','top','youth','loan'],chance:Object.keys(roleText),actual:Object.keys(roleText),injury:['','ok','often','rehab'],facility:['','high','middle','low'],level:['','fit','easy','hard'],country:['','home','abroad']
 };
 function validateBackup(data){
  if(!Array.isArray(data)||data.length>2000)throw Error('選手一覧が不正です。');
@@ -1500,12 +1509,12 @@ function updateHistory(){
  }
 }
 function loadRecord(r){linkedPrior=null;$('form').reset();for(const id of fieldIds)$(id).value=r[id];if(r.period&&!Array.from($('period').options).some(o=>o.value===r.period))$('period').add(new Option(r.period+'か月（記録間隔）',r.period));$('period').value=r.period;setMode(r.mode);setAbility(r.ability);clearResult();}
-function reset(){linkedPrior=null;activeId=null;$('form').reset();setMode('simple');setAbility('ca');updatePicker();clearResult();notify('新規入力モード。');}
+function reset(){if($('squad-player')){$('squad-player').value='';refreshSquadDates();}linkedPrior=null;activeId=null;$('form').reset();setMode('simple');setAbility('ca');updatePicker();clearResult();notify('新規入力モード。');}
 $('simple').onclick=()=>setMode('simple');$('full').onclick=()=>setMode('full');$('ca-mode').onclick=()=>setAbility('ca');$('star-mode').onclick=()=>setAbility('star');
 $('form').addEventListener('submit',e=>{e.preventDefault();const v=check();if(v){render(v);$('results').scrollIntoView({behavior:'smooth',block:'start'});}});
 $('form').addEventListener('input',clearResult);$('form').addEventListener('change',clearResult);
 $('reset').onclick=reset;
-$('load').onchange=()=>{activeId=$('load').value||null;updateHistory();const p=getPlayer();if(p){loadRecord(p.records.at(-1));notify(p.name+'の最新記録を読み込んだよ。');}else reset();};
+$('load').onchange=()=>{if($('squad-player')){$('squad-player').value='';refreshSquadDates();}activeId=$('load').value||null;updateHistory();const p=getPlayer();if(p){loadRecord(p.records.at(-1));notify(p.name+'の最新記録を読み込んだよ。');}else reset();};
 $('open').onclick=()=>{const p=getPlayer(),r=p?.records.find(x=>String(dateKey(x))===$('history').value);if(r){loadRecord(r);notify(stamp(r)+'の記録を読み込んだよ。');}};
 $('next').onclick=()=>{
  const p=getPlayer();if(!p)return;
@@ -1546,6 +1555,58 @@ $('delete').onclick=()=>{const p=getPlayer();if(p&&confirm(p.name+'の全記録�
 $('export').onclick=()=>{if(!players.length){notify('保存済み選手がまだいないよ。');return;}try{const blob=new Blob([JSON.stringify({format:'fm24-youth-v1',players},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fm24-youth-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notify('バックアップファイルを作成したよ。ファイルアプリ等に保存してね。');}catch(e){notify('バックアップを作成できなかったよ。');}};
 $('import-btn').onclick=()=>$('import').click();
 $('import').onchange=async()=>{const f=$('import').files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('ファイルが大きすぎます。');const data=JSON.parse(await f.text());if(data.format!=='fm24-youth-v1')throw Error('対応するバックアップではありません。');const next=validateBackup(data.players);if(!confirm('現在の記録 '+players.length+'人分を、バックアップ '+next.length+'人分に置き換える？ 復元前に必要なバックアップを保存してね。'))return;if(writeStore(next)){reset();notify('バックアップから '+next.length+'人分を復元したよ。');}}catch(e){notify('復元できなかったよ：'+e.message);}finally{$('import').value='';}};
+// Read-only copy of a selected squad snapshot; no storage write occurs here.
+let squadPlayers=[];
+function refreshYouthSquad(){
+ const sel=$('squad-player'),selected=sel.value,previousDate=$('squad-date').value;
+ sel.replaceChildren(new Option('選手を選択',''));
+ try{
+  squadPlayers=window.fm24LoanHistory?.()||[];
+  squadPlayers.slice().sort((a,b)=>a.name.localeCompare(b.name,'ja')).forEach(p=>{
+   const r=p.records.at(-1);
+   sel.add(new Option(p.name+' ｜ '+(r.age==null?'年齢不明':r.age+'歳')+' ｜ '+stamp(r),p.id));
+  });
+  sel.value=squadPlayers.some(p=>p.id===selected)?selected:'';
+  $('squad-msg').textContent=squadPlayers.length?'スカッドの記録を診断に反映できるよ。':'スカッドに登録された選手はいないよ。手動入力もできるよ。';
+ }catch(e){squadPlayers=[];$('squad-msg').textContent=e.message||'スカッドを読み込めなかったよ。';}
+ refreshSquadDates(previousDate);
+}
+function refreshSquadDates(preferred=''){
+ const p=squadPlayers.find(p=>p.id===$('squad-player').value),sel=$('squad-date');
+ sel.replaceChildren();
+ if(p){
+  [...p.records].reverse().forEach(r=>sel.add(new Option(stamp(r)+' ｜ '+(r.age==null?'年齢不明':r.age+'歳')+' ｜ CA '+(r.values.ca??'—'),String(dateKey(r)))));
+  sel.value=p.records.some(r=>String(dateKey(r))===String(preferred))?String(preferred):String(dateKey(p.records.at(-1)));
+ }
+ $('squad-date-wrap').hidden=!p;$('squad-apply').disabled=!p;
+}
+function loadSquadRecord(){
+ // Re-read data at the moment of import, to avoid using edits from an old tab.
+ const id=$('squad-player').value,date=$('squad-date').value;
+ refreshYouthSquad();
+ const p=squadPlayers.find(p=>p.id===id),r=p?.records.find(r=>String(dateKey(r))===date);
+ if(!r){$('squad-msg').textContent='選択した記録が見つからないよ。選び直してね。';return false;}
+ if(r.age!=null&&!int(r.age,14,26)){$('squad-msg').textContent='この記録は若手診断の対象年齢（14〜26歳）を外れているよ。別の記録を選んでね。';return false;}
+ if(($('name').value||$('age').value||$('ca').value||$('cs').value)&&!confirm('現在の診断入力を、選択したスカッド記録で置き換える？ 保存済みの記録は変更しないよ。'))return false;
+ const v={mode:'full',ability:'ca'};
+ for(const k of fieldIds)v[k]='';
+ Object.assign(v,{name:p.name,age:String(r.age??''),pos:({SB:'SB／WB',WB:'SB／WB',WG:'WG／IF'})[r.pos]||r.pos|| (r.type==='gk'?'GK':''),year:String(r.year),month:String(r.month),team:['top','youth','loan'].includes(r.team)?r.team:'',chance:r.chance||'',actual:r.actual||'',injury:r.injury||''});
+ for(const k of ['ca','pa',...attrDefs.map(x=>x[0])])v[k]=String(r.values[k]??'');
+ const prev=p.records.filter(x=>dateKey(x)<dateKey(r)&&int(x.values.ca,1,200)).at(-1);
+ if(v.ca&&prev&&dateKey(r)-dateKey(prev)<=120){v.old=String(prev.values.ca);v.period=String(dateKey(r)-dateKey(prev));}
+ activeId=null;updatePicker();loadRecord(v);
+ if(v.old)linkedPrior=prev;
+ $('squad-msg').textContent=p.name+'・'+stamp(r)+'を反映したよ。'+(v.old?' 前回CA '+v.old+'（'+v.period+'か月前）も反映。':' 比較できる前回CAは未入力。')+(v.age?'':' 年齢を入力してね。')+(v.ca?'':' CAを入力するか星評価に切り替えてね。')+' 未登録の項目は空欄だよ。';
+ notify('スカッドから読み込み中。診断の入力は編集可能で、スカッドの元データには反映されないよ。');
+ $('form').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+$('squad-player').onchange=()=>refreshSquadDates();
+$('squad-apply').onclick=loadSquadRecord;
+window.refreshYouthSquad=refreshYouthSquad;
+window.fm24OpenYouthFromSquad=(id,date)=>{setModeForYouth();$('squad-player').value=id;refreshSquadDates(date);return loadSquadRecord();};
+function setModeForYouth(){// The outer page's mode switch differs from this module's diagnosis mode.
+ window.fm24NavigatePanel('youth');
+}
 updatePicker();
 })();
 
@@ -1687,35 +1748,55 @@ function addOffer(){
  };
  container.append(el);updateCount();clearResult();
 }
+const monthKey=r=>Number(r.year)*12+Number(r.month)-1;
+function recordsOf(p){return p.records.filter(r=>r&&integer(number(r.year),2023,9999)&&integer(number(r.month),1,12)).slice().sort((a,b)=>monthKey(b)-monthKey(a));}
 function refreshPlayers(){
- const sel=$('player'),selected=sel.value;
+ const sel=$('player'),selected=sel.value,previousDate=$('date').value;
  sel.replaceChildren(new Option('手動入力',''));
+ let squad=[],legacy=[],errors=[];
+ try{squad=(window.fm24LoanHistory?.()||[]).map(p=>({...p,source:'squad',optionId:'squad:'+p.id}));}catch(e){errors.push(e.message||'スカッドを読み込めなかったよ。');}
  try{
   const data=JSON.parse(localStorage.getItem('fm24-youth-records-v1')||'[]');
   if(!Array.isArray(data))throw Error();
-  savedPlayers=data.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.records)&&p.records.length);
-  savedPlayers.slice().sort((a,b)=>a.name.localeCompare(b.name,'ja')).forEach(p=>sel.add(new Option(p.name,p.id)));
-  sel.value=savedPlayers.some(p=>p.id===selected)?selected:'';
-  $('player-msg').textContent=savedPlayers.length?savedPlayers.length+'人の保存済み選手から選択できるよ。':'保存済み選手はまだいないよ。手動入力も可能。';
- }catch(e){savedPlayers=[];$('player-msg').textContent='保存データを読み込めなかったよ。手動入力で比較できるよ。';}
- $('reload').hidden=!sel.value;
+  legacy=data.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.records)&&p.records.length).map(p=>({...p,source:'youth',optionId:'youth:'+p.id}));
+ }catch(e){errors.push('育成履歴を読み込めなかったよ。');}
+ savedPlayers=[...squad,...legacy];
+ for(const group of [squad,legacy])group.slice().sort((a,b)=>a.name.localeCompare(b.name,'ja')).forEach(p=>{
+  const r=recordsOf(p)[0];sel.add(new Option((p.source==='squad'?'【スカッド】':'【育成履歴】')+p.name+(r?' ｜ '+(r.age==null||r.age===''?'年齢不明':r.age+'歳')+' ｜ '+r.year+'年'+r.month+'月':''),p.optionId));
+ });
+ sel.value=savedPlayers.some(p=>p.optionId===selected)?selected:'';
+ $('player-msg').textContent='スカッド '+squad.length+'人・育成履歴 '+legacy.length+'人。'+(errors.length?' '+errors.join(' '):' 手動入力もできるよ。');
+ refreshLoanDates(previousDate);
+}
+function refreshLoanDates(preferred=''){
+ const p=savedPlayers.find(p=>p.optionId===$('player').value),sel=$('date');
+ sel.replaceChildren();
+ const records=p?recordsOf(p):[];
+ for(const r of records)sel.add(new Option(r.year+'年'+r.month+'月 ｜ '+(r.age==null||r.age===''?'年齢不明':r.age+'歳')+' ｜ CA '+((p.source==='squad'?r.values.ca:r.ability==='ca'?r.ca:null)??'—'),String(monthKey(r))));
+ if(records.length)sel.value=records.some(r=>String(monthKey(r))===String(preferred))?String(preferred):String(monthKey(records[0]));
+ $('date-wrap').hidden=!p;$('reload').hidden=!p;
 }
 function loadSelected(){
- const id=$('player').value,p=savedPlayers.find(p=>p.id===id);
- $('reload').hidden=!p;
- if(!p){$('player-msg').textContent='手動入力モード。';return;}
- const records=p.records.filter(r=>r&&integer(number(r.year),2023,9999)&&integer(number(r.month),1,12)).slice().sort((a,b)=>(Number(b.year)*12+Number(b.month))-(Number(a.year)*12+Number(a.month)));
- if(!records.length){$('player-msg').textContent='最新の記録を読み込めなかったよ。';return;}
- const r=records[0];
- $('name').value=p.name;$('age').value=integer(number(r.age),14,45)?r.age:'';$('pos').value=r.pos||'';
- $('ca').value=r.ability==='ca'&&integer(number(r.ca),1,200)?r.ca:'';
- $('pa').value=r.ability==='ca'&&integer(number(r.pa),1,200)?r.pa:'';
- $('adapt').value=integer(number(r.adapt),1,20)?r.adapt:'';
- $('player-msg').textContent=r.year+'年'+r.month+'月の最新記録を反映したよ。現在の能力や年齢が違う場合は修正してね。';
- clearResult();
+ const id=$('player').value,date=$('date').value;
+ if(!id){$('player-msg').textContent='手動入力モード。';return false;}
+ refreshPlayers();
+ const p=savedPlayers.find(p=>p.optionId===id),r=p&&recordsOf(p).find(r=>String(monthKey(r))===date);
+ if(!r){$('player-msg').textContent='選択した記録を読み込めなかったよ。選び直してね。';return false;}
+ const s=p.source==='squad',values=s?r.values:r;
+ $('name').value=p.name;$('age').value=integer(number(r.age),14,45)?String(r.age):'';
+ $('pos').value=({SB:'SB／WB',WB:'SB／WB',WG:'WG／IF'})[r.pos]||r.pos||(r.type==='gk'?'GK':'');
+ $('ca').value=(s||r.ability==='ca')&&integer(number(values.ca),1,200)?String(values.ca):'';
+ $('pa').value=(s||r.ability==='ca')&&integer(number(values.pa),1,200)?String(values.pa):'';
+ $('adapt').value=integer(number(values.adapt),1,20)?String(values.adapt):'';
+ // Nationality is not the country of the club. Default to the user's German club only for known own-club records.
+ if(s)$('home').value=['top','youth'].includes(r.team)?'DE':'other';
+ $('player-msg').textContent=(s?'スカッド':'育成履歴')+'の'+r.year+'年'+r.month+'月を反映したよ。'+($('age').value?'':' 年齢を確認してね。')+' 所属クラブの国と候補条件も確認してね。';
+ clearResult();return true;
 }
-$('player').onchange=loadSelected;
-$('reload').onclick=()=>{refreshPlayers();loadSelected();};
+$('player').onchange=()=>{refreshLoanDates();loadSelected();};
+$('date').onchange=loadSelected;
+$('reload').onclick=loadSelected;
+window.fm24OpenLoanFromSquad=(id,date)=>{window.fm24NavigatePanel('loan');$('player').value='squad:'+id;refreshLoanDates(date);const ok=loadSelected();if(ok)$('form').scrollIntoView({behavior:'smooth',block:'start'});return ok;};
 $('add').onclick=addOffer;
 $('form').addEventListener('input',clearResult);$('form').addEventListener('change',clearResult);
 $('form').addEventListener('submit',e=>{
@@ -2878,6 +2959,8 @@ function setup(){
  $('compare-date').onchange=()=>{const p=find(detailId);if(p)detail(p,$('detail-date').value,$('compare-date').value);};
  $('detail-add').onclick=()=>{try{const {p}=currentDetail();newForm({name:p.name,id:p.id,source:'同じ選手の別時点の記録。今の年月と数値を入力してね。前回の値はコピーしていないよ。'});}catch(e){status(e.message);}};
  $('detail-edit').onclick=()=>{try{const {p,r}=currentDetail();newForm({name:p.name,id:p.id,record:r,edit:true,source:stamp(r)+' の記録を編集。年・月も変更できるよ。空欄はその記録から削除されるよ。'});}catch(e){status(e.message);}};
+ $('detail-youth').onclick=()=>{try{const {p,r}=currentDetail();window.fm24OpenYouthFromSquad(p.id,monthKey(r));}catch(e){status(e.message);}};
+ $('detail-loan').onclick=()=>{try{const {p,r}=currentDetail();window.fm24OpenLoanFromSquad(p.id,monthKey(r));}catch(e){status(e.message);}};
  $('detail-track').onclick=()=>{try{const {p}=currentDetail();window.fm24OpenLoanTracking(p.id);}catch(e){status(e.message);}};
  $('detail-role').onclick=()=>{try{const {p,r}=currentDetail();if(!window.importRoleSnapshot)throw Error('役割診断が準備できていないよ。');if(!window.importRoleSnapshot(roleInput(p,r)))return;}catch(e){status(e.message);$('msg').scrollIntoView({behavior:'smooth',block:'center'});}};
  $('detail-delete').onclick=()=>{try{const {p,r}=currentDetail();if(!permitDraft()||!confirm(p.name+' の '+stamp(r)+' の記録を削除する？'+(p.records.length===1?' 最後の記録なので選手も一覧から削除されるよ。':'')))return;const keep=p.records.filter(x=>monthKey(x)!==monthKey(r)),next=keep.length?players.map(x=>x.id===p.id?{...x,records:keep}:x):players.filter(x=>x.id!==p.id);persist(next);closeForm();renderAll();if(keep.length)detail(find(p.id));else{$('detail').hidden=true;detailId=null;}status('記録を削除したよ。');}catch(e){status(e.message);}};
