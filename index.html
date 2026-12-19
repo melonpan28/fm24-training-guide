@@ -81,7 +81,7 @@
 
 .o-name-preview{margin:8px 0}.o-name-preview img:not([hidden]){display:block;width:100%;max-width:440px;max-height:96px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#142238;padding:4px}.o-name-candidates{display:flex;flex-wrap:wrap;gap:6px}.o-name-choice{padding:8px 10px!important;border:1px solid #b79b58;border-radius:8px;background:#23364b;color:#ffe39a;font-size:13px;text-align:left;overflow-wrap:anywhere;min-height:42px}.o-name-matches{display:flex;flex-direction:column;gap:6px}.o-name-match{text-align:left;padding:10px 12px!important;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;border-radius:8px;border:1px solid var(--line);background:#14273c;color:#dbeaf3}.o-name-match strong{display:block;font-size:14px}.o-name-match small{display:block;font-size:11px;color:#a4bbce;line-height:1.5;margin-top:4px}.o-name-match.o-name-selected{border:2px solid #57d9a6;background:#163f35}.o-name-matches .o-mini{align-self:flex-start}.o-name-choice:disabled,.o-name-match:disabled{opacity:.5}
 
-</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.6｜選手名の写真認識・登録名照合</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.7 · 基本プロフィール・記録年月の編集</p></header>
+</style></head><body><main class="wrap"><header><div class="eyebrow">FOOTBALL MANAGER 2024 · 育成メモ</div><div style="display:inline-block;margin:6px 0;padding:3px 9px;background:#145244;border-radius:20px;font-size:12px;font-weight:800;color:#b7ffdf">VERSION 7.8｜GKの写真認識・データ連携</div><h1>⚽ FM24監督アシスタント<br>育成・週間練習</h1><p class="desc">早見表・個別診断・練習図鑑・週間練習・若手育成診断・レンタル先評価・写真読み取り・役割適性診断・選手データベース・戦術診断・補強シミュレーション・レンタル追跡・対戦相手分析をまとめた監督用ツール。</p><p class="desc" style="color:#52e2b0;font-weight:800;margin-top:10px">● V7.8 · GK写真読み取り・基本プロフィール・記録年月の編集</p></header>
 <div class="modebar" role="tablist" aria-label="機能切り替え">
 <button class="mode" id="mode-guide" type="button" aria-selected="true" onclick="setMode('guide')">📋 早見表</button>
 <button class="mode" id="mode-diagnose" type="button" aria-selected="false" onclick="setMode('diagnose')">🧪 個別診断</button>
@@ -532,7 +532,7 @@
   </details>
   <div class="sectiontitle">2. 能力値（1〜20）</div>
   <p class="desc" id="r-count"></p>
-  <p class="desc y-gap">未入力は不明。能力値が全部そろった役割だけ順位を付け、足りない役割は点数範囲を表示するよ。GK専用能力の写真認識はまだ未対応なので手入力してね。</p>
+  <p class="desc y-gap">未入力は不明。能力値が全部そろった役割だけ順位を付け、足りない役割は点数範囲を表示するよ。GK専用能力も写真から転記できるよ。</p>
   <div id="r-fields"></div>
   <div class="o-check"><label><input type="checkbox" id="r-confirm">入力した能力値を確認した</label></div>
   <label class="field y-gap">重要能力を伸ばす目標値<select id="r-target"><option value="10">10（初期育成）</option><option value="12" selected>12（育成目安）</option><option value="14">14（高めの目安）</option><option value="16">16（高水準）</option></select></label>
@@ -581,7 +581,7 @@
  <p class="desc">FM24の選手画面を写真から入力。1枚を1時点の記録として扱い、読み取った候補を確認してから使うよ。</p>
  <div class="card o-card">
   <div class="y-title">1. 写真を選ぶ</div>
-  <label class="field">写真の種類<select id="o-layout"><option value="hidden">隠しステータスあり（能力値＋CA・PA）</option><option value="normal">通常画面（能力値のみ）</option><option value="manual">手動入力・テキスト貼り付け</option></select></label>
+  <label class="field">写真の種類<select id="o-layout"><option value="hidden">隠しステータスあり（能力値＋CA・PA）</option><option value="normal">通常画面（能力値のみ）</option><option value="gk-hidden">GK｜隠しステータスあり</option><option value="gk-normal">GK｜通常画面</option><option value="manual">手動入力・テキスト貼り付け</option></select></label>
   <label class="field y-gap">写真・スクリーンショット<input id="o-file" type="file" accept="image/*"></label>
   <p class="desc y-gap">ようすけのスキンの写真を元に初期位置を設定。写真は端末内で処理するよ。認識機能の初回起動にはネット接続が必要。</p>
   <div id="o-preview-wrap" hidden>
@@ -617,7 +617,7 @@
  </div>
  <div class="card o-card" id="o-review">
   <div class="y-title">2. 選手情報と数値を確認</div>
-  <p class="desc">名前は写真から認識した候補を確認・修正できるよ。年齢・撮影時期・ポジションは手入力。空欄は不明として扱うよ。</p>
+  <p class="desc">名前は写真から認識した候補を確認・修正できるよ。年齢・撮影時期・フィールド選手のポジションは手入力。GKの種類を選ぶとGKに設定されるよ。空欄は不明として扱うよ。</p>
   <label class="field y-gap">選手名<input id="o-name" maxlength="100" placeholder="例：IVAN LUDWIG"></label>
   <div class="o-name-preview"><img id="o-name-crop" alt="切り抜いた名前欄" hidden><p class="desc" id="o-name-status" role="status"></p><div id="o-name-candidates" class="o-name-candidates"></div></div>
   <p class="desc" id="o-name-match-status"></p><div id="o-name-matches" class="o-name-matches"></div>
@@ -656,7 +656,7 @@
   <button type="button" class="primary" id="o-scout" style="margin-top:8px">確認済みの値をスカウト候補へ</button>
   <button type="button" class="secondary" id="o-save">確認済みデータを保存（JSON）</button>
   <button type="button" class="secondary" id="o-new">新しい選手・写真へ</button>
-  <p class="desc y-gap">診断へはCA・PA、意志の強さ、対応する隠し能力などを転記。全能力はJSONで保存できるよ。写真や未確認の結果は自動保存しないよ。GK専用能力の自動読み取りは未対応。</p>
+  <p class="desc y-gap">診断へはCA・PA、意志の強さ、対応する隠し能力などを転記。全能力はJSONで保存できるよ。写真や未確認の結果は自動保存しないよ。GKの13項目も読み取り可能。写真の種類でGKを選んでね。パンチング・奇抜さ・飛び出しは傾向値だよ。</p>
  </div>
 </section>
 
@@ -1737,21 +1737,26 @@ const groups=[
  {id:'h2',name:'隠し能力・中段',items:[d('big','重要な試合',20,'big'),d('vers','万能性'),d('pro','プロらしさ',20,'pro'),d('sport','フェアプレイ精神'),d('temper','気まぐれ',20,'temper')]},
  {id:'h3',name:'隠し能力・下段',items:[d('dirty','狡猾さ'),d('prone','故障頻発性',20,'prone'),d('contro','論争好き')]},
  {id:'tech',name:'テクニカル',items:[d('cross','クロス'),d('corner','コーナーキック'),d('tackle','タックル'),d('technique','テクニック'),d('dribble','ドリブル'),d('pass','パス'),d('touch','ファーストタッチ'),d('fk','フリーキック'),d('head','ヘディング'),d('pen','ペナルティキック'),d('mark','マーキング'),d('longshot','ロングシュート'),d('throw','ロングスロー'),d('finish','決定力')]},
+ {id:'goal',name:'ゴール守備（GK専用）',items:[d('gk_one','1対1'),d('gk_kick','キック'),d('gk_communication','コミュニケーション'),d('gk_throw','スローイング'),d('gk_punching','パンチング（傾向）'),d('gk_handling','ハンドリング'),d('gk_eccentricity','奇抜さ'),d('gk_aerial','空中戦での高さ'),d('gk_command','支配力'),d('gk_reflex','反射神経'),d('gk_rushing','飛び出し（傾向）')]},
  {id:'mental',name:'メンタル',items:[d('off','オフザボール'),d('teamwork','チームワーク'),d('positioning','ポジショニング'),d('lead','リーダーシップ'),d('det','意志の強さ',20,'det'),d('work','運動量'),d('vision','視野'),d('concentration','集中力'),d('aggression','積極性'),d('flair','直観力'),d('brave','度胸'),d('decision','判断力'),d('anticipation','予測力'),d('composure','冷静さ')]},
  {id:'physical',name:'フィジカル',items:[d('jump','ジャンプ力'),d('stamina','スタミナ'),d('pace','スピード'),d('balance','バランス'),d('accel','加速力'),d('natural','基礎体力'),d('strength','強靭さ'),d('agility','俊敏性')]}
 ];
 const fields=groups.flatMap(g=>g.items);
 const byId=Object.fromEntries(fields.map(f=>[f.id,f]));
 const src=document.createElement('canvas'),ctx=src.getContext('2d',{willReadFrequently:true});
+const isGK=l=>typeof l==='string'&&l.startsWith('gk-');
+const gkOrder=['gk_one','gk_kick','gk_communication','gk_throw','pass','gk_punching','gk_handling','touch','gk_eccentricity','gk_aerial','gk_command','gk_reflex','gk_rushing'];
+function scanGroups(l){return groups.filter(g=>isGK(l)?g.id!=='tech':g.id!=='goal').map(g=>g.id==='goal'?{...g,items:gkOrder.map(id=>byId[id])}:g);}
+function activeFields(l){return scanGroups(l).flatMap(g=>g.items);}
 let imageReady=false,boxes={},layout='hidden',target='first',running=false,stop=false,generation=0,loadToken=0,scriptPromise=null,workerRef=null,reviewOnly=false;
 const ui={},preset=(w,h,x1,y1,x2,y2,bw,bh,align='center')=>({a:[x1/w,y1/h],b:[x2/w,y2/h],w:bw/w,h:bh/h,align});
 // Name-band detection is separate from numeric OCR and never changes the chosen identity on its own.
 let nameBox=null,nameCorner='first',nameOptions=[],nameMatchId='',nameMatchName='',nameStamp='',nameScanDone=false;
-const nameDefault=l=>l==='manual'?null:l==='normal'?{x:.027,y:.246,w:.409,h:.03,detected:false}:{x:.026,y:.226,w:.305,h:.034,detected:false};
+const nameDefault=l=>l==='manual'?null:l==='gk-normal'?{x:.018,y:.258,w:.294,h:.028,detected:false}:l==='gk-hidden'?{x:.018,y:.288,w:.294,h:.028,detected:false}:l==='normal'?{x:.027,y:.246,w:.409,h:.03,detected:false}:{x:.026,y:.226,w:.305,h:.034,detected:false};
 function clampNameRect(x,y,w,h){const xx=Math.max(0,Math.min(1,x)),yy=Math.max(0,Math.min(1,y)),r=Math.min(1,xx+Math.max(0,w)),b=Math.min(1,yy+Math.max(0,h));return {x:xx,y:yy,w:r-xx,h:b-yy,detected:false};}
 function detectNameBand(p,W,H,l){
  if(l==='manual'||W<100||H<100)return nameDefault(l);
- const base=nameDefault(l),left=Math.round(base.x*W),right=Math.round((base.x+base.w)*W),y0=Math.round(H*(l==='normal'?.225:.19)),y1=Math.round(H*(l==='normal'?.30:.285)),step=Math.max(1,Math.floor((right-left)/150)),rows=[];
+ const base=nameDefault(l),left=Math.round(base.x*W),right=Math.round((base.x+base.w)*W),y0=Math.round(H*(l==='gk-normal'?.24:l==='gk-hidden'?.27:l==='normal'?.225:.19)),y1=Math.round(H*(l==='gk-normal'?.30:l==='gk-hidden'?.332:l==='normal'?.30:.285)),step=Math.max(1,Math.floor((right-left)/150)),rows=[];
  for(let y=y0;y<y1;y++){
   let white=0,blue=0,n=0;
   for(let x=left;x<right;x+=step){const i=(y*W+x)*4,r=p[i],g=p[i+1],b=p[i+2];n++;
@@ -1762,7 +1767,7 @@ function detectNameBand(p,W,H,l){
  }
  const runs=[];let i=0;
  while(i<rows.length){if(!rows[i].type){i++;continue;}const type=rows[i].type,a=i;while(i<rows.length&&rows[i].type===type)i++;const b=i-1,n=b-a+1;
-  if(n>=Math.max(6,H*.007)&&n<=H*.048){const avg=rows.slice(a,b+1).reduce((sum,r)=>sum+r.ratio,0)/n,center=(rows[a].y+rows[b].y)/2/H,aim=l==='normal'?.262:.24,score=avg+.15*Math.min(1,n/(H*.025))-.8*Math.abs(center-aim);runs.push({score,type,top:rows[a].y,bottom:rows[b].y+1});}
+  if(n>=Math.max(6,H*.007)&&n<=H*.048){const avg=rows.slice(a,b+1).reduce((sum,r)=>sum+r.ratio,0)/n,center=(rows[a].y+rows[b].y)/2/H,aim=l==='gk-normal'?.273:l==='gk-hidden'?.303:l==='normal'?.262:.24,score=avg+.15*Math.min(1,n/(H*.025))-.8*Math.abs(center-aim);runs.push({score,type,top:rows[a].y,bottom:rows[b].y+1});}
  }
  if(!runs.length)return base;runs.sort((a,b)=>b.score-a.score);
  const a=runs[0],pad=Math.max(1,Math.round(H*.0012)),channel=a.type==='light'?'white':'blue';
@@ -1783,7 +1788,7 @@ function nameNorm(v){return String(v??'').normalize('NFKC').trim().replace(/\s+/
 function cleanName(raw){
  let s=String(raw??'').normalize('NFKC').trim().replace(/[\r\n]+/g,' ').replace(/\s+/g,' ');
  if(/<[^>]*>/.test(s))return '';
- s=s.replace(/^\d{1,3}(?:\s*[.．:：]\s*|\s+)/,'').replace(/^[|<>●•]+\s*/u,'').replace(/\s*[|<>●•▲△▼▽]+$/u,'').trim();
+ s=s.replace(/^[|<>●•]+\s*/u,'').replace(/^\d{1,3}(?:\s*[.,．,:：]\s*|\s+)/,'').replace(/^[|<>●•]+\s*/u,'').replace(/\s*[|<>●•▲△▼▽]+$/u,'').trim();
  if(!s||s.length>100||!/^[\p{L}\p{M}\s.'’・·=＝\-‐‑]+$/u.test(s)||Array.from(s.matchAll(/\p{L}/gu)).length<2)return '';
  return s;
 }
@@ -1869,6 +1874,16 @@ function parseBodyText(text,k){
  const m=k==='height'?t.match(/^(\d{3})cm$/):t.match(/^(\d{2,3})kg$/);
  if(!m)return null;const v=+m[1];return k==='height'?(v>=100&&v<=250?v:null):(v>=30&&v<=200?v:null);
 }
+function bodyPrep(c,scale=4){
+ const W=c.width,H=c.height,p=c.getContext('2d').getImageData(0,0,W,H).data;
+ let x0=W,y0=H,x1=-1,y1=-1;
+ const minRGB=(x,y)=>{const i=(y*W+x)*4;return Math.min(p[i],p[i+1],p[i+2]);};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(minRGB(x,y)>125){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+ if(x1-x0<8||y1-y0<5)return null;x0=Math.max(0,x0-2);x1=Math.min(W-1,x1+2);y0=Math.max(0,y0-2);y1=Math.min(H-1,y1+2);
+ const b=document.createElement('canvas');b.width=x1-x0+1;b.height=y1-y0+1;const bc=b.getContext('2d'),im=bc.createImageData(b.width,b.height);
+ for(let y=0;y<b.height;y++)for(let x=0;x<b.width;x++){const v=255-Math.round(Math.max(0,Math.min(255,(minRGB(x+x0,y+y0)-90)*1.9)));im.data.set([v,v,v,255],(y*b.width+x)*4);}bc.putImageData(im,0,0);
+ const out=document.createElement('canvas');out.width=b.width*scale+40;out.height=b.height*scale+40;const oc=out.getContext('2d');oc.fillStyle='white';oc.fillRect(0,0,out.width,out.height);oc.imageSmoothingEnabled=true;oc.drawImage(b,20,20,b.width*scale,b.height*scale);return out;
+}
 async function readBodyWithWorker(worker){
  if(stop||!boxes.physical)return;
  const rows=detectBodyRows(ctx.getImageData(0,0,src.width,src.height).data,src.width,src.height,boxes.physical);
@@ -1883,6 +1898,7 @@ async function readBodyWithWorker(worker){
   const c=cropCanvas(rows[i]),candidates=[];
   for(let m=0;m<2&&!stop;m++){const {data}=await timeout(worker.recognize(namePrep(c,m)),30000,'身長・体重の認識がタイムアウトしたよ。');const v=parseBodyText(data.text,k);if(v!==null)candidates.push({v,confidence:Number(data.confidence)||0});}
   if(!stop&&!candidates.length){await timeout(worker.setParameters({tessedit_pageseg_mode:'8'}),10000,'認識設定に失敗したよ。');const {data}=await timeout(worker.recognize(namePrep(c,0)),30000,'身長・体重の認識がタイムアウトしたよ。');const v=parseBodyText(data.text,k);if(v!==null)candidates.push({v,confidence:Number(data.confidence)||0});await timeout(worker.setParameters({tessedit_pageseg_mode:'7'}),10000,'認識設定に失敗したよ。');}
+  if(!stop&&!candidates.length){for(const scale of [4,5]){if(stop)break;const extra=bodyPrep(c,scale);if(!extra)continue;const {data}=await timeout(worker.recognize(extra),30000,'身長・体重の認識がタイムアウトしたよ。');const v=parseBodyText(data.text,k);if(v!==null)candidates.push({v,confidence:Number(data.confidence)||0});}}
   const values=[...new Set(candidates.map(x=>x.v))];if(!stop&&values.length===1){
    if(!$('body-'+k).value)$('body-'+k).value=String(values[0]);
    found.push((k==='height'?'身長':'体重')+' '+values[0]+(k==='height'?'cm':'kg'));
@@ -1913,6 +1929,14 @@ async function nameOnly(){
 }
 
 function defaults(l){
+ if(isGK(l)){
+  const p=(...x)=>preset(1080,1440,...x),h=l==='gk-hidden';
+  if(h)return {
+   ca:p(495,259,950,262,66,31),h1:p(449,324,994,329,56,28),h2:p(448,386,991,391,56,28),h3:p(464,446,799,448,55,28),
+   goal:p(252,777,249,1075,35,24,'right'),mental:p(511,781,502,1107,35,24,'right'),physical:p(767,789,764,965,35,24,'right')
+  };
+  return {goal:p(255,734,258,1030,35,24,'right'),mental:p(515,738,504,1061,35,24,'right'),physical:p(768,743,764,918,35,24,'right')};
+ }
  if(l==='normal'){const p=(...x)=>preset(784,1387,...x);return {
  tech:p(254,703,254,1025,36,24,'right'),mental:p(505,705,505,1027,36,24,'right'),physical:p(760,709,760,881,36,24,'right')};}
  if(l==='hidden'){const p=(...x)=>preset(1080,1440,...x);return {
@@ -1927,14 +1951,16 @@ function rects(group,b,W,H){
  const l=Math.max(0,Math.floor(x-w*(b.align==='right'?2/3:.5))),top=Math.max(0,Math.floor(y-h/2)),r=Math.min(W,Math.ceil(x+w*(b.align==='right'?1/3:.5))),bottom=Math.min(H,Math.ceil(y+h/2));
  return {f,x:l,y:top,w:Math.max(0,r-l),h:Math.max(0,bottom-top)};
  });}
-const allRects=()=>groups.filter(g=>boxes[g.id]).flatMap(g=>rects(g,boxes[g.id],src.width,src.height));
+const allRects=()=>scanGroups(layout).filter(g=>boxes[g.id]).flatMap(g=>rects(g,boxes[g.id],src.width,src.height));
 function numberValue(raw,max){const s=String(raw??'').normalize('NFKC').trim();if(!/^\d{1,3}$/.test(s))return '';const v=Number(s);return v>=1&&v<=max?String(v):'';}
 function note(s){$('status').textContent=s;}
 function error(s){$('error').textContent=s;}
 function unconfirm(){$('confirm').checked=false;error('');}
 function needsReview(f){const u=ui[f.id];return !!(u.scanned||u.input.value)&&u.input.dataset.state!=='ok';}
-function count(){const n=fields.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+fields.length+'件';$('review-count').textContent='要確認 '+fields.filter(needsReview).length+'件（未読・単独候補・不一致など）';groups.forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
-function applyReviewFilter(){for(const g of groups){for(const f of g.items)ui[f.id].row.hidden=reviewOnly&&!needsReview(f);const detail=ui[g.id+'-detail'];detail.hidden=reviewOnly&&!g.items.some(needsReview);if(reviewOnly&&!detail.hidden)detail.open=true;}$('review-filter').textContent=reviewOnly?'すべての項目を表示':'要確認だけ表示';$('review-filter').setAttribute('aria-pressed',String(reviewOnly));$('filter-note').hidden=!reviewOnly;}
+function syncPlayerType(){const gk=isGK(layout);if(gk)$('pos').value='GK';else if($('pos').value==='GK')$('pos').value='';$('pos').disabled=running||gk;}
+function displayGroups(){return scanGroups(layout);}
+function count(){const active=activeFields(layout),n=active.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;$('count').textContent='入力 '+n+' / '+active.length+'件';$('review-count').textContent='要確認 '+active.filter(needsReview).length+'件（未読・単独候補・不一致など）';displayGroups().forEach(g=>{const k=g.items.filter(f=>numberValue(ui[f.id].input.value,f.max)).length;ui[g.id+'-summary'].textContent=g.name+'　'+k+'/'+g.items.length;});}
+function applyReviewFilter(){const active=displayGroups();for(const g of groups){const shown=active.find(x=>x.id===g.id);if(shown)for(const f of shown.items)ui[f.id].row.hidden=reviewOnly&&!needsReview(f);const detail=ui[g.id+'-detail'];detail.hidden=!shown||reviewOnly&&!shown.items.some(needsReview);if(reviewOnly&&!detail.hidden)detail.open=true;}$('review-filter').textContent=reviewOnly?'すべての項目を表示':'要確認だけ表示';$('review-filter').setAttribute('aria-pressed',String(reviewOnly));$('filter-note').hidden=!reviewOnly;}
 
 function setField(id,value,state,label,choices=[]){
  const u=ui[id];u.input.value=value;u.input.dataset.state=state;u.status.textContent=label;
@@ -1942,15 +1968,15 @@ function setField(id,value,state,label,choices=[]){
  u.quick.replaceChildren(...list.map(digit=>{const b=document.createElement('button');b.type='button';b.textContent=digit;b.className='o-quick-digit';b.disabled=running;b.setAttribute('aria-label',f.label+'を'+digit+'に修正');b.onclick=()=>{if(running)return;setField(id,digit,'ok','手動で確認・修正');unconfirm();count();};return b;}));u.quick.hidden=list.length===0;
 }
 function clearFields(){reviewOnly=false;for(const f of fields){setField(f.id,'','blank','未入力');ui[f.id].scanned=false;ui[f.id].crop.hidden=true;ui[f.id].empty.hidden=false;ui[f.id].crop.removeAttribute('src');}count();unconfirm();applyReviewFilter();}
-function clearIdentity(){for(const k of ['name','age','pos','year','month','paste','body-height','body-weight','nationality','nationality2','dob'])$(k).value='';clearNameScan();$('body-crop').hidden=true;$('body-crop').removeAttribute('src');$('body-status').textContent='国籍・第2国籍・生年月日は手入力だよ。';}
-function hasData(){return ['name','age','year','month','pos','body-height','body-weight','nationality','nationality2','dob'].some(k=>$(k).value)||fields.some(f=>ui[f.id].input.value);}
+function clearIdentity(){for(const k of ['name','age','pos','year','month','paste','body-height','body-weight','nationality','nationality2','dob'])$(k).value='';syncPlayerType();clearNameScan();$('body-crop').hidden=true;$('body-crop').removeAttribute('src');$('body-status').textContent='国籍・第2国籍・生年月日は手入力だよ。';}
+function hasData(){return ['name','age','year','month','body-height','body-weight','nationality','nationality2','dob'].some(k=>$(k).value)||(!isGK(layout)&&!!$('pos').value)||fields.some(f=>ui[f.id].input.value);}
 function permitClear(){return !hasData()||confirm('今の未保存の入力を消して、別の写真・記録に切り替える？');}
 function buildUI(){
  for(let m=1;m<=12;m++)$('month').add(new Option(m+'月',String(m)));
  for(const g of groups){
   const details=document.createElement('details');details.className='o-detail';details.open=g.id==='ca'||g.id==='h2';
   const summary=document.createElement('summary');details.append(summary);ui[g.id+'-summary']=summary;ui[g.id+'-detail']=details;
-  const rows=document.createElement('div');rows.className='o-rows';
+  const rows=document.createElement('div');rows.className='o-rows';ui[g.id+'-rows']=rows;
   for(const f of g.items){
    const row=document.createElement('div');row.className='o-row';
    const label=document.createElement('label');label.htmlFor='o-val-'+f.id;label.textContent=f.label;
@@ -1977,7 +2003,7 @@ function drawCanvas(id,selected=false){
  const c=$(id);if(!imageReady)return;
  const scale=Math.min(1,1500/Math.max(src.width,src.height));c.width=Math.round(src.width*scale);c.height=Math.round(src.height*scale);
  const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);
- const group=groups.find(g=>g.id===$('group').value);
+ const group=scanGroups(layout).find(g=>g.id===$('group').value);
  const nameSelected=selected&&$('group').value==='name';const list=nameSelected?[]:selected&&group&&boxes[group.id]?rects(group,boxes[group.id],src.width,src.height):allRects();
  x.lineWidth=selected?2:1.6;x.strokeStyle=selected?'#ffdc79':'#55f4b9';
  for(const r of list){x.strokeRect(r.x*scale,r.y*scale,r.w*scale,r.h*scale);}
@@ -1986,7 +2012,10 @@ function drawCanvas(id,selected=false){
 }
 function redraw(){drawCanvas('preview');drawCanvas('cal',true);$('cal').style.width=($('cal').width*Number($('zoom').value||1))+'px';}
 function syncGroup(){const isName=$('group').value==='name';$('size-fields').hidden=isName;$('first').textContent=isName?'名前欄の左上を指定':'最初の数字を指定';$('last').textContent=isName?'名前欄の右下を指定':'最後の数字を指定';if(isName){nameCorner='first';nameStamp='';$('guide').textContent='名前欄の左上 → 右下をタップ。';redraw();return;}const b=boxes[$('group').value];if(!b)return;$('width').value=(b.w*100).toFixed(1);$('height').value=(b.h*100).toFixed(1);target='first';$('guide').textContent='最初の数字をタップ → 最後の数字をタップ。';redraw();}
-function setupBoxes(){boxes=defaults(layout);setupNameBox();$('group').replaceChildren(...groups.filter(g=>boxes[g.id]).map(g=>new Option(g.name,g.id)),...(nameBox?[new Option('選手名（金色の枠）','name')]:[]));if(Object.keys(boxes).length){$('group').value=boxes.tech?'tech':Object.keys(boxes)[0];syncGroup();}else $('preview-wrap').hidden=true;}
+function setupBoxes(){boxes=defaults(layout);setupNameBox();
+ for(const g of groups.filter(g=>g.id==='tech'||g.id==='goal')){const rows=(g.id==='goal'&&isGK(layout)?gkOrder.map(id=>byId[id]):g.items.filter(f=>!(g.id==='tech'&&isGK(layout)&&['pass','touch'].includes(f.id))));ui[g.id+'-rows'].replaceChildren(...rows.map(f=>ui[f.id].row));}
+ syncPlayerType();count();applyReviewFilter();
+ $('group').replaceChildren(...scanGroups(layout).filter(g=>boxes[g.id]).map(g=>new Option(g.name,g.id)),...(nameBox?[new Option('選手名（金色の枠）','name')]:[]));if(Object.keys(boxes).length){$('group').value=boxes.tech?'tech':boxes.goal?'goal':Object.keys(boxes)[0];syncGroup();}else $('preview-wrap').hidden=true;}
 function applyPoints(p){if($('group').value==='name'){nameSetPoint(p);redraw();return;}const b=boxes[$('group').value];if(!b||!p.every(n=>Number.isFinite(n)&&n>=0&&n<=1))return;b[target==='first'?'a':'b']=p;target=target==='first'?'last':'first';$('guide').textContent=target==='last'?'次に最後の数字をタップしてね。':'設定したよ。もう一度調整する場合は最初の数字から。';redraw();}
 $('cal').onclick=e=>{if(running)return;const r=$('cal').getBoundingClientRect();applyPoints([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);};
 $('first').onclick=()=>{if($('group').value==='name'){nameCorner='first';nameStamp='';$('guide').textContent='名前欄の左上をタップしてね。';redraw();return;}target='first';$('guide').textContent='最初の数字をタップしてね。';};
@@ -2132,7 +2161,7 @@ function loadOCR(){
  }).catch(e=>{scriptPromise=null;throw e;});}
  return scriptPromise;
 }
-function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','scout','save','confirm','name','age','pos','year','month','name-auto','name-language','name-only','body-auto','body-height','body-weight','nationality','nationality2','dob'])$(k).disabled=on;for(const k of ['name-candidates','name-matches'])for(const b of $(k).children)b.disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}}
+function busy(on){running=on;$('stop').hidden=!on;$('start').disabled=on;$('progress').hidden=!on&&!$('progress').value;for(const k of ['file','layout','group','width','height','first','last','reset-box','zoom','quality','color-check','new','paste-btn','review-filter','youth','role','db','scout','save','confirm','name','age','pos','year','month','name-auto','name-language','name-only','body-auto','body-height','body-weight','nationality','nationality2','dob'])$(k).disabled=on;for(const k of ['name-candidates','name-matches'])for(const b of $(k).children)b.disabled=on;for(const f of fields){ui[f.id].input.disabled=on;for(const b of ui[f.id].quick.children)b.disabled=on;}syncPlayerType();}
 function pickCandidate(a,b,expectedMax,c=null,d=null,band=null,e=null){
  const candidates=[a,b,c,d,e].flatMap(r=>{const value=r&&numberValue(r.text,expectedMax);return value?[{value,confidence:r.confidence}]:[];});
  if(!candidates.length)return {value:'',state:'blank',label:'認識できず'+(band?'（文字色 '+band.name+'：'+band.min+'〜'+band.max+'の目安）':''),choices:[]};
@@ -2184,33 +2213,35 @@ $('start').onclick=async()=>{
     if(!stop&&worker)await readNameWithWorker(worker);
    }catch(e){if(!stop)$('name-status').textContent='名前は読み取れなかったよ。'+(e.message||'手入力で続けてね。');}
   }
-  note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値と選手名が正しいか元画像を見て確認してね。');for(const g of groups)if(boxes[g.id])ui[g.id+'-detail'].open=true;
+  note(stop?'中止したよ。読み取り済みの数値は残しているよ。':'読み取り完了。数値と選手名が正しいか元画像を見て確認してね。');for(const g of scanGroups(layout))if(boxes[g.id])ui[g.id+'-detail'].open=true;
  }catch(e){note(stop?'中止したよ。':(e.message||'読み取りに失敗したよ。')+' 手入力や文字の貼り付けも使えるよ。');}
  finally{generation++;workerRef=null;if(worker)try{await timeout(worker.terminate(),4000,'');}catch(e){}busy(false);count();applyReviewFilter();renderNameMatches();}
 };
 $('name-only').onclick=nameOnly;$('name-auto').onchange=()=>{$('start').textContent=$('name-auto').checked?'写真を読み取る（数値＋選手名）':'数値を読み取る';};
 $('stop').onclick=()=>{stop=true;note('中止しています…現在の処理が終わるまで少し待ってね。');};
-const aliases={'CA':'ca','現在CA':'ca','現在の能力':'ca','PA':'pa','潜在的能力':'pa','潜在能力':'pa','推奨CA':'rca','プロ意識':'pro','プロフェッショナリズム':'pro','決断力':'decision','直感力':'flair','強靭性':'strength','故障しやすさ':'prone','安定性':'cons'};
+const aliases={'CA':'ca','現在CA':'ca','現在の能力':'ca','PA':'pa','潜在的能力':'pa','潜在能力':'pa','推奨CA':'rca','プロ意識':'pro','プロフェッショナリズム':'pro','決断力':'decision','直感力':'flair','強靭性':'strength','故障しやすさ':'prone','安定性':'cons','1対1':'gk_one','空中戦':'gk_aerial','ペナルティエリア支配':'gk_command','コーチング':'gk_communication','反応':'gk_reflex','パンチング':'gk_punching','飛び出し':'gk_rushing'};
 for(const f of fields)aliases[f.label.normalize('NFKC')]=f.id;
 function parsePaste(text){
  const values={},conflicts=new Set(),unmatched=[];
  for(const raw of text.normalize('NFKC').split(/\r?\n/)){
   const s=raw.trim();if(!s)continue;const m=s.match(/^(.+?)[\s:：=,、\t]+(\d{1,3})\s*$/);if(!m){unmatched.push(s);continue;}
-  const name=m[1].trim(),id=Object.hasOwn(aliases,name)?aliases[name]:Object.hasOwn(aliases,name.toUpperCase())?aliases[name.toUpperCase()]:null;if(!id||!byId[id]){unmatched.push(s);continue;}
+  const name=m[1].trim(),id=Object.hasOwn(aliases,name)?aliases[name]:Object.hasOwn(aliases,name.toUpperCase())?aliases[name.toUpperCase()]:null;if(!id||!activeFields(layout).some(f=>f.id===id)){unmatched.push(s);continue;}
   const v=numberValue(m[2],byId[id].max);if(!v){unmatched.push(s);continue;}
   if(Object.hasOwn(values,id)&&values[id]!==v)conflicts.add(id);else values[id]=v;
  }
  for(const id of conflicts)delete values[id];return {values,conflicts:[...conflicts],unmatched};
 }
-$('paste-btn').onclick=()=>{const p=parsePaste($('paste').value),entries=Object.entries(p.values);if(entries.some(([id,v])=>ui[id].input.value&&ui[id].input.value!==v)&&!confirm('貼り付けた数値で、同じ項目の入力を上書きする？'))return;for(const [id,v] of entries){setField(id,v,'low','貼り付け・要確認');const g=groups.find(x=>x.items.some(f=>f.id===id));ui[g.id+'-detail'].open=true;}reviewOnly=false;applyReviewFilter();unconfirm();count();error(entries.length+'件を反映。'+(p.conflicts.length?' 重複して異なる値の項目 '+p.conflicts.map(id=>byId[id].label).join('、')+' は反映していないよ。':'')+(p.unmatched.length?' 読み取れなかった行 '+p.unmatched.length+'件。':'')+' 数値を確認してね。');};
+$('paste-btn').onclick=()=>{const p=parsePaste($('paste').value),entries=Object.entries(p.values);if(entries.some(([id,v])=>ui[id].input.value&&ui[id].input.value!==v)&&!confirm('貼り付けた数値で、同じ項目の入力を上書きする？'))return;for(const [id,v] of entries){setField(id,v,'low','貼り付け・要確認');const g=displayGroups().find(x=>x.items.some(f=>f.id===id));ui[g.id+'-detail'].open=true;}reviewOnly=false;applyReviewFilter();unconfirm();count();error(entries.length+'件を反映。'+(p.conflicts.length?' 重複して異なる値の項目 '+p.conflicts.map(id=>byId[id].label).join('、')+' は反映していないよ。':'')+(p.unmatched.length?' 読み取れなかった行 '+p.unmatched.length+'件。':'')+' 数値を確認してね。');};
 $('review-filter').onclick=()=>{reviewOnly=!reviewOnly;applyReviewFilter();};
-$('open-all').onclick=()=>{const open=groups.some(g=>!ui[g.id+'-detail'].open);for(const g of groups)ui[g.id+'-detail'].open=open;$('open-all').textContent=open?'全項目を閉じる':'全項目を開く';};
+$('open-all').onclick=()=>{const active=displayGroups(),open=active.some(g=>!ui[g.id+'-detail'].open);for(const g of active)ui[g.id+'-detail'].open=open;$('open-all').textContent=open?'全項目を閉じる':'全項目を開く';};
 for(const k of ['age','pos','year','month','body-height','body-weight','nationality','nationality2','dob'])$(k).oninput=unconfirm;
+$('pos').onchange=()=>{if(!isGK(layout)&&$('pos').value==='GK'){$('pos').value='';error('GKは写真の種類で「GK」を選んでね。');}else unconfirm();};
 $('name').oninput=()=>{resetNameMatch();unconfirm();renderNameMatches();};
 window.refreshOcrNames=()=>renderNameMatches();
 function validated(){
  if(!$('confirm').checked)throw Error('選手名・数値・撮影時期を確認して、チェックを入れてね。');
- const values={};for(const f of fields){const raw=ui[f.id].input.value;if(raw===''){if(ui[f.id].input.validity?.badInput)throw Error(f.label+'の数値を確認してね。');continue;}const v=numberValue(raw,f.max);if(!v)throw Error(f.label+'は1〜'+f.max+'の整数で入力してね。');values[f.id]=Number(v);}
+ if(!isGK(layout)&&$('pos').value==='GK')throw Error('GKは写真の種類でGKを選んでね。');
+ const values={};for(const f of activeFields(layout)){const raw=ui[f.id].input.value;if(raw===''){if(ui[f.id].input.validity?.badInput)throw Error(f.label+'の数値を確認してね。');continue;}const v=numberValue(raw,f.max);if(!v)throw Error(f.label+'は1〜'+f.max+'の整数で入力してね。');values[f.id]=Number(v);}
  if(!Object.keys(values).length)throw Error('数値がまだ入力されていないよ。');
  if(values.ca&&values.pa&&values.ca>values.pa)throw Error('現在CAがPAを超えているよ。');
  if($('age').validity?.badInput||$('year').validity?.badInput)throw Error('年齢とゲーム内の年を確認してね。');
@@ -2222,7 +2253,7 @@ function validated(){
  for(const [k,min,max,label] of [['height',100,250,'身長'],['weight',30,200,'体重']]){const e=$('body-'+k),v=e.value;if(e.validity?.badInput||v&&(!Number.isInteger(+v)||+v<min||+v>max))throw Error(label+'の数値を確認してね。');if(v)profile[k]=+v;}
  for(const k of ['nationality','nationality2']){const v=$(k).value.trim();if(v.length>80)throw Error('国籍は80文字以内で入力してね。');if(v)profile[k]=v;}
  const dob=$('dob').value;if(dob){const dt=new Date(dob+'T00:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(dob)||+dob.slice(0,4)<1900||!Number.isFinite(dt.getTime())||dt.toISOString().slice(0,10)!==dob)throw Error('生年月日を確認してね。');profile.dob=dob;}
- return {format:'fm24-photo-v1',...profile,name:$('name').value.trim(),age:age?+age:null,position:$('pos').value||null,year:year?+year:null,month:month?+month:null,layout,values};
+ return {format:'fm24-photo-v1',...profile,name:$('name').value.trim(),age:age?+age:null,type:isGK(layout)?'gk':'outfield',position:isGK(layout)?'GK':$('pos').value||null,year:year?+year:null,month:month?+month:null,layout,values};
 }
 $('youth').onclick=()=>{try{
  const p=validated();if(p.age!==null&&p.age>26)throw Error('若手育成診断は14〜26歳に対応しているよ。全能力はJSONで保存できるよ。');
@@ -2246,12 +2277,12 @@ const attrGroups=[
  ['テクニカル',[['cross','クロス'],['corner','コーナーキック'],['tackle','タックル'],['technique','テクニック'],['dribble','ドリブル'],['pass','パス'],['touch','ファーストタッチ'],['fk','フリーキック'],['head','ヘディング'],['pen','ペナルティキック'],['mark','マーキング'],['longshot','ロングシュート'],['throw','ロングスロー'],['finish','決定力']]],
  ['メンタル',[['off','オフザボール'],['teamwork','チームワーク'],['positioning','ポジショニング'],['lead','リーダーシップ'],['det','意志の強さ'],['work','運動量'],['vision','視野'],['concentration','集中力'],['aggression','積極性'],['flair','直観力'],['brave','度胸'],['decision','判断力'],['anticipation','予測力'],['composure','冷静さ']]],
  ['フィジカル',[['jump','ジャンプ力'],['stamina','スタミナ'],['pace','スピード'],['balance','バランス'],['accel','加速力'],['natural','基礎体力'],['strength','強靭さ'],['agility','俊敏性']]],
- ['GK専用（手入力）',[['gk_aerial','空中戦'],['gk_command','ペナルティエリア支配'],['gk_communication','コーチング'],['gk_handling','ハンドリング'],['gk_one','1対1'],['gk_reflex','反応'],['gk_kick','キック'],['gk_throw','スローイング']]]
+ ['GK専用',[['gk_aerial','空中戦での高さ'],['gk_command','支配力'],['gk_communication','コミュニケーション'],['gk_handling','ハンドリング'],['gk_one','1対1'],['gk_reflex','反射神経'],['gk_kick','キック'],['gk_throw','スローイング'],['gk_punching','パンチング（傾向）'],['gk_eccentricity','奇抜さ'],['gk_rushing','飛び出し（傾向）']]]
 ];
 const labels=Object.fromEntries(attrGroups.flatMap(g=>g[1]));
 const fieldIds=Object.keys(labels);
 const outfieldIds=fieldIds.filter(k=>!k.startsWith('gk_'));
-const gkShared=['pass','touch','positioning','concentration','decision','anticipation','composure','agility','balance','accel','pace','jump','strength','gk_aerial','gk_command','gk_communication','gk_handling','gk_one','gk_reflex','gk_kick','gk_throw'];
+const gkShared=['pass','touch',...attrGroups[1][1].map(([k])=>k),...attrGroups[2][1].map(([k])=>k),...fieldIds.filter(k=>k.startsWith('gk_'))];
 const positions={GK:'GK',CB:'CB｜センターバック',SB:'SB｜サイドバック',WB:'WB｜ウィングバック',DM:'DM｜守備的MF',CM:'CM｜中央MF',WM:'ML/MR｜サイドMF',AM:'AM｜攻撃的MF',WG:'AML/AMR｜ウィング',ST:'ST｜ストライカー'};
 const profLabels={'':'未入力',natural:'本職・高い適性',capable:'ある程度の適性',low:'低い・未習得'};
 const outPos=Object.keys(positions).filter(k=>k!=='GK');
@@ -2395,7 +2426,7 @@ function setType(clearMain=true){
  const type=$('type').value==='gk'?'gk':'outfield',old=$('main').value;const options=[['','未指定'],...activePositions(type).map(k=>[k,positions[k]])];
  if(type!=='gk')options.push(['SB／WB','SB／WB（未区別）']);
  createOptions($('main'),options);$('main').value=type==='gk'?'GK':!clearMain&&options.some(x=>x[0]===old)?old:'';
- const ids=activeIds(type);for(const [group,defs] of attrGroups){const d=ui[group];for(const [id] of defs)ui[id].cell.hidden=!ids.includes(id);d.details.hidden=!defs.some(([id])=>ids.includes(id));if(type==='gk'&&group==='GK専用（手入力）')d.details.open=true;}
+ const ids=activeIds(type);for(const [group,defs] of attrGroups){const d=ui[group];for(const [id] of defs)ui[id].cell.hidden=!ids.includes(id);d.details.hidden=!defs.some(([id])=>ids.includes(id));if(type==='gk'&&group==='GK専用')d.details.open=true;}
  for(const [k,v] of Object.entries(proUI))v.label.hidden=!activePositions(type).includes(k);
  dirty();count();
 }
@@ -2416,12 +2447,14 @@ function hasInput(){return profileFields.some(k=>$(k).value)||!!$('name').value|
 function resetAll(){for(const k of ['name','age','ca','pa','foot','side','vers',...profileFields])$(k).value='';for(const id of fieldIds)ui[id].input.value='';for(const v of Object.values(proUI))v.sel.value='';$('type').value='outfield';$('target').value='12';setType(true);$('source').textContent='手入力、写真読み取りの確認済み数値、または保存したJSONから入力できるよ。';source='manual';dirty();count();}
 function validateImported(p){
  if(!p||typeof p!=='object'||!['fm24-photo-v1','fm24-role-v1'].includes(p.format)||!p.values||typeof p.values!=='object'||Array.isArray(p.values))throw Error('このツールで保存した写真・役割分析JSONを選んでね。');
- const photo=p.format==='fm24-photo-v1';if(photo&&p.position==='GK')throw Error('GK専用能力の写真読み取りは未対応だよ。役割診断のGKモードで手入力してね。');const type=photo?'outfield':p.type;
+ const photo=p.format==='fm24-photo-v1',gkPhoto=photo&&(p.type==='gk'||['gk-hidden','gk-normal'].includes(p.layout));
+ if(photo&&((p.position==='GK')!==gkPhoto||gkPhoto&&Object.keys(p.values).some(k=>outfieldIds.includes(k)&&!gkShared.includes(k))||!gkPhoto&&Object.keys(p.values).some(k=>k.startsWith('gk_'))))throw Error('GK専用の写真の種類と能力項目が一致しないよ。');
+ const type=photo?(gkPhoto?'gk':'outfield'):p.type;
  if(!['outfield','gk'].includes(type))throw Error('選手タイプが不正だよ。');
  const mainRaw=photo?(p.position||''):(p.main||''),main=mainRaw==='WG／IF'?'WG':mainRaw;
  if(main&&!(activePositions(type).includes(main)||type==='outfield'&&main==='SB／WB'))throw Error('ポジションが不正だよ。');
  const values={};for(const [k,v] of Object.entries(p.values)){if(!Object.hasOwn(labels,k))continue;if(!goodNum(v,20))throw Error(labels[k]+'の値が不正だよ。');if(activeIds(type).includes(k))values[k]=v;}
- if(!Object.keys(values).length)throw Error('対応する能力値がないよ。GKは専用能力を手入力してね。');
+ if(!Object.keys(values).length)throw Error('対応する能力値がないよ。');
  const num=(v,min,max,label)=>{if(v==null||v==='')return null;if(!goodNum(v,max,min))throw Error(label+'が不正だよ。');return v;};
  const name=typeof p.name==='string'?p.name.slice(0,100):'',ca=num(photo?p.values.ca:p.ca,1,200,'CA'),pa=num(photo?p.values.pa:p.pa,1,200,'PA');if(ca!=null&&pa!=null&&ca>pa)throw Error('CAがPAを超えているよ。');
  const proficiency={};if(!photo)for(const id of activePositions(type)){const v=p.proficiency?.[id]??'';if(!Object.hasOwn(profLabels,v))throw Error('ポジション適性が不正だよ。');proficiency[id]=v;}
@@ -2535,7 +2568,7 @@ const groups=[
  ['テクニカル',[['cross','クロス'],['corner','コーナーキック'],['tackle','タックル'],['technique','テクニック'],['dribble','ドリブル'],['pass','パス'],['touch','ファーストタッチ'],['fk','フリーキック'],['head','ヘディング'],['pen','ペナルティキック'],['mark','マーキング'],['longshot','ロングシュート'],['throw','ロングスロー'],['finish','決定力']]],
  ['メンタル',[['off','オフザボール'],['teamwork','チームワーク'],['positioning','ポジショニング'],['lead','リーダーシップ'],['det','意志の強さ'],['work','運動量'],['vision','視野'],['concentration','集中力'],['aggression','積極性'],['flair','直観力'],['brave','度胸'],['decision','判断力'],['anticipation','予測力'],['composure','冷静さ']]],
  ['フィジカル',[['jump','ジャンプ力'],['stamina','スタミナ'],['pace','スピード'],['balance','バランス'],['accel','加速力'],['natural','基礎体力'],['strength','強靭さ'],['agility','俊敏性']]],
- ['GK専用（手入力）',[['gk_aerial','空中戦'],['gk_command','ペナルティエリア支配'],['gk_communication','コーチング'],['gk_handling','ハンドリング'],['gk_one','1対1'],['gk_reflex','反応'],['gk_kick','キック'],['gk_throw','スローイング']]]
+ ['GK専用',[['gk_aerial','空中戦での高さ'],['gk_command','支配力'],['gk_communication','コミュニケーション'],['gk_handling','ハンドリング'],['gk_one','1対1'],['gk_reflex','反射神経'],['gk_kick','キック'],['gk_throw','スローイング'],['gk_punching','パンチング（傾向）'],['gk_eccentricity','奇抜さ'],['gk_rushing','飛び出し（傾向）']]]
 ];
 const defs=Object.fromEntries(groups.flatMap(g=>g[1]).map(([id,label,max=20])=>[id,{label,max}]));
 const positions={'':'未指定',GK:'GK',CB:'CB｜センターバック',SB:'SB｜サイドバック',WB:'WB｜ウィングバック','SB／WB':'SB／WB（未区別）',DM:'DM｜守備的MF',CM:'CM｜中央MF',WM:'ML/MR｜サイドMF',AM:'AM｜攻撃的MF',WG:'AML/AMR｜ウィング',ST:'ST｜ストライカー'};
@@ -2601,7 +2634,8 @@ function freshId(set=players){let id;do{id=globalThis.crypto?.randomUUID?.()??('
 function snapshotFrom(raw){
  invalid(!obj(raw)||!['fm24-photo-v1','fm24-role-v1'].includes(raw.format)||!obj(raw.values),'写真・役割診断で保存したJSONを選んでね。');
  const photo=raw.format==='fm24-photo-v1',p=normalizePos(photo?raw.position:raw.main)||(!photo&&raw.type==='gk'?'GK':''),type=photo?(p==='GK'?'gk':'outfield'):raw.type;
- invalid(photo&&p==='GK','GK専用能力の写真読み取りは未対応だよ。手入力かGKの役割診断から登録してね。');
+ const gkPhoto=photo&&(raw.type==='gk'||['gk-hidden','gk-normal'].includes(raw.layout));
+ invalid(photo&&((p==='GK')!==gkPhoto||gkPhoto&&Object.keys(raw.values).some(k=>['cross','corner','tackle','technique','dribble','fk','head','pen','mark','longshot','throw','finish'].includes(k))||!gkPhoto&&Object.keys(raw.values).some(k=>k.startsWith('gk_'))),'GK専用の写真の種類と能力項目が一致しないよ。');
  invalid(!photo&&!['gk','outfield'].includes(type),'選手タイプが不正だよ。');
  const values={};for(const [k,v] of Object.entries(raw.values)){if(!own(defs,k))continue;const n=number(v,1,defs[k].max,defs[k].label);if(n!==null)values[k]=n;}
  if(!photo)for(const k of ['ca','pa','vers'])if(raw[k]!=null)values[k]=number(raw[k],1,k==='vers'?20:200,defs[k].label);
@@ -2702,7 +2736,7 @@ function detail(p,selected=null,prior=null){
  html+='<p class="role-copy"><strong>起用・育成案：</strong>'+esc(route(r))+'</p>'+(role?'<p class="role-copy"><strong>最高役割適性：</strong>'+esc(role.name)+' '+role.score.toFixed(1)+'点'+(scores(r).complete<scores(r).total?'（暫定）':'')+'</p>':'<p class="db-small">役割適性：必要能力が不足</p>')+(r.note?'<p class="db-small">メモ：'+esc(r.note)+'</p>':'');
  if(risk(r).length)html+='<p class="db-small">注意：'+esc(risk(r).join('、'))+'</p>';
  for(const [title,ds] of groups){const rows=ds.filter(([k])=>v[k]!=null||b[k]!=null);if(!rows.length)continue;html+='<details class="role-detail"><summary>'+esc(title)+'（'+rows.length+'項目）</summary>'+rows.map(([k,label])=>{const d=v[k]!=null&&b[k]!=null?v[k]-b[k]:null;return '<div class="db-compare-row"><span>'+esc(label)+'</span><span>'+(c.other?fmt(b[k])+' → ':'')+fmt(v[k])+'</span><span class="'+(d>0?'db-positive':d<0?'db-negative':'')+'">'+sign(d)+'</span></div>';}).join('')+'</details>';}
- html+='<p class="db-small">未入力は「—」。隠し能力の数値変化の色は増減のみで、良し悪しを示さないよ。例：故障頻発性の増加は注意。</p>';
+ html+='<p class="db-small">未入力は「—」。隠し能力の数値変化の色は増減のみで、良し悪しを示さないよ。例：故障頻発性の増加は注意。GKのパンチング・奇抜さ・飛び出しは傾向値で、高いほど良いとは限らないよ。</p>';
  $('detail-body').innerHTML=html;
 }
 function attrCount(){
